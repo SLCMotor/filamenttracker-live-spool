@@ -1,0 +1,35 @@
+# Personal and third-party inputs and all mesh-derived review files
+/references/
+/hardware/photos/
+/hardware/vendor-models/
+/cad/reference/
+
+# Temporary and generated local files
+/exports/**/*
+!/exports/*/
+!/exports/*/.gitkeep
+/prototypes/**/*
+!/prototypes/.gitkeep
+*.FCBak
+*.FCStd1
+*.FCMacro~
+*.cfg
+*.local.*
+__pycache__/
+*.pyc
+*.log
+tmp/
+.cache/
+.DS_Store
+Thumbs.db
+
+# Sensitive configuration and data
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials.*
+secrets.*
+calibration.json
+nfc-dump*

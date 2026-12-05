@@ -1,0 +1,102 @@
+displayWidth|165.10 mm|Measured (approx.)|ELECROW overall width
+displayHeight|102.25 mm|Measured (approx.)|ELECROW overall height
+glassThickness|1.62 mm|Measured|Front glass
+frameThickness|5.60 mm|Measured|Glass and metal frame total
+postFaceDepth|13.25 mm|Measured|From front glass to mounting post faces
+rigidDepth|51.00 mm|Measured|Front glass to back of complete rigid stack
+postPitchX|155.00 mm|Measured|Horizontal display post spacing
+postPitchY|92.00 mm|Measured|Vertical display post spacing
+postOD|5.50 mm|Measured|Display post outside diameter
+postThread|2.40 mm|Measured|Existing screw major diameter
+displayScrewShort|9.31 mm|Measured|Existing display screw length
+displayScrewLong|13.25 mm|Measured|Existing display screw length
+usbExtension|6.86 mm|Measured|Right when viewed from the rear
+usbWidth|=displayWidth + usbExtension|Calculated|Display and USB lateral span
+gpioRise|28.00 mm|Estimated|Ribbon clearance beyond rigid stack
+ribbonDepth|=rigidDepth + gpioRise|Calculated (provisional)|Depth with ribbon
+powerExtra|6.00 mm|Proposed|Additional depth allowance
+totalDepth|=ribbonDepth + powerExtra|Calculated (provisional)|Stack plus depth allowances
+postOffsetX|0 mm|Unverified|Provisional centering in display width
+postOffsetY|0 mm|Unverified|Provisional centering in display height
+stackWidth|85 mm|Unverified|Planning footprint for installed Pi assembly
+stackHeight|56 mm|Unverified|Planning footprint for installed Pi assembly
+stackOffsetX|0 mm|Unverified|Change after rear face datum survey
+stackOffsetY|0 mm|Unverified|Change after rear face datum survey
+plugSpan|18 mm|Unverified|USB plug height and seating depth placeholder
+plugOffsetY|0 mm|Unverified|USB plug position along right edge
+ribbonSpan|45 mm|Unverified|Planar envelope width
+ribbonRun|30 mm|Unverified|Planar envelope height
+powerSpan|30 mm|Unverified|Adapter and rear cable footprint placeholder
+powerRun|25 mm|Unverified|Adapter bend footprint placeholder
+airSpan|45 mm|Proposed|Illustrative airflow reservation
+airRun|20 mm|Proposed|Illustrative airflow reservation
+airDepth|20 mm|Proposed|Illustrative airflow reservation
+toolDiameter|10 mm|Proposed|Post access diameter reservation
+toolDepth|30 mm|Proposed|Post service clearance
+loadLength|75.30 mm|Measured|5 kg bar length
+loadWidth|12.69 mm|Measured|Bar width
+loadHeight|12.69 mm|Measured|Bar height
+loadInset|5.00 mm|Measured and assumed at opposite end|Distance from end to first mounting hole
+loadPitch|10.00 mm|Measured and assumed at opposite end|Mounting pitch at each end
+loadCenter1|=loadInset|Calculated|From first end
+loadCenter2|=loadInset + loadPitch|Calculated|From first end
+loadCenter3|=loadLength - loadInset - loadPitch|Calculated|From first end
+loadCenter4|=loadLength - loadInset|Calculated|From first end
+loadScrew|4.00 mm|Nominal|M4 bounding hole representation
+loadBoreDepth|5.50 mm|Unverified|Illustrative blind depth, no thread modeled
+loadEndPad|20 mm|Proposed|Zone markers on both ends only
+loadFlexHeight|3 mm|Proposed|Illustrative free-flexing region above/below
+adcWidth|25.30 mm|Published (preliminary)|NAU7802 assembly projection
+adcHeight|23.00 mm|Published (preliminary)|NAU7802 assembly projection
+adcDepth|4.50 mm|Published (preliminary)|NAU7802 published component thickness
+adcWire1|52.30 mm|Measured (orientation unresolved)|First connected wiring extent
+adcWire2|25.94 mm|Measured (orientation unresolved)|Second connected wiring extent
+adcEdgeInset|2.50 mm|Unverified|Four locator markers only, no bores
+adcWireBand|8 mm|Unverified|Illustrative band, separate from measured extents
+nfcWidth|41.00 mm|Measured (approx.)|PN532 PCB width
+nfcHeight|42.70 mm|Measured (approx.)|PN532 PCB height
+nfcWireRun|15.00 mm|Measured|Extra wiring extent along height
+nfcWiredHeight|=nfcHeight + nfcWireRun|Calculated|Board and wire span
+nfcAssemblyDepth|8.65 mm|Measured|Assembly including connector allowance
+nfcModuleDepth|4.00 mm|Published|Elechouse V3 nominal overall module thickness
+nfcPublishedWidth|40.40 mm|Published|Elechouse V3 nominal width
+nfcCavity|10.00 mm|Proposed|Cavity allowance
+nfcPitchX|25.00 mm|Measured (approx., unresolved)|Horizontal mounting pitch
+nfcPitchY|25.00 mm|Measured (approx., unresolved)|Vertical mounting pitch
+nfcDiagMeasured|37.00 mm|Measured (approx., unresolved)|Conflicts with measured orthogonal pitch
+nfcDiagCalculated|=sqrt(nfcPitchX ^ 2 + nfcPitchY ^ 2)|Calculated|Diagonal for the orthogonal pitch hypothesis
+nfcScrew|2.50 mm|Proposed|Mounting locator diameter
+nfcPlugSpan|12 mm|Unverified|Illustrative connector/wire span
+nfcPlugRun|6 mm|Unverified|Illustrative connector height-axis footprint
+nfcCover|1.20 mm|Proposed|Future NFC cover thickness
+nfcAirGapMin|1.00 mm|Proposed|Future minimum spool-to-cover air gap
+nfcAirGapMax|2.00 mm|Proposed|Future maximum spool-to-cover air gap
+gpioLength|63.00 mm|Published (owner drawing)|GPIO breakout PCB length
+gpioWidth|17.50 mm|Published (owner drawing)|GPIO breakout PCB width
+terminalLength|51.80 mm|Published (owner drawing)|Terminal block length
+gpioHolePitch|58.00 mm|Published (owner drawing)|Mounting hole pitch
+gpioBareHeight|11.60 mm|Published (approx., owner drawing)|Board without standoffs
+gpioStandoff|10.00 mm|Published (owner drawing)|Plastic standoff height
+gpioScrew|2.50 mm|Published (owner drawing)|M2.5 screw size
+gpioScrewLength|6.00 mm|Published (owner drawing)|Supplied screw length
+gpioEarlierDepth|25.88 mm|Measured (earlier)|Assembled thickness
+gpioAssemblyDepth|26.33 mm|Measured (updated)|Assembled thickness
+gpioWiredWidth|29.27 mm|Measured|Width with wiring
+gpioReserveLength|70.00 mm|Proposed|Clearance envelope length
+gpioReserveWidth|35.00 mm|Proposed|Clearance envelope width
+gpioReserveHeight|35.00 mm|Proposed|Clearance envelope height
+gpioBoardThickness|1.60 mm|Unverified|Simplified PCB model thickness
+gpioTerminalWidth|7 mm|Unverified|Terminal and ribbon connector footprints
+gpioToolDepth|30 mm|Proposed|Driver access above terminals
+maxDiameterRecorded|200.03 mm|Calculated from tape (approx.)|7 7/8 inches, not precision-caliper data
+maxDiameter|200.00 mm|Reference envelope|Rounded maximum reference diameter
+maxWidth|68.00 mm|Measured (approx.)|Maximum reference width
+minDiameter|140.00 mm|Measured|Small spool diameter
+minWidth|36.50 mm|Measured|Small spool width
+trayDepth|75 mm|Proposed|Usable cradle depth
+tagHeight|48 mm|Measured|Bambu tag height above spool bottom at six o'clock
+priorNfcGap|4 mm|Estimated|Prior reader-to-spool distance
+footWidth|20.57 mm|Calculated from published nominal|FurniMate 0.81 inch, rounded
+footHeight|7.62 mm|Calculated from published nominal|FurniMate 0.30 inch
+footPad|22 mm|Proposed|Square rubber-foot mounting pad
+viewAngle|35 deg|Verified in source mesh|Inclination above horizontal

@@ -1,0 +1,100 @@
+"""Build local FreeCAD review files and capture views from the editor."""
+from pathlib import Path
+import sys
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Mesh
+from PySide import QtCore, QtWidgets
+
+SCRIPTS = Path(App.ConfigGet("UserParameter")).parent.parent / "scripts"
+# When FreeCAD runs this as an FCMacro it does not always populate __file__.
+if "__file__" in globals() and Path(__file__).is_file():
+    SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+from build_hardware import ROOT, MODEL, save_model, validate_shapes
+
+LOCAL = ROOT / "cad" / "reference"
+STATUS = ROOT / "validation" / "freecad-gui.local.txt"
+
+
+def capture(doc, path, view_name="viewAxonometric"):
+    view = Gui.getDocument(doc.Name).activeView()
+    getattr(view, view_name)()
+    view.fitAll()
+    Gui.updateGui()
+    view.saveImage(str(path), 1500, 1000, "White")
+
+
+def inspect_meshes():
+    source = ROOT / "references"
+    doc = App.newDocument("TScaleOriginal")
+    doc.Label = "T-Scale | local mesh inspection"
+    doc.Comment = "Local-only mesh reference. Base X and Y indexed by screw centers, Z is provisional. Other meshes retain print placements and are hidden."
+    views = doc.addObject("App::DocumentObjectGroup", "BodyAndBase")
+    views.Label = "Body and base | preliminary registration"
+    parts = doc.addObject("App::DocumentObjectGroup", "PrintLayout")
+    parts.Label = "Other parts | source print placements"
+    inventory = []
+    for path in sorted(source.rglob("*.stl")):
+        index = int(path.name.split("_")[1])
+        obj = doc.addObject("Mesh::Feature", f"SourceMesh{index}")
+        obj.Label = path.stem.split("_", 2)[2]
+        obj.Mesh = Mesh.Mesh(str(path))
+        obj.addProperty("App::PropertyString", "SourceFile", "Reference").SourceFile = path.relative_to(source).as_posix()
+        if index == 6:
+            obj.Placement.Base = App.Vector(-413.5, 5.98, 3.0)
+        (views if index in (5, 6) else parts).addObject(obj)
+        obj.ViewObject.ShapeColor = {5: (0.20, 0.39, 0.52), 6: (0.70, 0.60, 0.38)}.get(index, (0.4, 0.55, 0.42))
+        if "Shaded" in obj.ViewObject.listDisplayModes():
+            obj.ViewObject.DisplayMode = "Shaded"
+        obj.Visibility = index == 5
+        inventory.append((obj.Name, obj.Mesh.CountFacets))
+    doc.recompute()
+    capture(doc, LOCAL / "T-Scale body.png")
+    doc.getObject("SourceMesh5").Visibility = False
+    doc.getObject("SourceMesh6").Visibility = True
+    capture(doc, LOCAL / "T-Scale base.png")
+    doc.getObject("SourceMesh5").Visibility = True
+    Gui.activeDocument().activeView().fitAll()
+    path = LOCAL / "T-Scale Original - LOCAL.FCStd"
+    doc.saveAs(str(path))
+    App.closeDocument(doc.Name)
+    restored = App.openDocument(str(path))
+    restored.recompute()
+    result = [(name, restored.getObject(name).Mesh.CountFacets) for name, _ in inventory]
+    if result != inventory:
+        raise RuntimeError("Mesh counts changed on FreeCAD reopen")
+    App.closeDocument(restored.Name)
+    return inventory
+
+
+def review():
+    doc = save_model()
+    capture(doc, ROOT / "cad" / "hardware" / "Hardware isometric.png")
+    for name in ("DisplayHardware", "LoadCellHardware", "NFCAndADC", "GPIOHardware", "Spools", "RubberFeet"):
+        doc.getObject(name).Visibility = name == "DisplayHardware"
+    for name in ("NFCWire", "ADCFirstWire", "ADCSecondWire", "GPIOReserve", "GPIODriver", "FlexAbove", "FlexBelow"):
+        doc.getObject(name).Visibility = False
+    doc.UnverifiedGeometry.Visibility = False
+    capture(doc, ROOT / "cad" / "hardware" / "Display service volumes.png")
+    App.closeDocument(doc.Name)
+    doc = App.openDocument(str(MODEL))
+    doc.recompute()
+    count = validate_shapes(doc)
+    if doc.PiAirflow.ViewObject.Transparency != 75 or doc.DisplayPower.ViewObject.Transparency != 78:
+        raise RuntimeError("Clearance view properties were not restored")
+    App.closeDocument(doc.Name)
+    inventory = inspect_meshes()
+    STATUS.write_text(f"GUI reopen passed: {count} checked hardware and clearance solids.\n"
+                      f"Clearance view properties survived reopen.\nReference mesh reopen: {inventory}\n",
+                      encoding="utf-8")
+
+
+try:
+    review()
+except Exception:
+    STATUS.write_text(traceback.format_exc(), encoding="utf-8")
+finally:
+    QtCore.QTimer.singleShot(0, QtWidgets.QApplication.instance().quit)

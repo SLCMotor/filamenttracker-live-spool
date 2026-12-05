@@ -1,0 +1,18 @@
+# Live Spool V2
+
+Mechanical development for the Raspberry Pi 5 Live Spool weighing and NFC station. Phase 1 establishes the reference geometry and the hardware measurement baseline. In the FreeCAD document the components are arranged for inspection, with no installed layout assigned.
+
+## Review
+
+- [Hardware reference FreeCAD document](cad/hardware/Live%20Spool%20V2%20Hardware.FCStd), [hardware overview](cad/hardware/Hardware%20isometric.png) and [display and service volumes](cad/hardware/Display%20service%20volumes.png).
+- [T-Scale geometry and component inventory](docs/REFERENCE_GEOMETRY.md), [preliminary compatibility](docs/COMPATIBILITY.md) and [validation record](docs/VALIDATION.md).
+- [Measurement register](docs/HARDWARE_MEASUREMENTS.md) and [FreeCAD parameter source](hardware/measurements/parameters.psv).
+- [Project scope](docs/PROJECT_SCOPE.md), [design requirements](docs/DESIGN_REQUIREMENTS.md), [approved decisions](docs/DESIGN_DECISIONS.md), [open issues](docs/OPEN_ISSUES.md) and [roadmap](docs/DEVELOPMENT_ROADMAP.md).
+
+The Windows working copy is on branch `mechanical/live-spool-v2` in [SLCMotor/filamenttracker-live-spool](https://github.com/SLCMotor/filamenttracker-live-spool). Within that working copy the project is under `hardware/LiveSpool-V2/`. The supplied files in the parent workspace's `references/` were copied with matching SHA-256 hashes. See [reference sources and local file locations](docs/REFERENCE_SOURCES.md).
+
+## Editing the hardware model
+
+Open the FCStd in FreeCAD 1.1.3. Edit the **Value** column of the **Parameters and measurement evidence** spreadsheet and recompute. Keep the associated evidence class in view when changing dimensions. The model is built from native FreeCAD primitives and Boolean cuts. The schematic display is rear-side up, with +X to the right when viewed from the rear and +Z normal to the glass toward the Pi. The spool axes run along Y, corresponding to front-to-rear in the station. Light gray and board colors represent physical outlines, amber indicates unverified geometry, blue indicates wiring reservations, cyan indicates airflow, and violet indicates tool access or free flexure.
+
+For a durable parameter change, update the source register as well as the document or rebuild the document from the register. See [validation commands](docs/VALIDATION.md) for the FreeCAD macro and local mesh inspection.
