@@ -1,0 +1,34 @@
+# Alias|FreeCAD value|Basis
+width|197 mm|Target outer envelope
+depth|203.6 mm|Target outer envelope
+height|113.6 mm|Maximum stationary height, excluding feet
+wall|3 mm|Initial allowance, including floor and rear wall
+frontLipY|9 mm|Lower edge of glass above the front
+frontLipZ|35 mm|Raised lower edge of glass
+tilt|35 deg|Approved display angle, fixed in component rotation
+screenHeight|102.25 mm|Phase 1 glass size
+screenY|=frontLipY + screenHeight * cos(tilt) / 2|Glass midpoint Y
+screenZ|=frontLipZ + screenHeight * sin(tilt) / 2|Glass midpoint Z
+trayBed|40.5 mm|Spool tangency height on analytic cradle
+trayBottom|36 mm|Moving cradle floor
+trayRadius|104 mm|Analytic near-matching profile for placement
+trayHalf|62 mm|Symmetric spool support contact profile extent
+usableCradle|75 mm|Axial clear surface between lip reservations
+nfcSkin|1.2 mm|Cover material at scan face
+nfcCavity|10 mm|Reader and wire depth budget
+airGap|1.5 mm|Nominal rear spool face to cover
+tagHeight|48 mm|Bambu six-o'clock datum above bottom
+coverY|=depth - wall - nfcCavity - nfcSkin|Outer face of stationary NFC cover
+spoolRear|=coverY - airGap|Common rear datum for independently reviewed spools
+trayFront|=spoolRear - usableCradle|Front end of usable depth
+tagZ|=trayBed + tagHeight|Installed tag datum for the large spool
+loadStart|=spoolRear - 78.4 mm|Fixed end front datum
+loadZ|19 mm|Bottom of load cell bar
+footX|74 mm|Provisional lateral support pattern
+footFrontY|23 mm|Feet center front
+footRearY|=depth - 23.6 mm|Feet center rear
+footTall|7.62 mm|Nominal uncompressed body
+screwX|82 mm|Provisional clearance dim, outside each pad in Y
+frontScrewY|47 mm|Provisional recessed M4 tool site
+rearScrewY|=depth - 47 mm|Provisional recessed M4 tool site
+release|38 mm|Display removal normal travel trial

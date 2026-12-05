@@ -1,0 +1,1222 @@
+{
+  "solid_objects": 73,
+  "physical_pairs": 153,
+  "physical_overlaps": {},
+  "intended_contacts": {
+    "LoadCell / FixedSupport": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "LoadCell / MovingSaddle": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "CradleSurface / MovingSaddle": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / CradleSurface": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / CradleSurface": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / RearAxialStop": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / RearAxialStop": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    }
+  },
+  "clearances": {
+    "PiStack / Floor": {
+      "mm": 3.487,
+      "overlap_mm3": 0.0
+    },
+    "PiStack / LoadCell": {
+      "mm": 9.446,
+      "overlap_mm3": 0.0
+    },
+    "PiStack / CradleSurface": {
+      "mm": 9.832,
+      "overlap_mm3": 0.0
+    },
+    "PiStack / MaximumSpool": {
+      "mm": 16.938,
+      "overlap_mm3": 0.0
+    },
+    "DisplayGlass / MaximumSpool": {
+      "mm": 26.213,
+      "overlap_mm3": 0.0
+    },
+    "DisplayGlass / MinimumSpool": {
+      "mm": 57.713,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / NFCSkin": {
+      "mm": 1.5,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / NFCSkin": {
+      "mm": 1.5,
+      "overlap_mm3": 0.0
+    },
+    "CradleSurface / NFCSkin": {
+      "mm": 12.395,
+      "overlap_mm3": 0.0
+    },
+    "RearAxialStop / NFCSkin": {
+      "mm": 13.509,
+      "overlap_mm3": 0.0
+    },
+    "NFCPlug / NFCRear": {
+      "mm": 0.35,
+      "overlap_mm3": 0.0
+    },
+    "FixedSupport / MovingSaddle": {
+      "mm": 36.291,
+      "overlap_mm3": 0.0
+    },
+    "GPIOStandoff1 / CradleSurface": {
+      "mm": 1.0,
+      "overlap_mm3": 0.0
+    },
+    "GPIOStandoff2 / CradleSurface": {
+      "mm": 1.0,
+      "overlap_mm3": 0.0
+    },
+    "GPIOClearance / CradleSurface": {
+      "mm": 1.0,
+      "overlap_mm3": 0.0
+    },
+    "GPIOClearance / MaximumSpool": {
+      "mm": 15.906,
+      "overlap_mm3": 0.0
+    },
+    "RibbonFold / Floor": {
+      "mm": 5.215,
+      "overlap_mm3": 0.0
+    },
+    "RibbonFold / LoadCell": {
+      "mm": 5.655,
+      "overlap_mm3": 0.0
+    },
+    "RibbonFold / CradleSurface": {
+      "mm": 4.558,
+      "overlap_mm3": 0.0
+    },
+    "OptimizedPower / Floor": {
+      "mm": 2.594,
+      "overlap_mm3": 0.0
+    },
+    "OptimizedPower / CradleSurface": {
+      "mm": 6.558,
+      "overlap_mm3": 0.0
+    },
+    "PowerRoute / Floor": {
+      "mm": 3.5,
+      "overlap_mm3": 0.0
+    },
+    "PowerRoute / GPIOClearance": {
+      "mm": 1.09,
+      "overlap_mm3": 0.0
+    },
+    "RibbonRoute / PowerRoute": {
+      "mm": 2.186,
+      "overlap_mm3": 0.0
+    },
+    "ADCGPIO / FixedSupport": {
+      "mm": 14.0,
+      "overlap_mm3": 0.0
+    },
+    "RibbonRoute / FixedSupport": {
+      "mm": 3.059,
+      "overlap_mm3": 0.0
+    },
+    "RibbonRoute / ADCGPIO": {
+      "mm": 2.049,
+      "overlap_mm3": 0.0
+    },
+    "USBRoute / PiStack": {
+      "mm": 1.3,
+      "overlap_mm3": 0.0
+    },
+    "NFCWireRun / CradleSurface": {
+      "mm": 6.1,
+      "overlap_mm3": 0.0
+    },
+    "NFCWireRun / FlexUnderBar": {
+      "mm": 5.862,
+      "overlap_mm3": 0.0
+    },
+    "LoadWire / FlexUnderBar": {
+      "mm": 17.131,
+      "overlap_mm3": 0.0
+    },
+    "RibbonRoute / FlexUnderBar": {
+      "mm": 21.005,
+      "overlap_mm3": 0.0
+    },
+    "ADCGPIO / FlexUnderBar": {
+      "mm": 35.345,
+      "overlap_mm3": 0.0
+    },
+    "FanReservation / RibbonFold": {
+      "mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    "FanReservation / RibbonRoute": {
+      "mm": 2.001,
+      "overlap_mm3": 0.0
+    },
+    "FanReservation / OptimizedPower": {
+      "mm": 23.0,
+      "overlap_mm3": 0.0
+    },
+    "MidChannel / CradleSurface": {
+      "mm": 19.9,
+      "overlap_mm3": 0.0
+    },
+    "MidChannel / LoadCell": {
+      "mm": 16.5,
+      "overlap_mm3": 0.0
+    },
+    "MidChannel / RibbonRoute": {
+      "mm": 1.488,
+      "overlap_mm3": 0.0
+    },
+    "DisplayLift / Floor": {
+      "mm": 32.0,
+      "overlap_mm3": 0.0
+    },
+    "DisplayLift / CradleSurface": {
+      "mm": 38.295,
+      "overlap_mm3": 0.0
+    },
+    "DisplayLift / MaximumSpool": {
+      "mm": 27.142,
+      "overlap_mm3": 0.0
+    },
+    "DriverGPIO / PowerRoute": {
+      "mm": 11.679,
+      "overlap_mm3": 0.0
+    },
+    "DriverGPIO / RibbonRoute": {
+      "mm": 1.72,
+      "overlap_mm3": 0.0
+    },
+    "DriverADC / LoadWire": {
+      "mm": 3.0,
+      "overlap_mm3": 0.0
+    },
+    "DisplayTool1 / Floor": {
+      "mm": 0.0,
+      "overlap_mm3": 83.962
+    },
+    "DisplayTool2 / Floor": {
+      "mm": 0.0,
+      "overlap_mm3": 83.962
+    },
+    "DisplayTool3 / Floor": {
+      "mm": 49.412,
+      "overlap_mm3": 0.0
+    },
+    "DisplayTool4 / Floor": {
+      "mm": 49.412,
+      "overlap_mm3": 0.0
+    },
+    "M4Approach1 / Pad1": {
+      "mm": 8.0,
+      "overlap_mm3": 0.0
+    },
+    "M4Approach2 / Pad2": {
+      "mm": 7.4,
+      "overlap_mm3": 0.0
+    },
+    "M4Approach3 / Pad3": {
+      "mm": 8.0,
+      "overlap_mm3": 0.0
+    },
+    "M4Approach4 / Pad4": {
+      "mm": 7.4,
+      "overlap_mm3": 0.0
+    },
+    "LowerPowerSensitivity / Floor": {
+      "mm": 0.0,
+      "overlap_mm3": 747.114
+    },
+    "MaximumSpool / DisplayFrame": {
+      "mm": 23.93,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / PiStack": {
+      "mm": 16.938,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / LoadCell": {
+      "mm": 8.81,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / Floor": {
+      "mm": 37.5,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / ADC": {
+      "mm": 40.818,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / GPIOTerminals": {
+      "mm": 28.536,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool / NFCRear": {
+      "mm": 12.7,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / DisplayFrame": {
+      "mm": 55.43,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / PiStack": {
+      "mm": 48.369,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / LoadCell": {
+      "mm": 8.81,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / Floor": {
+      "mm": 37.5,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / ADC": {
+      "mm": 45.026,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / GPIOTerminals": {
+      "mm": 31.958,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool / NFCRear": {
+      "mm": 12.7,
+      "overlap_mm3": 0.0
+    }
+  },
+  "release_38mm_at_2mm_intervals": {
+    "DisplayFrame / Floor": 27.413,
+    "DisplayFrame / LoadCell": 54.756,
+    "DisplayFrame / CradleSurface": 32.695,
+    "DisplayFrame / NFCBoard": 95.63,
+    "DisplayFrame / NFCSkin": 93.43,
+    "PiStack / Floor": 3.487,
+    "PiStack / LoadCell": 9.446,
+    "PiStack / CradleSurface": 9.832,
+    "PiStack / NFCBoard": 93.019,
+    "PiStack / NFCSkin": 88.067
+  },
+  "bounds": {
+    "MaximumSpool": [
+      [
+        -100.0,
+        119.9,
+        40.5
+      ],
+      [
+        100.0,
+        187.9,
+        240.5
+      ]
+    ],
+    "GPIOTerminals": [
+      [
+        53.0,
+        123.6,
+        13.4
+      ],
+      [
+        60.0,
+        175.4,
+        23.4
+      ]
+    ],
+    "NFCBoard": [
+      [
+        -20.5,
+        191.6,
+        67.15
+      ],
+      [
+        20.5,
+        195.6,
+        109.85
+      ]
+    ],
+    "CradleSurface": [
+      [
+        -62.0,
+        112.9,
+        36.0
+      ],
+      [
+        62.0,
+        187.9,
+        61.001
+      ]
+    ],
+    "Floor": [
+      [
+        -98.5,
+        0.0,
+        0.0
+      ],
+      [
+        98.5,
+        203.6,
+        3.0
+      ]
+    ],
+    "FlexUnderBar": [
+      [
+        -9.0,
+        129.5,
+        16.0
+      ],
+      [
+        9.0,
+        185.5,
+        19.0
+      ]
+    ],
+    "OuterLimit": [
+      [
+        -98.5,
+        0.0,
+        0.0
+      ],
+      [
+        98.5,
+        203.6,
+        113.6
+      ]
+    ],
+    "RibbonFold": [
+      [
+        -41.0,
+        91.272,
+        8.215
+      ],
+      [
+        -12.0,
+        120.766,
+        41.393
+      ]
+    ],
+    "DisplayTool3": [
+      [
+        72.5,
+        92.064,
+        52.412
+      ],
+      [
+        82.5,
+        117.463,
+        82.723
+      ]
+    ],
+    "GPIOBoard": [
+      [
+        53.0,
+        118.0,
+        23.4
+      ],
+      [
+        70.5,
+        181.0,
+        25.0
+      ]
+    ],
+    "Pad3": [
+      [
+        63.0,
+        12.0,
+        -0.1
+      ],
+      [
+        85.0,
+        34.0,
+        -0.0
+      ]
+    ],
+    "LoadWire": [
+      [
+        -66.0,
+        106.0,
+        11.0
+      ],
+      [
+        3.0,
+        130.0,
+        27.0
+      ]
+    ],
+    "GPIOStandoff1": [
+      [
+        59.75,
+        118.5,
+        25.0
+      ],
+      [
+        63.75,
+        122.5,
+        35.0
+      ]
+    ],
+    "NFCWireRun": [
+      [
+        -62.0,
+        159.0,
+        10.0
+      ],
+      [
+        3.0,
+        200.0,
+        69.0
+      ]
+    ],
+    "Pad1": [
+      [
+        -85.0,
+        12.0,
+        -0.1
+      ],
+      [
+        -63.0,
+        34.0,
+        -0.0
+      ]
+    ],
+    "MovingSaddle": [
+      [
+        -7.0,
+        163.5,
+        31.69
+      ],
+      [
+        7.0,
+        183.5,
+        36.0
+      ]
+    ],
+    "M4Approach1": [
+      [
+        -87.0,
+        42.0,
+        -14.0
+      ],
+      [
+        -77.0,
+        52.0,
+        3.0
+      ]
+    ],
+    "DisplayLift": [
+      [
+        -82.55,
+        -12.796,
+        35.0
+      ],
+      [
+        82.55,
+        92.758,
+        124.776
+      ]
+    ],
+    "OptimizedPower": [
+      [
+        40.0,
+        94.548,
+        5.594
+      ],
+      [
+        55.0,
+        122.569,
+        40.246
+      ]
+    ],
+    "FixedSupport": [
+      [
+        -7.0,
+        109.5,
+        3.0
+      ],
+      [
+        7.0,
+        129.5,
+        19.0
+      ]
+    ],
+    "Pad2": [
+      [
+        -85.0,
+        169.0,
+        -0.1
+      ],
+      [
+        -63.0,
+        191.0,
+        -0.0
+      ]
+    ],
+    "Tag": [
+      [
+        -0.55,
+        187.35,
+        87.95
+      ],
+      [
+        0.55,
+        188.45,
+        89.05
+      ]
+    ],
+    "M4Approach3": [
+      [
+        77.0,
+        42.0,
+        -14.0
+      ],
+      [
+        87.0,
+        52.0,
+        3.0
+      ]
+    ],
+    "LowerPowerSensitivity": [
+      [
+        36.0,
+        66.369,
+        -13.334
+      ],
+      [
+        48.0,
+        102.091,
+        27.545
+      ]
+    ],
+    "M4Approach2": [
+      [
+        -87.0,
+        151.6,
+        -14.0
+      ],
+      [
+        -77.0,
+        161.6,
+        3.0
+      ]
+    ],
+    "GPIOClearance": [
+      [
+        48.0,
+        114.5,
+        0.0
+      ],
+      [
+        83.0,
+        184.5,
+        35.0
+      ]
+    ],
+    "M4Approach4": [
+      [
+        77.0,
+        151.6,
+        -14.0
+      ],
+      [
+        87.0,
+        161.6,
+        3.0
+      ]
+    ],
+    "NFCPlug": [
+      [
+        -6.0,
+        195.6,
+        67.15
+      ],
+      [
+        6.0,
+        200.25,
+        73.15
+      ]
+    ],
+    "DisplayTool1": [
+      [
+        72.5,
+        16.702,
+        -0.357
+      ],
+      [
+        82.5,
+        42.101,
+        29.954
+      ]
+    ],
+    "PiStack": [
+      [
+        -42.5,
+        31.155,
+        6.487
+      ],
+      [
+        42.5,
+        103.068,
+        75.797
+      ]
+    ],
+    "DriverGPIO": [
+      [
+        52.0,
+        123.6,
+        -40.0
+      ],
+      [
+        62.0,
+        176.6,
+        13.4
+      ]
+    ],
+    "NFCSkin": [
+      [
+        -24.0,
+        189.4,
+        56.0
+      ],
+      [
+        24.0,
+        190.6,
+        113.6
+      ]
+    ],
+    "GPIORibbonPort": [
+      [
+        63.5,
+        123.6,
+        13.4
+      ],
+      [
+        70.5,
+        175.4,
+        23.4
+      ]
+    ],
+    "RearAxialStop": [
+      [
+        -15.0,
+        187.9,
+        36.0
+      ],
+      [
+        15.0,
+        188.9,
+        42.5
+      ]
+    ],
+    "DisplayFrame": [
+      [
+        -82.55,
+        9.929,
+        30.413
+      ],
+      [
+        82.55,
+        95.97,
+        92.321
+      ]
+    ],
+    "RibbonRoute": [
+      [
+        -27.0,
+        94.0,
+        6.0
+      ],
+      [
+        67.0,
+        127.0,
+        27.0
+      ]
+    ],
+    "DisplayTool2": [
+      [
+        -82.5,
+        16.702,
+        -0.357
+      ],
+      [
+        -72.5,
+        42.101,
+        29.954
+      ]
+    ],
+    "ADCGPIO": [
+      [
+        -73.5,
+        90.5,
+        3.5
+      ],
+      [
+        63.5,
+        146.5,
+        16.5
+      ]
+    ],
+    "DisplayGlass": [
+      [
+        -82.55,
+        9.0,
+        33.673
+      ],
+      [
+        82.55,
+        93.687,
+        93.648
+      ]
+    ],
+    "FanReservation": [
+      [
+        -10.0,
+        79.312,
+        11.325
+      ],
+      [
+        17.0,
+        103.152,
+        33.445
+      ]
+    ],
+    "PowerRoute": [
+      [
+        42.5,
+        100.5,
+        6.5
+      ],
+      [
+        94.5,
+        208.5,
+        15.5
+      ]
+    ],
+    "FrontAxialStop": [
+      [
+        -15.0,
+        111.9,
+        36.0
+      ],
+      [
+        15.0,
+        112.9,
+        42.5
+      ]
+    ],
+    "MinimumSpool": [
+      [
+        -70.0,
+        151.4,
+        40.5
+      ],
+      [
+        70.0,
+        187.9,
+        180.5
+      ]
+    ],
+    "DisplayTool4": [
+      [
+        -82.5,
+        92.064,
+        52.412
+      ],
+      [
+        -72.5,
+        117.463,
+        82.723
+      ]
+    ],
+    "Pad4": [
+      [
+        63.0,
+        169.0,
+        -0.1
+      ],
+      [
+        85.0,
+        191.0,
+        -0.0
+      ]
+    ],
+    "USBRoute": [
+      [
+        -92.2,
+        58.8,
+        28.8
+      ],
+      [
+        -43.8,
+        96.2,
+        61.2
+      ]
+    ],
+    "MidChannel": [
+      [
+        -49.0,
+        85.0,
+        15.0
+      ],
+      [
+        34.0,
+        93.0,
+        37.0
+      ]
+    ],
+    "DriverADC": [
+      [
+        -86.0,
+        115.6,
+        0.0
+      ],
+      [
+        -52.0,
+        152.6,
+        8.0
+      ]
+    ],
+    "ADC": [
+      [
+        -84.0,
+        120.0,
+        8.0
+      ],
+      [
+        -58.7,
+        143.0,
+        12.5
+      ]
+    ],
+    "LoadCell": [
+      [
+        -6.345,
+        109.5,
+        19.0
+      ],
+      [
+        6.345,
+        184.8,
+        31.69
+      ]
+    ],
+    "GPIOStandoff2": [
+      [
+        59.75,
+        176.5,
+        25.0
+      ],
+      [
+        63.75,
+        180.5,
+        35.0
+      ]
+    ],
+    "NFCRear": [
+      [
+        -24.0,
+        200.6,
+        52.0
+      ],
+      [
+        24.0,
+        203.6,
+        113.6
+      ]
+    ]
+  },
+  "alternatives": [
+    {
+      "trial": "Low original-outline trial",
+      "width_depth_height_mm": [
+        197,
+        203.6,
+        113.6
+      ],
+      "glass_lower_edge_z": 29,
+      "clearance": {
+        "PiStack / Floor": {
+          "mm": 0.0,
+          "overlap_mm3": 571.148
+        },
+        "OptimizedPower / Floor": {
+          "mm": 0.0,
+          "overlap_mm3": 182.537
+        },
+        "RibbonFold / Floor": {
+          "mm": 0.0,
+          "overlap_mm3": 19.03
+        },
+        "PiStack / CradleSurface": {
+          "mm": 10.401,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / CradleSurface": {
+          "mm": 8.0,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / CradleSurface": {
+          "mm": 10.0,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / CradleSurface": {
+          "mm": 19.9,
+          "overlap_mm3": 0.0
+        },
+        "FanReservation / RibbonRoute": {
+          "mm": 0.0,
+          "overlap_mm3": 43.324
+        },
+        "MidChannel / RibbonRoute": {
+          "mm": 1.488,
+          "overlap_mm3": 0.0
+        }
+      }
+    },
+    {
+      "trial": "Shortened plan trial",
+      "width_depth_height_mm": [
+        197,
+        197,
+        113.6
+      ],
+      "glass_lower_edge_z": 35,
+      "clearance": {
+        "PiStack / Floor": {
+          "mm": 3.487,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / Floor": {
+          "mm": 2.594,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / Floor": {
+          "mm": 5.215,
+          "overlap_mm3": 0.0
+        },
+        "PiStack / CradleSurface": {
+          "mm": 3.232,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / CradleSurface": {
+          "mm": 0.0,
+          "overlap_mm3": 22.189
+        },
+        "OptimizedPower / CradleSurface": {
+          "mm": 1.152,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / CradleSurface": {
+          "mm": 13.3,
+          "overlap_mm3": 0.0
+        },
+        "FanReservation / RibbonRoute": {
+          "mm": 0.0,
+          "overlap_mm3": 12.011
+        },
+        "MidChannel / RibbonRoute": {
+          "mm": 0.0,
+          "overlap_mm3": 362.002
+        }
+      }
+    },
+    {
+      "trial": "Near-width-preserving trim",
+      "width_depth_height_mm": [
+        197,
+        203,
+        113.6
+      ],
+      "glass_lower_edge_z": 35,
+      "clearance": {
+        "PiStack / Floor": {
+          "mm": 3.487,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / Floor": {
+          "mm": 2.594,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / Floor": {
+          "mm": 5.215,
+          "overlap_mm3": 0.0
+        },
+        "PiStack / CradleSurface": {
+          "mm": 9.232,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / CradleSurface": {
+          "mm": 4.067,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / CradleSurface": {
+          "mm": 6.067,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / CradleSurface": {
+          "mm": 19.3,
+          "overlap_mm3": 0.0
+        },
+        "FanReservation / RibbonRoute": {
+          "mm": 1.682,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / RibbonRoute": {
+          "mm": 0.891,
+          "overlap_mm3": 0.0
+        }
+      }
+    },
+    {
+      "trial": "Recommended layout",
+      "width_depth_height_mm": [
+        197,
+        203.6,
+        113.6
+      ],
+      "glass_lower_edge_z": 35,
+      "clearance": {
+        "PiStack / Floor": {
+          "mm": 3.487,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / Floor": {
+          "mm": 2.594,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / Floor": {
+          "mm": 5.215,
+          "overlap_mm3": 0.0
+        },
+        "PiStack / CradleSurface": {
+          "mm": 9.832,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / CradleSurface": {
+          "mm": 4.558,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / CradleSurface": {
+          "mm": 6.558,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / CradleSurface": {
+          "mm": 19.9,
+          "overlap_mm3": 0.0
+        },
+        "FanReservation / RibbonRoute": {
+          "mm": 2.001,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / RibbonRoute": {
+          "mm": 1.488,
+          "overlap_mm3": 0.0
+        }
+      }
+    },
+    {
+      "trial": "Raised contingency",
+      "width_depth_height_mm": [
+        197,
+        210,
+        119.6
+      ],
+      "glass_lower_edge_z": 41,
+      "clearance": {
+        "PiStack / Floor": {
+          "mm": 9.487,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / Floor": {
+          "mm": 8.594,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / Floor": {
+          "mm": 11.215,
+          "overlap_mm3": 0.0
+        },
+        "PiStack / CradleSurface": {
+          "mm": 16.232,
+          "overlap_mm3": 0.0
+        },
+        "RibbonFold / CradleSurface": {
+          "mm": 6.36,
+          "overlap_mm3": 0.0
+        },
+        "OptimizedPower / CradleSurface": {
+          "mm": 8.36,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / CradleSurface": {
+          "mm": 26.3,
+          "overlap_mm3": 0.0
+        },
+        "FanReservation / RibbonRoute": {
+          "mm": 9.978,
+          "overlap_mm3": 0.0
+        },
+        "MidChannel / RibbonRoute": {
+          "mm": 7.854,
+          "overlap_mm3": 0.0
+        }
+      }
+    }
+  ],
+  "height_to_tag": 88.5,
+  "cradle_edge_angle_degrees": 36.59493095557086,
+  "radial_center_rise_mm": {
+    "large": 0.7885191161310612,
+    "small": 6.70241248711402
+  },
+  "local_mesh_bounds": {
+    "1": [
+      107.806,
+      121.191,
+      83.8
+    ],
+    "2": [
+      40.154,
+      42.165,
+      66.454
+    ],
+    "3": [
+      192.6,
+      12.0,
+      4.0
+    ],
+    "4": [
+      192.6,
+      12.0,
+      4.0
+    ],
+    "5": [
+      197.0,
+      203.601,
+      113.6
+    ],
+    "6": [
+      192.4,
+      184.15,
+      22.0
+    ]
+  }
+}

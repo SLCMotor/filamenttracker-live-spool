@@ -12,4 +12,4 @@
 | 8 | Test-fit coupons, assembly, thermal, weighing and NFC read/write validation. |
 | 9 | Manufacturing files, assembly instructions and supporting documentation. |
 
-Phase 2 requires owner approval. Start it with measurements of the display mounting datums, the fitted 90° adapter and ribbon bend, the fan, and the load-cell mounting faces before selecting an enclosure depth.
+Phase 2 established the preliminary 197 × 203.60 × 113.60 mm package at 35°. Phase 3 requires owner approval. Begin it with the installed display datums, the fitted 90° adapter and ribbon bend, and fan edges. Develop the removable four-post mount and glass seat, and verify the extraction path before refining the exterior.

@@ -1,0 +1,134 @@
+"""Save the two Phase 2 FreeCAD documents and render editor review views."""
+from pathlib import Path
+import sys
+import traceback
+from tempfile import TemporaryDirectory
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PIL import Image, ImageDraw, ImageFont
+from pivy import coin
+from PySide import QtCore, QtWidgets
+
+SCRIPTS = Path(App.ConfigGet("UserParameter")).parent.parent / "scripts"
+if "__file__" in globals() and Path(__file__).is_file():
+    SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+from build_packaging import LOCAL, MODEL, ROOT, V, concept
+
+VIEWS = ROOT / "cad" / "assemblies" / "phase2-views"
+STATUS = ROOT / "validation" / "packaging-gui.local.txt"
+FONT_DIR = Path("C:/Windows/Fonts")
+
+
+def iso_from(eye):
+    horizontal = V(eye.y, -eye.x, 0).negative()
+    vertical = eye.cross(horizontal)
+    return App.Rotation(horizontal, vertical, eye, "ZXY")
+
+
+def show(doc, keys):
+    for name in ("Display", "Load", "Cradle", "Large", "Small", "NFC", "Amplifier", "GPIO", "Feet",
+                 "Wiring", "Airflow", "Service", "Enclosure", "Appearance"):
+        group = doc.getObject(name)
+        group.Visibility = name in keys
+    for name in ("CradleBlank", "CradleArc", "LowerPowerSensitivity", "Tag", "OriginalReference"):
+        doc.getObject(name).Visibility = False
+    doc.OuterLimit.Visibility = "OuterBox" in keys
+    if "Enclosure" in keys:
+        doc.Floor.Visibility = True
+        doc.Floor.ViewObject.Transparency = 72 if "OuterBox" in keys else 0
+    if "Display" in keys:
+        for name in ("DisplayGlass", "DisplayFrame"):
+            doc.getObject(name).Visibility = "Routing" not in keys
+    if "Service" in keys:
+        doc.DisplayLift.Visibility = "Routing" not in keys
+
+
+def set_camera(view, rotation):
+    camera = view.getCameraNode()
+    camera.orientation.setValue(coin.SbRotation(*rotation.Q))
+    view.fitAll()
+    Gui.updateGui()
+    actual = camera.orientation.getValue().getValue()
+    if abs(sum(x * y for x, y in zip(actual, rotation.Q))) < 0.999:
+        raise RuntimeError("Editor camera did not settle at the requested orientation")
+
+
+def image(doc, temp, file_name, title, subtitle, camera, groups):
+    show(doc, groups)
+    view = Gui.getDocument(doc.Name).activeView()
+    set_camera(view, camera)
+    path = temp / "viewport.png"
+    view.saveImage(str(path), 1760, 1220, "White")
+    picture = Image.open(path).convert("RGB")
+    canvas = Image.new("RGB", (1800, 1360), "white")
+    canvas.paste(picture, (20, 102))
+    draw = ImageDraw.Draw(canvas)
+    title_type = ImageFont.truetype(str(FONT_DIR / "segoeuib.ttf"), 46)
+    subtitle_type = ImageFont.truetype(str(FONT_DIR / "segoeui.ttf"), 23)
+    draw.text((56, 20), title, fill="#162832", font=title_type)
+    draw.text((58, 79), subtitle, fill="#4a5c66", font=subtitle_type)
+    draw.line((57, 120, 1742, 120), fill="#cad6db", width=2)
+    canvas.save(VIEWS / file_name, optimize=True)
+
+
+def run():
+    VIEWS.mkdir(parents=True, exist_ok=True)
+    doc = concept()
+    core = {"Display", "Load", "Cradle", "Large", "NFC", "Amplifier", "GPIO", "Feet", "Enclosure"}
+    under = core - {"Large", "Enclosure"}
+    front_iso = iso_from(V(1.15, -1.35, 1.0))
+    rear_iso = iso_from(V(-1.10, 1.45, 1.05))
+    headings = {"Front": iso_from(V(0,-1,0)), "Rear": iso_from(V(0,1,0)),
+                "Left": iso_from(V(-1,0,0)), "Right": iso_from(V(1,0,0)),
+                "Top": App.Rotation(), "Bottom": App.Rotation(V(1,0,0), 180)}
+    with TemporaryDirectory() as directory:
+        temp = Path(directory)
+        for idx, name in enumerate(("Front", "Rear", "Left", "Right", "Top", "Bottom"), 1):
+            image(doc, temp, f"{idx:02d} {name}.png", f"{name} view",
+                  "Hardware layout and cover plane  •  Ø200 mm spool case" if name != "Bottom" else
+                  "Closed cover datum and four independent feet  •  clearance callouts are in the section views",
+                  headings[name], core)
+        image(doc, temp, "07 Front isometric.png", "Front isometric", "Hardware placement  •  Ø200 mm spool",
+              front_iso, core)
+        image(doc, temp, "08 Rear isometric.png", "Rear isometric", "Fixed NFC cover and rear electronics",
+              rear_iso, core)
+        image(doc, temp, "09 Transparent packaging.png", "Transparent packaging",
+              "197 × 203.60 × 113.60 mm stationary boundary  •  small spool case  •  hardware and keepouts",
+              front_iso, (core - {"Large"}) | {"Small", "Wiring", "Airflow", "Service", "OuterBox"})
+        image(doc, temp, "13 Electronics and cable routing.png", "Electronics and cable routing",
+              "Cover removed  •  blue cable corridors, cyan airflow, violet driver and service reservations",
+              rear_iso, under | {"Wiring", "Airflow", "Service", "Routing"})
+        image(doc, temp, "15 Clean appearance.png", "Live Spool V2",
+              "Phase 2 appearance study  •  enclosure massing and Ø200 mm spool",
+              front_iso, {"Appearance", "NFC", "Cradle", "Large", "Feet"})
+    show(doc, core)
+    set_camera(Gui.getDocument(doc.Name).activeView(), front_iso)
+    doc.saveAs(str(MODEL))
+    App.closeDocument(doc.Name)
+    trusted = App.openDocument(str(MODEL))
+    trusted.recompute(None, True)
+    assert trusted.PiStack.ViewObject.Transparency == 25
+    assert trusted.OuterLimit.Visibility is False
+    assert trusted.Large.Visibility is True and trusted.Small.Visibility is False
+    App.closeDocument(trusted.Name)
+    local = concept(local=True)
+    show(local, core)
+    set_camera(Gui.getDocument(local.Name).activeView(), front_iso)
+    local.saveAs(str(LOCAL))
+    App.closeDocument(local.Name)
+    reopened = App.openDocument(str(LOCAL))
+    assert reopened.OriginalMesh5.Mesh.CountFacets == 1275086
+    assert reopened.OriginalMesh6.Mesh.CountFacets == 213824
+    App.closeDocument(reopened.Name)
+    STATUS.write_text("PASS: both Phase 2 documents reopened in FreeCAD, named views and colors verified, eleven screenshots captured.\n",
+                      encoding="utf-8")
+
+
+try:
+    run()
+except Exception:
+    STATUS.write_text(traceback.format_exc(), encoding="utf-8")
+finally:
+    QtCore.QTimer.singleShot(0, QtWidgets.QApplication.instance().quit)

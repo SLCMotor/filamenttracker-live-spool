@@ -12,3 +12,13 @@
 | Cradle and feet | Check sitting height and no stationary contact for both spool sizes and under load. Measure compressed foot clearance and evaluate bottom vent access at the actual installed height. |
 | Source license and branding | The supplied 7-inch file is identified as MakerWorld Exclusive. Obtain explicit permissions before redistributing mesh-derived files. Confirm page-specific licensing for the three secondary model listings before using their CAD assets. Obtain the owner's standalone approved logo if branding is desired. |
 | Manufacturing | Confirm printer/build volume, hardware engagement, service sequence, PETG fit and heat/creep performance during later authorized phases. |
+
+## Phase 2 disposition
+
+- **Envelope.** The 197 × 203.60 × 113.60 mm package remains viable at a 35° display angle with a raised glass datum and localized bends. Confirm actual connector, bend and fan locations using the measurement worksheet before setting the screen opening and side clearances.
+- **Power sensitivity.** The proposed localized upper/lateral route clears. A deep sweep at the low alternate adapter position reaches through the original floor plane. Record the fitted elbow's position and full attached cable sweep before choosing the final cover geometry.
+- **GPIO and NFC tight fits.** The modeled GPIO-to-cradle gap is 1.00 mm and the NFC connector-to-rear-boundary gap is 0.35 mm. Measure bracket and board tolerances and bound movement before detailing these areas.
+- **Service access.** Tool access for the lower display posts needs the removable cover off. Verify with the owner's drivers and the actual plug-disconnect sequence.
+- **Physical follow-up.** Use the recorded load-cell faces and thread checks for Phase 4, and measure tag center, antenna offset, loaded spool gap and PN532 hole geometry for Phase 5. Later tests establish bar travel, overload stop gap, spool roll, tipping, compressed feet, airflow and NFC reliability.
+
+See [Phase 2 packaging](PHASE_2_PACKAGING.md) and [view index](PHASE_2_VIEWS.md).

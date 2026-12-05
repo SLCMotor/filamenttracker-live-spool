@@ -1,8 +1,13 @@
 # Live Spool V2
 
-Mechanical development for the Raspberry Pi 5 Live Spool weighing and NFC station. Phase 1 establishes the reference geometry and the hardware measurement baseline. In the FreeCAD document the components are arranged for inspection, with no installed layout assigned.
+Mechanical development for the Raspberry Pi 5 Live Spool weighing and NFC station. Phase 1 established the hardware reference and measurement baseline. Phase 2 positions the hardware within a preliminary 197 × 203.60 × 113.60 mm enclosure at a 35° display angle.
 
-## Review
+## Phase 2 review
+
+- [Preliminary packaging and clearance study](docs/PHASE_2_PACKAGING.md), [review views](docs/PHASE_2_VIEWS.md) and [validation](docs/PHASE_2_VALIDATION.md).
+- [Editable packaging assembly](cad/assemblies/Live%20Spool%20V2%20-%20Packaging%20Study.FCStd). Change the **Layout dimensions and datums** spreadsheet to study component positions. The Windows-only assembly with original T-Scale meshes remains in the ignored reference folder.
+
+## Phase 1 reference and project documents
 
 - [Hardware reference FreeCAD document](cad/hardware/Live%20Spool%20V2%20Hardware.FCStd), [hardware overview](cad/hardware/Hardware%20isometric.png) and [display and service volumes](cad/hardware/Display%20service%20volumes.png).
 - [T-Scale geometry and component inventory](docs/REFERENCE_GEOMETRY.md), [preliminary compatibility](docs/COMPATIBILITY.md) and [validation record](docs/VALIDATION.md).
