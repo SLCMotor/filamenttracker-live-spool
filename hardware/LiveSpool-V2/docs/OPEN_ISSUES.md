@@ -32,3 +32,13 @@ See [Phase 2 packaging](PHASE_2_PACKAGING.md) and [view index](PHASE_2_VIEWS.md)
 - **Next phase.** Verify load direction, mount depth, fastener engagement, cradle travel and overload limits before detailing the moving and stationary supports.
 
 See [Phase 3 review](PHASE_3_ENCLOSURE.md).
+
+## Phase 4 disposition
+
+- **Cell identification and engagement.** Verify the directional mark, actual mounting-face and hole symmetry, M4 thread depth and the head/washer stack. Screen all existing proposed screws against the real blind depths before assembly.
+- **Cradle prototype.** Check the maximum real flange diameter, width, closing tolerances, lug strength and seating of both spool sizes. Verify the large spool at the rear keeper, the small spool across the full pocket and both under misaligned placement.
+- **Isolation and stop.** Set no operational gap until normal travel and a defensible safe deflection limit are physically established. First prove stop and apron contact order with a rigid dummy. Check the real ribbon fold before enabling motion. Log creep, zero return and corner loads.
+- **Printing.** The X2D is the sole intended printer. Use matte black PETG for stationary parts and Bambu green PETG for the cradle. Verify supported surfaces, layer quality, nut fit and usable brim before physical trials.
+- **Phase 5.** Confirm existing tag center, antenna stand-off and repeatable scanning with the new rear-aligned cradle. Detail the fixed reader housing after approval.
+
+See [Phase 4 review](PHASE_4_WEIGHING.md).

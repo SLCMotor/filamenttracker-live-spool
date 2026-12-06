@@ -1,0 +1,1009 @@
+{
+  "datums_mm": {
+    "large_bottom_z": 40.5,
+    "small_bottom_z": 38.57466682572263,
+    "tag_z": 88.5,
+    "bar_height_z": 16.5,
+    "mask_lap_x": 2.0,
+    "mask_vertical_gap": 3.0,
+    "full_usable_span_small_spool": 75.0
+  },
+  "physical_pairs": 1127,
+  "critical_pairs": {
+    "MovingCradle / Ribbon70": {
+      "mm": 2.728,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / Ribbon75": {
+      "mm": 2.366,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / Power70": {
+      "mm": 24.136,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / Power75": {
+      "mm": 25.545,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / RibbonRoute": {
+      "mm": 2.831,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / PowerRoute": {
+      "mm": 16.471,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / LoadWire": {
+      "mm": 2.204,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / NFCWireRun": {
+      "mm": 4.6,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / ADCGPIO": {
+      "mm": 7.554,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / WeighingShell": {
+      "mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / StationaryFrame": {
+      "mm": 9.528,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / MeasuredPi": {
+      "mm": 2.046,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / StopHeadL": {
+      "mm": 2.2,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / StopHeadR": {
+      "mm": 2.2,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / BarCap3": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "MovingCradle / BarCap4": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / Ribbon70": {
+      "mm": 4.648,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / Ribbon75": {
+      "mm": 2.136,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / Power70": {
+      "mm": 3.924,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / Power75": {
+      "mm": 1.056,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / RibbonRoute": {
+      "mm": 1.745,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / PowerRoute": {
+      "mm": 2.286,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / LoadWire": {
+      "mm": 2.299,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / NFCWireRun": {
+      "mm": 3.305,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / ADCGPIO": {
+      "mm": 4.653,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / GPIOClearance": {
+      "mm": 0.5,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / Floor": {
+      "mm": 1.1,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / WeighingShell": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / MeasuredBar": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "StationaryFrame / WeighingAir": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "NFCSkin / MaximumSpool": {
+      "mm": 1.5,
+      "overlap_mm3": 0.0
+    },
+    "NFCSkin / MinimumSpool": {
+      "mm": 1.5,
+      "overlap_mm3": 0.0
+    },
+    "Floor / StopShaftL": {
+      "mm": 2.3,
+      "overlap_mm3": 0.0
+    },
+    "BarCap3 / MinimumSpool": {
+      "mm": 1.385,
+      "overlap_mm3": 0.0
+    },
+    "BarCap4 / MinimumSpool": {
+      "mm": 1.385,
+      "overlap_mm3": 0.0
+    },
+    "InterboardAir / RibbonRoute": {
+      "mm": 34.811,
+      "overlap_mm3": 0.0
+    },
+    "WeighingShell / NFCWireRun": {
+      "mm": 0.6,
+      "overlap_mm3": 0.0
+    },
+    "WeighingShell / PowerRoute": {
+      "mm": 1.5,
+      "overlap_mm3": 0.0
+    },
+    "WeighingShell / GPIOClearance": {
+      "mm": 0.5,
+      "overlap_mm3": 0.0
+    },
+    "ADCGPIO / PowerRoute": {
+      "mm": 1.292,
+      "overlap_mm3": 0.0
+    },
+    "ADCGPIO / RibbonRoute": {
+      "mm": 2.992,
+      "overlap_mm3": 0.0
+    },
+    "RibbonRoute / Ribbon70": {
+      "mm": 0.0,
+      "overlap_mm3": 0.181
+    },
+    "PowerRoute / Power70": {
+      "mm": 0.0,
+      "overlap_mm3": 591.3
+    },
+    "LoadWire / MeasuredBar": {
+      "mm": 0.0,
+      "overlap_mm3": 27.736
+    },
+    "BarTool1 / StationaryFrame": {
+      "mm": 2.3,
+      "overlap_mm3": 0.0
+    },
+    "BarTool1 / WeighingShell": {
+      "mm": 78.343,
+      "overlap_mm3": 0.0
+    },
+    "BarTool1 / MovingCradle": {
+      "mm": 26.944,
+      "overlap_mm3": 0.0
+    },
+    "BarTool2 / StationaryFrame": {
+      "mm": 2.3,
+      "overlap_mm3": 0.0
+    },
+    "BarTool2 / WeighingShell": {
+      "mm": 74.1,
+      "overlap_mm3": 0.0
+    },
+    "BarTool2 / MovingCradle": {
+      "mm": 27.094,
+      "overlap_mm3": 0.0
+    },
+    "BarTool3 / StationaryFrame": {
+      "mm": 23.431,
+      "overlap_mm3": 0.0
+    },
+    "BarTool3 / WeighingShell": {
+      "mm": 18.1,
+      "overlap_mm3": 0.0
+    },
+    "BarTool3 / MovingCradle": {
+      "mm": 2.308,
+      "overlap_mm3": 0.0
+    },
+    "BarTool4 / StationaryFrame": {
+      "mm": 23.431,
+      "overlap_mm3": 0.0
+    },
+    "BarTool4 / WeighingShell": {
+      "mm": 8.1,
+      "overlap_mm3": 0.0
+    },
+    "BarTool4 / MovingCradle": {
+      "mm": 2.308,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverL1 / StationaryFrame": {
+      "mm": 1.8,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverL1 / WeighingShell": {
+      "mm": 3.5,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverL1 / MovingCradle": {
+      "mm": 46.367,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverL2 / StationaryFrame": {
+      "mm": 1.8,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverL2 / WeighingShell": {
+      "mm": 3.5,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverL2 / MovingCradle": {
+      "mm": 43.164,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverR1 / StationaryFrame": {
+      "mm": 1.8,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverR1 / WeighingShell": {
+      "mm": 3.5,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverR1 / MovingCradle": {
+      "mm": 46.367,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverR2 / StationaryFrame": {
+      "mm": 1.8,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverR2 / WeighingShell": {
+      "mm": 3.5,
+      "overlap_mm3": 0.0
+    },
+    "FrameDriverR2 / MovingCradle": {
+      "mm": 43.164,
+      "overlap_mm3": 0.0
+    },
+    "DriverGPIO / StationaryFrame": {
+      "mm": 7.58,
+      "overlap_mm3": 0.0
+    },
+    "DriverGPIO / WeighingShell": {
+      "mm": 23.45,
+      "overlap_mm3": 0.0
+    },
+    "DriverGPIO / MovingCradle": {
+      "mm": 31.35,
+      "overlap_mm3": 0.0
+    },
+    "DriverADC / StationaryFrame": {
+      "mm": 1.0,
+      "overlap_mm3": 0.0
+    },
+    "DriverADC / WeighingShell": {
+      "mm": 9.5,
+      "overlap_mm3": 0.0
+    },
+    "DriverADC / MovingCradle": {
+      "mm": 37.644,
+      "overlap_mm3": 0.0
+    }
+  },
+  "spool_cases": {
+    "MaximumSpool X=+0 Y=+0": {
+      "WeighingShell": {
+        "mm": 2.0,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 9.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 27.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool X=+2 Y=+0": {
+      "WeighingShell": {
+        "mm": 1.649,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 9.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 27.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool X=-2 Y=+0": {
+      "WeighingShell": {
+        "mm": 1.649,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 9.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 27.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool X=+0 Y=-1": {
+      "WeighingShell": {
+        "mm": 1.603,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 8.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 26.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 2.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool X=+2 Y=-1": {
+      "WeighingShell": {
+        "mm": 0.889,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 8.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 26.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 2.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool X=-2 Y=-1": {
+      "WeighingShell": {
+        "mm": 0.889,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 8.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 26.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 2.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool X=+0 Y=+0": {
+      "WeighingShell": {
+        "mm": 2.0,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 40.719,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 59.213,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool X=+5 Y=+0": {
+      "WeighingShell": {
+        "mm": 2.0,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 40.719,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 59.213,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool X=-5 Y=+0": {
+      "WeighingShell": {
+        "mm": 2.0,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 40.719,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 59.213,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.5,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool X=+0 Y=-38.5": {
+      "WeighingShell": {
+        "mm": 1.394,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 2.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 20.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 40.0,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool X=+5 Y=-38.5": {
+      "WeighingShell": {
+        "mm": 1.394,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 2.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 20.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 40.0,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool X=-5 Y=-38.5": {
+      "WeighingShell": {
+        "mm": 1.394,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 2.219,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 20.713,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 40.0,
+        "overlap_mm3": 0.0
+      },
+      "MovingCradle": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool keeper interception at X=+0 Y=-4": {
+      "mm": 0.0,
+      "overlap_mm3": 365.136
+    },
+    "MaximumSpool keeper interception at X=+4 Y=+0": {
+      "mm": 0.0,
+      "overlap_mm3": 8.887
+    }
+  },
+  "motion_checks": {
+    "loaded tilt sample 1": {
+      "WeighingShell": {
+        "mm": 1.771,
+        "overlap_mm3": 0.0
+      },
+      "StationaryFrame": {
+        "mm": 8.795,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 2.468,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadL": {
+        "mm": 1.879,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadR": {
+        "mm": 1.647,
+        "overlap_mm3": 0.0
+      },
+      "LoadWire": {
+        "mm": 2.019,
+        "overlap_mm3": 0.0
+      },
+      "RibbonRoute": {
+        "mm": 2.183,
+        "overlap_mm3": 0.0
+      },
+      "Ribbon70": {
+        "mm": 1.953,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool loaded tilt sample 1": {
+      "WeighingShell": {
+        "mm": 1.772,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.315,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 9.468,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 27.67,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool loaded tilt sample 1": {
+      "WeighingShell": {
+        "mm": 1.772,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.315,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 40.968,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 59.17,
+        "overlap_mm3": 0.0
+      }
+    },
+    "loaded tilt sample 2": {
+      "WeighingShell": {
+        "mm": 1.771,
+        "overlap_mm3": 0.0
+      },
+      "StationaryFrame": {
+        "mm": 8.795,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 2.467,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadL": {
+        "mm": 1.647,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadR": {
+        "mm": 1.879,
+        "overlap_mm3": 0.0
+      },
+      "LoadWire": {
+        "mm": 2.245,
+        "overlap_mm3": 0.0
+      },
+      "RibbonRoute": {
+        "mm": 2.067,
+        "overlap_mm3": 0.0
+      },
+      "Ribbon70": {
+        "mm": 2.108,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool loaded tilt sample 2": {
+      "WeighingShell": {
+        "mm": 1.772,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.315,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 9.468,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 27.67,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool loaded tilt sample 2": {
+      "WeighingShell": {
+        "mm": 1.772,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.315,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 40.968,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 59.17,
+        "overlap_mm3": 0.0
+      }
+    },
+    "loaded tilt sample 3": {
+      "WeighingShell": {
+        "mm": 2.095,
+        "overlap_mm3": 0.0
+      },
+      "StationaryFrame": {
+        "mm": 9.371,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 1.829,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadL": {
+        "mm": 1.883,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadR": {
+        "mm": 1.651,
+        "overlap_mm3": 0.0
+      },
+      "LoadWire": {
+        "mm": 1.851,
+        "overlap_mm3": 0.0
+      },
+      "RibbonRoute": {
+        "mm": 2.835,
+        "overlap_mm3": 0.0
+      },
+      "Ribbon70": {
+        "mm": 2.564,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool loaded tilt sample 3": {
+      "WeighingShell": {
+        "mm": 2.116,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.331,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 8.966,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 27.746,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool loaded tilt sample 3": {
+      "WeighingShell": {
+        "mm": 2.206,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.331,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 40.466,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 59.247,
+        "overlap_mm3": 0.0
+      }
+    },
+    "loaded tilt sample 4": {
+      "WeighingShell": {
+        "mm": 2.095,
+        "overlap_mm3": 0.0
+      },
+      "StationaryFrame": {
+        "mm": 9.371,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 1.829,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadL": {
+        "mm": 1.651,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadR": {
+        "mm": 1.883,
+        "overlap_mm3": 0.0
+      },
+      "LoadWire": {
+        "mm": 2.074,
+        "overlap_mm3": 0.0
+      },
+      "RibbonRoute": {
+        "mm": 2.719,
+        "overlap_mm3": 0.0
+      },
+      "Ribbon70": {
+        "mm": 2.719,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MaximumSpool loaded tilt sample 4": {
+      "WeighingShell": {
+        "mm": 2.116,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.331,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 8.966,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 27.746,
+        "overlap_mm3": 0.0
+      }
+    },
+    "MinimumSpool loaded tilt sample 4": {
+      "WeighingShell": {
+        "mm": 2.206,
+        "overlap_mm3": 0.0
+      },
+      "NFCSkin": {
+        "mm": 1.331,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 40.466,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredGlass": {
+        "mm": 59.247,
+        "overlap_mm3": 0.0
+      }
+    },
+    "rigid dummy down 1.0 mm": {
+      "WeighingShell": {
+        "mm": 2.0,
+        "overlap_mm3": 0.0
+      },
+      "StationaryFrame": {
+        "mm": 8.779,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 2.219,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadL": {
+        "mm": 1.2,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadR": {
+        "mm": 1.2,
+        "overlap_mm3": 0.0
+      },
+      "LoadWire": {
+        "mm": 1.785,
+        "overlap_mm3": 0.0
+      },
+      "RibbonRoute": {
+        "mm": 1.891,
+        "overlap_mm3": 0.0
+      },
+      "Ribbon70": {
+        "mm": 1.753,
+        "overlap_mm3": 0.0
+      }
+    },
+    "rigid dummy down 2.2 mm": {
+      "WeighingShell": {
+        "mm": 0.8,
+        "overlap_mm3": 0.0
+      },
+      "StationaryFrame": {
+        "mm": 7.88,
+        "overlap_mm3": 0.0
+      },
+      "MeasuredPi": {
+        "mm": 2.219,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadL": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "StopHeadR": {
+        "mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "LoadWire": {
+        "mm": 1.483,
+        "overlap_mm3": 0.0
+      },
+      "RibbonRoute": {
+        "mm": 0.764,
+        "overlap_mm3": 0.0
+      },
+      "Ribbon70": {
+        "mm": 0.582,
+        "overlap_mm3": 0.0
+      }
+    }
+  },
+  "display_release_45mm": {
+    "MeasuredGlass / WeighingShell": 0.376,
+    "MeasuredGlass / StationaryFrame": 60.283,
+    "MeasuredGlass / MovingCradle": 26.177,
+    "MeasuredFrame / WeighingShell": 0.376,
+    "MeasuredFrame / StationaryFrame": 56.303,
+    "MeasuredFrame / MovingCradle": 22.532,
+    "MeasuredPi / WeighingShell": 12.5,
+    "MeasuredPi / StationaryFrame": 10.903,
+    "MeasuredPi / MovingCradle": 2.046
+  },
+  "linear_beam_sensitivity": {
+    "weakest_sample_I_y_mm4": 156.31514223576355,
+    "apparent_midspan_deflection_mm_at_49N": {
+      "1000": 0.969060207387347,
+      "1600": 0.6056626296170918,
+      "2200": 0.4404819124487941
+    },
+    "limits": "Sensitivity only. Simplified supports, linear modulus assumptions, no joint compliance, layer split, creep, torsion or strength credit."
+  },
+  "edit_test": {
+    "seatSlope": "19 deg",
+    "usableCradle": "76 mm",
+    "cellPitch": "10.15 mm",
+    "stopTrial": "1.8 mm",
+    "maskZ": "44.9 mm"
+  },
+  "X2D_exports": {
+    "MainEnclosure": {
+      "model_xyz_mm": [
+        197.0,
+        203.6,
+        98.114
+      ],
+      "brim_xy_mm": [
+        217.0,
+        223.6
+      ],
+      "left_X2D_plate_edge_gap_mm": 16.19999999999999,
+      "aux_X2D_plate_edge_gap_mm_without_tower": 9.25,
+      "stl_facets": 4314
+    },
+    "StationaryFrame": {
+      "model_xyz_mm": [
+        189.5,
+        81.5,
+        22.9
+      ],
+      "brim_xy_mm": [
+        209.5,
+        101.5
+      ],
+      "left_X2D_plate_edge_gap_mm": 23.25,
+      "aux_X2D_plate_edge_gap_mm_without_tower": 13.0,
+      "stl_facets": 4816
+    },
+    "MovingCradle": {
+      "model_xyz_mm": [
+        150.0,
+        78.0,
+        50.5
+      ],
+      "brim_xy_mm": [
+        170.0,
+        98.0
+      ],
+      "left_X2D_plate_edge_gap_mm": 43.0,
+      "aux_X2D_plate_edge_gap_mm_without_tower": 32.75,
+      "stl_facets": 2404
+    }
+  },
+  "protected_reference_checks": {
+    "workspace": 7,
+    "mechanical": 7
+  }
+}

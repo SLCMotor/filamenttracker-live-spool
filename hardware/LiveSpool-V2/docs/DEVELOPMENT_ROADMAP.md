@@ -12,4 +12,4 @@
 | 8 | Test-fit coupons, assembly, thermal, weighing and NFC read/write validation. |
 | 9 | Manufacturing files, assembly instructions and supporting documentation. |
 
-Phase 3 developed the original open-bottom enclosure and four-post mount within the approved envelope. Phase 4 requires owner approval. Next, verify the load-cell faces and screw engagement, then detail the stationary support, moving cradle and physical travel and overload limits.
+Phase 4 established the replaceable fixed load frame, universal removable cradle, guarded weighing clearance and adjustable overload concept. The Bambu Lab X2D is the sole intended printer. Phase 5 requires owner approval and will detail the fixed NFC housing around the retained Z88.50 tag and 1.50 mm air-gap datums.

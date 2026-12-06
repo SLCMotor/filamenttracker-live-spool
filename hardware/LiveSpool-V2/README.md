@@ -2,6 +2,11 @@
 
 Mechanical development for the Raspberry Pi 5 Live Spool weighing and NFC station. Phase 1 established the hardware reference and measurement baseline. Phase 2 arranged the hardware. Phase 3 develops the enclosure and removable display mount within the same 197 × 203.60 × 113.60 mm stationary envelope at 35°.
 
+## Phase 4 review
+
+- [Load-cell mount, cradle and overload study](docs/PHASE_4_WEIGHING.md) · [15 visual review figures](docs/PHASE_4_VIEWS.md) · [validation](docs/PHASE_4_VALIDATION.md).
+- [Editable weighing assembly](cad/assemblies/Live%20Spool%20V2%20-%20Phase%204%20Weighing.FCStd). Use the inherited Layout spreadsheet for contact profile, frame datums and the backed-off stop example. Phase 4 uses the X2D only.
+
 ## Phase 3 review
 
 - [Enclosure design](docs/PHASE_3_ENCLOSURE.md), [ELECROW drawing review](docs/PHASE_3_DISPLAY.md), [review views](docs/PHASE_3_VIEWS.md) and [validation](docs/PHASE_3_VALIDATION.md).

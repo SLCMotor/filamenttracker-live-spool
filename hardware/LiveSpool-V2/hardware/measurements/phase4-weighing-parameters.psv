@@ -1,0 +1,39 @@
+# Alias|FreeCAD value|Evidence
+cellL|75.30 mm|Measured aluminum bar length
+cellW|12.69 mm|Measured aluminum bar width
+cellH|12.69 mm|Measured aluminum bar height
+cellInset|5 mm|Approximate end-to-first-hole datum
+cellPitch|10 mm|Measured nominal pair pitch
+tapOD|4 mm|Nominal M4, thread not represented
+tapProxy|5 mm|Visible blind depth proxy only, measure actual bore
+barClear|4.5 mm|M4 prototype clearance through printed parts
+headPocket|8.6 mm|Socket head plus room for tool, trial
+standBase|4.1 mm|Reinforced frame bottom; nominal clearance to cover 1.10 mm
+receiverBase|8.5 mm|Raised adjuster receiver bottom; lower nut clears the cover
+landingZ|21 mm|Crossframe top at side landings
+rootX|89.5 mm|Side clamp axes, symmetric
+rootFront|106 mm|Front side-clamp Y
+rootRear|113.5 mm|Rear side-clamp Y
+cellSeatStock|6 mm|Fixed-side screw stack from seat to counterbore
+seatSlope|20 deg|Proposed two-face seating angle
+seatHalf|62 mm|Ramp half-span
+centerRelief|8 mm|Ramp ends flat near center for hardware access
+railBed|4.2 mm|Nominal cradle section thickness
+bigR|100 mm|Nominal large spool radius
+smallR|70 mm|Nominal small spool radius
+bigAxial|68 mm|Approximate large spool maximum width
+smallAxial|36.5 mm|Measured small spool width
+seatVertex|=trayBed - bigR * (1 / cos(seatSlope) - 1)|Virtual vertex tuned to retain Z40.50 for the large spool
+seatCenter|=seatVertex + centerRelief * tan(seatSlope)|Truncated center panel top
+vTop|=seatVertex + seatHalf * tan(seatSlope)|Top of seating face at outboard edge
+sBottom|=seatVertex + smallR * (1 / cos(seatSlope) - 1)|Small spool bottom in compound seat
+lipHalf|74.5 mm|Moving black-shadow gap trim outer X
+lipRun|52 mm|Longitudinal span of visual overlap
+lipZ|48 mm|Moving lip floor aligned with radial wing underside
+maskHalf|72.5 mm|Stationary mask inner X
+maskZ|45 mm|Stationary mask upper surface
+stopY|=loadStart + 65 mm|Symmetric overload candidate receiver location
+stopX|19 mm|Transverse stop axes
+stopTrial|2.2 mm|Illustrative backed-off gap only, never a load-cell travel spec
+strikeFace|27.5 mm|Moving flat strike face above adjustable fixed stop
+movingScrewWeb|4 mm|Moving-side polymer under cap and washer

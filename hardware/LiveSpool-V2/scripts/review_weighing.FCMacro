@@ -1,0 +1,161 @@
+"""Save and reopen Phase 4 in FreeCAD and capture the nine editor views."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PIL import Image, ImageDraw, ImageFont
+from pivy import coin
+from PySide import QtCore, QtWidgets
+
+SCRIPTS=Path(App.ConfigGet("UserParameter")).parent.parent/"scripts"
+if "__file__" in globals() and Path(__file__).is_file():
+    SCRIPTS=Path(__file__).resolve().parent
+sys.path.insert(0,str(SCRIPTS))
+from build_weighing import ASSEMBLY, ROOT, build, world, V
+
+OUT=ROOT/"cad/assemblies/phase4-views"
+STATUS=ROOT/"validation/weighing-gui.local.txt"
+FONT=Path("C:/Windows/Fonts")
+HARDWARE={"WeighingHardware","WeighingScrews","Stops"}
+CORE={"MeasuredDisplayTilt","NFC","Feet","WeighingFabrication","Fabrication",*HARDWARE}
+GROUPS=("MeasuredDisplayTilt","DrawingFeaturesTilt","NFC","Feet","WeighingHardware","WeighingScrews",
+        "Stops","WeighingFabrication","Fabrication","Large","Small","CoverReference","Wiring","Airflow",
+        "Service","Enclosure","UpdatedDisplayWiringTilt","UpdatedCoolingTilt","Amplifier","GPIO")
+
+
+def orient(eye):
+    x=V(-eye.y,eye.x,0)
+    return App.Rotation(x,eye.cross(x),eye,"ZXY")
+
+
+FRONT=orient(V(1.14,-1.36,1.0))
+REAR=orient(V(-1.27,1.40,1.08))
+BELOW=orient(V(0.70,-1,-1.45))
+
+
+def set_recursive(node,mode):
+    node.Visibility=mode
+    if hasattr(node,"Group"):
+        for child in node.Group:
+            set_recursive(child,mode)
+
+
+def show(doc,keys,alpha=0):
+    for name in GROUPS:
+        obj=doc.getObject(name)
+        if obj:
+            set_recursive(obj,name in keys)
+    for name in ("MainEnclosure","OuterLimit","Tag","FloorStock3","CaseConstruction","WeighingConstruction",
+                 "StopNutProxyL1","StopNutProxyL2","StopNutProxyR1","StopNutProxyR2"):
+        obj=doc.getObject(name)
+        if obj:
+            obj.Visibility=False
+    for part in ("WeighingShell","MovingCradle","StationaryFrame"):
+        obj=doc.getObject(part)
+        obj.Visibility="WeighingFabrication" in keys or part in keys
+    if "ShellOff" in keys:
+        doc.WeighingShell.Visibility=False
+    if "FrameOff" in keys:
+        doc.StationaryFrame.Visibility=False
+    if "TrayOff" in keys:
+        doc.MovingCradle.Visibility=False
+    if "MovingFastenersOnly" in keys:
+        for part in doc.WeighingScrews.Group:
+            part.Visibility=part.Name in ("BarCap3","BarCap4")
+    doc.WeighingShell.ViewObject.Transparency=alpha
+
+
+def camera(doc,angle):
+    view=Gui.getDocument(doc.Name).activeView()
+    node=view.getCameraNode()
+    node.orientation.setValue(coin.SbRotation(*angle.Q))
+    view.fitAll()
+    Gui.updateGui()
+    assert abs(sum(a*b for a,b in zip(node.orientation.getValue().getValue(),angle.Q)))>.999
+    return view
+
+
+def image(doc,temp,filename,title,subtitle,angle,objects=None,alpha=0):
+    if objects is not None:
+        show(doc,objects,alpha)
+    view=camera(doc,angle)
+    capture=temp/"frame.png"
+    view.saveImage(str(capture),1760,1220,"White")
+    picture=Image.open(capture).convert("RGB")
+    canvas=Image.new("RGB",(1800,1340),"white")
+    canvas.paste(picture,(20,102))
+    draw=ImageDraw.Draw(canvas)
+    draw.text((56,19),title,fill="#142b33",font=ImageFont.truetype(str(FONT/"segoeuib.ttf"),45))
+    draw.text((57,77),subtitle,fill="#45616a",font=ImageFont.truetype(str(FONT/"segoeui.ttf"),23))
+    draw.line((57,120,1742,120),fill="#cbd9de",width=2)
+    canvas.save(OUT/filename,optimize=True)
+
+
+def explode(doc,temp):
+    show(doc,{"WeighingFabrication","WeighingHardware","Stops","WeighingScrews","ShellOff"})
+    for key,z in (("MovingCradle",49),("MeasuredBar",25)):
+        obj=doc.getObject(key)
+        place=obj.Placement
+        place.Base=place.Base+V(0,0,z)
+        obj.Placement=place
+    for i in range(1,5):
+        obj=doc.getObject(f"BarCap{i}")
+        obj.setExpression("Placement.Base.z",None)
+        place=obj.Placement
+        place.Base=place.Base+V(0,0,50 if i>=3 else 0)
+        obj.Placement=place
+    doc.recompute()
+    image(doc,temp,"07 Exploded scale.png","Exploded weighing assembly",
+          "Universal cradle above rear threaded pair  •  replaceable cell above fixed frame  •  stationary stops stay in frame",
+          REAR)
+
+
+def run():
+    OUT.mkdir(parents=True,exist_ok=True)
+    doc=build()
+    with TemporaryDirectory() as directory:
+        temp=Path(directory)
+        image(doc,temp,"01 Station large spool.png","Station with 200 mm spool",
+              "Phase 4 weighing system  •  matte black case, Bambu green removable cradle",FRONT,CORE|{"Large"})
+        image(doc,temp,"02 Station small spool.png","Station with 140 mm spool",
+              "Same cradle  •  rear alignment retained for a narrow spool",FRONT,CORE|{"Small"})
+        image(doc,temp,"03 Station empty.png","Station without spool",
+              "Green guide wings, shallow seating faces and concealed isolation gaps",REAR,CORE)
+        image(doc,temp,"04 Cradle close-up.png","Universal green cradle",
+              "20° contact faces, recessed moving-side fasteners and diameter-selective front guides",REAR,{"MovingCradle"})
+        image(doc,temp,"06 Transparent scale.png","Complete load-cell installation",
+              "Fixed front pair, free sensing span, moving rear pair and adjustable stop positions",
+              REAR,CORE|{"Small","Amplifier","GPIO","Wiring"},80)
+        image(doc,temp,"08 Fixed mounting structure.png","Fixed-end reinforcement",
+              "Tapered crossweb and four side-clamp locations support the replaceable front seat",
+              orient(V(-1.3,-1.25,.82)),{"StationaryFrame","WeighingHardware","WeighingScrews","Stops"})
+        image(doc,temp,"09 Moving attachment.png","Moving-end attachment",
+              "Two recessed M4 caps clamp the green cradle to the rear end of the aluminum bar",
+              orient(V(1.0,1.3,-.57)),{"MovingCradle","WeighingHardware","WeighingScrews","MovingFastenersOnly"})
+        image(doc,temp,"14 Underside service.png","Underside and fastener access",
+              "Cover removed  •  violet tool paths show the four frame and two fixed-end screw approaches",
+              BELOW,CORE|{"Service","Amplifier","GPIO"},25)
+        show(doc,CORE|{"Large"})
+        camera(doc,FRONT)
+        doc.saveAs(str(ASSEMBLY))
+        explode(doc,temp)
+    App.closeDocument(doc.Name)
+    reopened=App.openDocument(str(ASSEMBLY))
+    reopened.recompute(None,True)
+    for name in ("WeighingShell","StationaryFrame","MovingCradle","MeasuredBar"):
+        shape=world(reopened.getObject(name))
+        assert shape.isValid() and len(shape.Solids)==1
+    assert reopened.Large.Visibility and not reopened.Small.Visibility
+    App.closeDocument(reopened.Name)
+    STATUS.write_text("PASS: saved, reopened and recomputed the Phase 4 assembly. Nine editor views verified.\n",encoding="utf-8")
+
+
+try:
+    run()
+except Exception:
+    STATUS.write_text(traceback.format_exc(),encoding="utf-8")
+finally:
+    QtCore.QTimer.singleShot(0,QtWidgets.QApplication.instance().quit)
