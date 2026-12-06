@@ -1,0 +1,57 @@
+# Alias|FreeCAD spreadsheet value|Basis
+p5Width|52 mm|Design envelope for removable two-piece housing
+p5Top|=height|Approved 113.60 mm stationary top
+p5BlankZ|46 mm|Construction stock, contoured to Phase 4 case
+p5StopZ|55.6 mm|Cover seating stop, measured from station bottom
+p5FloorZ|53.3 mm|Cavity floor with concealed wire opening
+p5Air|1.50 mm|Approved cover-to-spool flange air gap at nominal alignment
+p5Face|1.20 mm|Approved initial plain scanning face thickness
+p5Mark|0.25 mm|Recess depth, leaves 0.95 mm at baseline
+p5Front|=spoolRear+p5Air|Cover face in station coordinates
+p5SkinGap|1.65 mm|PCB surface to inside cover, includes low-head screw envelope
+p5BoardY|=p5Front+p5Face+p5SkinGap|Spool-facing board plane
+p5PcbW|41 mm|Approximate owner measurement, connector facing down
+p5PcbH|42.70 mm|Approximate owner measurement, connector facing down
+p5PcbT|1.60 mm|Provisional laminate thickness
+p5Stack|8.65 mm|Owner envelope, board front to furthest rear connector face
+p5WireAllowance|15 mm|Owner additional length along connector exit
+p5ConnW|12 mm|Provisional connector and cable boot width
+p5ConnX|0 mm|Connector X at board centerline, provisional
+p5ConnGap|1.70 mm|Target local clearance behind connector allowance
+p5BackWeb|1.90 mm|Nominal wall away from local connector relief
+p5TraceX|0 mm|Estimated conductor-band center relative to PCB, read/write center open
+p5TraceZ|0 mm|Estimated conductor-band center relative to PCB, read/write center open
+p5TraceDepth|0.30 mm|Provisional depth of antenna copper inward from board face
+p5TagInset|0 mm|Unmeasured tag depth ahead of flange plane
+p5BoardX|=-p5TraceX|Board translated to align estimated antenna center
+p5BoardZ|=tagZ-p5TraceZ|Board translated to align estimated antenna center
+p5BoardBottom|=p5BoardZ-p5PcbH/2|Board bottom with connector down
+p5HoleDX|25 mm|Approximate horizontal separation, verify against diagonal
+p5HoleDZ|25 mm|Approximate vertical separation, verify against diagonal
+p5HoleMidX|0 mm|Provisional midpoint relative to PCB center
+p5HoleMidZ|0 mm|Provisional midpoint relative to PCB center
+p5HoleOD|2.70 mm|Provisional PCB through clearance for existing M2.5
+p5BossOD|6.40 mm|Local flange behind PCB mounting pads
+p5Pilot|2.05 mm|PETG M2.5 pilot for coupon verification
+p5Head|1.50 mm|Maximum intended low head projection, verify inventory
+p5GuideIn|22.25 mm|Rail inner edge, mirrored across X
+p5GuideOut|24.55 mm|Rail outer edge, mirrored across X
+p5RailPlay|0.30 mm|Lateral clearance at outside tongue, per side
+p5FacePlay|0.27 mm|Lateral clearance at green face shoulder, per side
+p5RailY|0.60 mm|Depth of front retaining lip from cover face
+p5TongueY|0.85 mm|Tongue origin behind outer green face
+p5TongueT|1.50 mm|Tongue thickness normal to scan face
+p5RailBackPlay|0.28 mm|Clearance at back of tongue after seating
+p5Lead|2.2 mm|Height of tapered lower rail nose
+p5DetZ|105.2 mm|Detent center
+p5DetBump|0.70 mm|Detent projection from running tongue edge
+p5DetPocket|0.61 mm|Black pocket extension beyond running guide edge
+p5SeatPlay|0.12 mm|Per-face axial clearance at the lower anti-rattle lands
+p5FlexX|20.65 mm|Inner wall of hinge slot
+p5FlexSlot|0.95 mm|Relief slit and round-root diameter
+p5FlexRoot|95 mm|Root of green detent flexure
+p5Stroke|=p5Top-p5StopZ+2 mm|Upward service travel including disengagement
+p5AttachX|17 mm|Stationary attachment half pitch
+p5AttachY|194.4 mm|Stationary attachment axis from front
+p5CaseClear|4.35 mm|Stationary case clearance for existing M4
+p5CasePilot|3.25 mm|PETG M4 pilot for trial
