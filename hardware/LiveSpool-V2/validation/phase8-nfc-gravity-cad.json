@@ -1,0 +1,70 @@
+{
+  "protected_phase7_sha256": "7a260d22f5e3e1205a71e171fbded49573be4589521319b7d6f6ac2916a205ff",
+  "revision_sha256": "9a68e0116dba1009f0e20c62a869308fff95bfe283a2912a0c57fd96527543a9",
+  "unchanged_solids_checked": [
+    "ExteriorCase",
+    "ExteriorCradle",
+    "ExteriorServiceCover",
+    "GPIOMount",
+    "ADCMount",
+    "ADCEndLatch",
+    "PowerUpperJaw",
+    "PowerLowerJaw",
+    "PowerPortLiner",
+    "BridgeLU",
+    "BridgeLD",
+    "BridgeRU",
+    "BridgeRD",
+    "StationaryFrame",
+    "StopHeadL",
+    "StopHeadR",
+    "MaximumSpool",
+    "MinimumSpool",
+    "PN532Drop",
+    "PN532Harness",
+    "NFCDeckDrills"
+  ],
+  "housing_width_mm": 54.7,
+  "guide_side_wall_mm": {
+    "phase7": 1.45,
+    "revision": 2.8
+  },
+  "running_gaps_mm": {
+    "tongue_side": 0.3,
+    "face_shoulder": 0.27,
+    "front": 0.25,
+    "rear": 0.28,
+    "lower_lands": 0.12
+  },
+  "flush_height_mm": 113.6,
+  "regular_top_seam_mm": 0.28,
+  "scan_face_mm": 2.0,
+  "minimum_at_recessed_symbol_mm": 1.75,
+  "pn532_rearward_shift_mm": 0.8,
+  "pn532_head_clearance_mm": 0.15,
+  "behind_connector_mm": 0.9,
+  "nominal_flange_to_copper_before_tag_recess_mm": 5.45,
+  "spools": {
+    "200": {
+      "nominal_mm": 1.4999999999999716,
+      "offset_sample_min_mm": 0.665,
+      "lift_sample_min_mm": 1.5
+    },
+    "140": {
+      "nominal_mm": 1.5,
+      "offset_sample_min_mm": 0.665,
+      "lift_sample_min_mm": 1.5
+    }
+  },
+  "full_slide_motion": {
+    "samples": 125,
+    "upward_travel_mm": 60,
+    "downward_0.10mm_overlap_mm3": 3.786
+  },
+  "coupon_slide_motion": {
+    "samples": 95,
+    "upward_travel_mm": 45,
+    "downward_0.10mm_overlap_mm3": 3.786
+  },
+  "physical_status": "Revised coupon fit, strength, RF and full-length fit pending"
+}

@@ -9,7 +9,7 @@ Copy this worksheet into the local prototype working folder and fill it in after
 | Build ID, date, operator | |
 | Phase 7 source checkpoint | 57f237e4dd03e63009f38730c597353c41132b9c |
 | X2D nozzle and plate ID, Studio version | |
-| Black and green spools, filament lots and conditioning | |
+| Filaments, colors, lots and conditioning | |
 | Per-plate 3MF stem, primary/auxiliary assignment, setting overrides and any reprint | |
 | Caliper, depth gauge, dial indicator, torque tool and scale standards | |
 | Unit, least count, tolerance and timebase | |
@@ -17,11 +17,25 @@ Copy this worksheet into the local prototype working folder and fill it in after
 | Display and SSD identifiers, ambient, intended shelf clearance | |
 | Conditions needed for the next stage | |
 
+## NFC gravity coupon retest
+
+Previous coupon results from the owner. Both printed in Bambu PETG Matte Black on the BIQU Frostbite plate with the X2D main 0.4 mm nozzle and 0.16 mm layers. The slide moved smoothly with suitable play after insertion. Snap engagement was hard to feel, the guide rails felt weak and the slide felt excessively flexible. The saved housing project used 60 °C at the bed and 245 °C at the main nozzle.
+
+| Revised check | Actual result and evidence | Status |
+| --- | --- | --- |
+| Combined plate settings and coupon orientation | Record Frostbite plate, first and later layer temperatures, process and any per-object overrides. | Pending |
+| Tapered entry and sliding play | Compare insertion feel with the original coupons. Check both tongues enter together and the cover travels freely under its own weight once aligned. | Pending |
+| Reinforced guides and 2.00 mm face | Compare hand flex with the original parts. Record warping, rail spread, cracking, layer separation or symbol distortion. | Pending |
+| Positive seats and flush alignment | Record top step at both ends, seating on both pads, and whether light hand pressure drives the slide farther. | Pending |
+| Tool-free removal | Test the small finger recess and repeat insertion and removal. Record any binding or rail damage. | Pending |
+| Full PN532 installation after owner review | Verify actual low-head screws, connector clearance, mount alignment and route, then check both spool sizes and full travel. | Pending |
+| Full NFC read/write after owner review | Log repeated reads and verified writes at the production gap and nearby offsets with the final 2.00 mm face, material, fasteners and tag. Use the grid below. | Pending |
+
 ## Mechanical fit and service
 
 | Test | Measurements and evidence | Status |
 | --- | --- | --- |
-| Rail and detent coupon, initial fit and after cycling | Clearance, force if measured, engagement and return | Pending |
+| Gravity coupon, initial fit and after cycling | Use the dedicated retest table above. | Pending |
 | Complete NFC housing and slide | Actual hole X/Z offsets and diagonal, screw head, wire clearance, scan wall, full travel and bottom stop | Pending |
 | Screen coupon and four full mounts | Left and right reveals, full display removal, threaded depth, screw length, grip, penetration and bottoming reserve per joint | Pending |
 | GPIO and NAU7802 | Pitch, actual board revision/outline, connector service and wiring | Pending |

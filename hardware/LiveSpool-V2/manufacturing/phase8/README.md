@@ -1,11 +1,6 @@
 # Phase 8 prototype manufacturing package
 
-Print the two NFC fit plates first, one at a time on the X2D left nozzle with the 0.4 mm hotend. Use the editable **3MF** for each plate. The same file stem ending in **.stl** is the fallback if you prefer to set up the plate yourself.
-
-1. **Black fixed rail** — `prototypes/phase8/01-nfc-fit/01-01-nfc-fixed-rail-coupon-black.3mf`
-2. **Green sliding detent** — `prototypes/phase8/01-nfc-fit/01-02-nfc-sliding-detent-coupon-green.3mf`
-
-These are the upper 20.60 mm of the approved Phase 7 parts. They retain the rail, lead-in and complete detent/flexure geometry. Use them to check feel, retention and print recovery. Full-length sliding, bottom stop seating and NFC read/write require the complete assembly.
+For the next NFC test, open `prototypes/phase8/01-nfc-gravity/01-00-nfc-gravity-pair-x2d.3mf`. It contains both revised gravity-slide coupons. Individual 3MFs, orientation-preserving STLs and the archived detent set are listed in the [NFC revision guide](NFC_GRAVITY_REVISION.md).
 
 [Print inventory](PRINT_INVENTORY.md) · [Assembly instructions](ASSEMBLY.md) · [Physical validation checklist](PHYSICAL_VALIDATION.md) · [Result worksheet](TEST_RECORD.md)
 
@@ -13,15 +8,17 @@ These are the upper 20.60 mm of the approved Phase 7 parts. They retain the rail
 
 | Stage | Print or test | Before moving on |
 | --- | --- | --- |
-| 01 · NFC fit | Black fixed rail and green sliding detent coupons. | The slide seats, retains, and releases by hand. Inspect rails and flexure after repeated cycling. |
+| 01 · NFC fit | Revised gravity-slide coupons in Matte Black PETG. | Verify smooth entry, continuous guides, bottom-stop seating, flush top and tool-free removal. Record the retest for owner review. |
 | 02 · Display fit | Operator-left lower case-corner coupon and actual LD bridge. | Verify the glass edge, bezel reveal, post alignment, ledge seating, driver access and safe screw engagement on the physical hardware. The passing LD bridge is the fourth production bridge. |
-| 03 · NFC module | Complete fixed housing and sliding cover. | Verify the real PN532 hole pattern, screw-head clearance, harness exit, full-length slide and bottom stop. Bench-check the NFC air-gap stack before closing the case. |
+| 03 · NFC module | Complete fixed housing and sliding cover after coupon review. The original stage 03 plates document the previous detent design. | Verify the real PN532 hole pattern, screw-head clearance, harness exit, full-length slide and bottom stop. Bench-check the NFC air-gap stack before closing the case. |
 | 04 · Weighing | Stationary load-cell frame and universal cradle. | Dry-fit the load-cell fastener stack and check both spool profiles on the unpowered cradle. Use a sacrificial dummy for stop seating before touching the real load cell. |
 | 05 · Main enclosure | One-piece Phase 7 case with a 10 mm outer brim. | Check the fitted display, load-frame, reader and rear power interfaces while the underside is still open. |
 | 06 · Service and electronics | Bottom cover, GPIO carrier, ADC cassette and latch, two grip jaws, port liner and LU/RD/RU display bridges. | Confirm cable slack, clearance to the moving assembly, tool access and ventilation. Recover the passing LD bridge from stage 02. |
 | 07 · Assembly and tests | Assemble and follow the physical checklist. | Record results and available evidence for owner review before Phase 9. |
 
 ## Common X2D setup
+
+The [gravity coupon projects](NFC_GRAVITY_REVISION.md#repeat-the-print-setup) use the Frostbite plate setup. The guidance below documents the original Phase 8 preparation inventory.
 
 - Select **Bambu Lab X2D 0.4 nozzle** and use the **left nozzle** for the primary PETG. The projects start with a **Textured PEI Plate**, **0.20 mm first layer**, **five top and bottom layers** where thickness permits, a **45 mm/s outer-wall starting setting**, rear seam placement and a **0.10 mm brim gap**. Confirm the actual plate, filament, nozzle condition and presets before slicing. Use the material maker’s drying, nozzle and bed temperature guidance for the spool on hand.
 - Each file preserves its vertical print orientation. The case prints service opening down and the bottom cover desk-side down. The cradle seats upward. For NFC, print the fixed housing on its outer rear face and the slider scan-face down. Keep seam starts and support marks clear of the visible fascia, spool contacts, scan wall and moving interfaces. Use the per-part [orientation, layer, wall, infill and support table](PRINT_INVENTORY.md).
