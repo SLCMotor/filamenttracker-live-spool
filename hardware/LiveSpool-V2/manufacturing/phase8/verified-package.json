@@ -1,0 +1,601 @@
+{
+  "source_commit": "57f237e4dd03e63009f38730c597353c41132b9c",
+  "assembly_sha256": "7a260d22f5e3e1205a71e171fbded49573be4589521319b7d6f6ac2916a205ff",
+  "printer": "Bambu Lab X2D 0.4 nozzle",
+  "plate": "Textured PEI Plate",
+  "single_part_plates": 19,
+  "physical_test_status": "pending owner bench results",
+  "parts": {
+    "01-01-nfc-fixed-rail-coupon-black": {
+      "geometry_source": "ExteriorNFCHousing",
+      "assembled_clip_xyz_mm": [
+        -27,
+        188.6,
+        93,
+        54,
+        16,
+        21
+      ],
+      "stl_filename": "01-nfc-fit/01-01-nfc-fixed-rail-coupon-black.stl",
+      "volume_mm3": 4639.473,
+      "xyz_mm": [
+        52.0,
+        20.6,
+        14.2
+      ],
+      "triangles": 2376,
+      "stl_sha256": "539c6baa2cbf47ef8236b81f41d670ddafe68e121c4cda87ef434add61e7017b",
+      "build_box_xyz_mm": [
+        112.25,
+        117.7,
+        -0.0,
+        164.25,
+        138.3,
+        14.2
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 1496,
+      "estimated_grams": 6.3,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "01-nfc-fit/01-01-nfc-fixed-rail-coupon-black.3mf",
+      "project_sha256": "06ba82ee5bef6d2f60c332350a9e2b6070756654d615763f99f91caf90656994",
+      "nominal_brim_to_left_plate_edge_mm": 86.75,
+      "nominal_brim_to_shared_plate_edge_mm": 86.75
+    },
+    "01-02-nfc-sliding-detent-coupon-green": {
+      "geometry_source": "ExteriorNFCSlide",
+      "assembled_clip_xyz_mm": [
+        -27,
+        188.6,
+        93,
+        54,
+        16,
+        21
+      ],
+      "stl_filename": "01-nfc-fit/01-02-nfc-sliding-detent-coupon-green.stl",
+      "volume_mm3": 1222.636,
+      "xyz_mm": [
+        49.2,
+        20.6,
+        2.35
+      ],
+      "triangles": 894,
+      "stl_sha256": "1056d7ebf2d0570b1886b0c7c6660cee9d8aaa852ecad2e9c5719150103a54a7",
+      "build_box_xyz_mm": [
+        113.65,
+        117.7,
+        0.0,
+        162.85,
+        138.3,
+        2.35
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 380,
+      "estimated_grams": 1.66,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "01-nfc-fit/01-02-nfc-sliding-detent-coupon-green.3mf",
+      "project_sha256": "00fe1d71789eec1f07b608cb9765d3012b393a791c984a47925b3874c068706b",
+      "nominal_brim_to_left_plate_edge_mm": 88.15,
+      "nominal_brim_to_shared_plate_edge_mm": 88.15
+    },
+    "02-01-display-lower-left-case-coupon-black": {
+      "geometry_source": "ExteriorCase",
+      "assembled_clip_xyz_mm": [
+        -100,
+        -1,
+        -1,
+        42,
+        33,
+        50
+      ],
+      "stl_filename": "02-display-fit/02-01-display-lower-left-case-coupon-black.stl",
+      "volume_mm3": 9417.129,
+      "xyz_mm": [
+        40.5,
+        32.0,
+        49.0
+      ],
+      "triangles": 1372,
+      "stl_sha256": "39f12fb0cf1c6cfccb99565875513b2a7d07ff60602dec612ba20f3a3c4f0b8e",
+      "build_box_xyz_mm": [
+        118.0,
+        112.0,
+        0.0,
+        158.5,
+        144.0,
+        49.0
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 3317,
+      "estimated_grams": 12.84,
+      "support_used": true,
+      "offline_toolpath_verified": true,
+      "project_filename": "02-display-fit/02-01-display-lower-left-case-coupon-black.3mf",
+      "project_sha256": "3a658a90fc45696a7665722e06fe3ec55d167c9b867911e6833f9e61c70417d6",
+      "nominal_brim_to_left_plate_edge_mm": 91.5,
+      "nominal_brim_to_shared_plate_edge_mm": 91.5
+    },
+    "02-02-display-bridge-LD-black": {
+      "geometry_source": "BridgeLD",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "02-display-fit/02-02-display-bridge-LD-black.stl",
+      "volume_mm3": 780.837,
+      "xyz_mm": [
+        22.05,
+        10.0,
+        4.0
+      ],
+      "triangles": 1628,
+      "stl_sha256": "cc071eac77e0fe2c86e6f9ca9ef90ecb09b84269f59dfa0d9f9e469b2b3c230d",
+      "build_box_xyz_mm": [
+        127.225,
+        123.0,
+        0.0,
+        149.275,
+        133.0,
+        4.0
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 419,
+      "estimated_grams": 1.13,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "02-display-fit/02-02-display-bridge-LD-black.3mf",
+      "project_sha256": "db881ef8753b47cd71e866dd2054cd3d17756cd62c837b6cb380d82abd6d3176",
+      "nominal_brim_to_left_plate_edge_mm": 102.725,
+      "nominal_brim_to_shared_plate_edge_mm": 102.725
+    },
+    "03-01-fixed-nfc-housing-black": {
+      "geometry_source": "ExteriorNFCHousing",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "03-nfc-module/03-01-fixed-nfc-housing-black.stl",
+      "volume_mm3": 14625.835,
+      "xyz_mm": [
+        52.0,
+        66.044,
+        14.2
+      ],
+      "triangles": 4794,
+      "stl_sha256": "400c5144967ed1d9cb520a347c5cd0f62abb2fd25de1d07c32ff2ba06039af3f",
+      "build_box_xyz_mm": [
+        112.25,
+        94.978,
+        -0.0,
+        164.25,
+        161.022,
+        14.2
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 3109,
+      "estimated_grams": 19.08,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "03-nfc-module/03-01-fixed-nfc-housing-black.3mf",
+      "project_sha256": "c7870cf20ef64d378cb722f193c8ccf4a32bf1b022db298726dbc10351907433",
+      "nominal_brim_to_left_plate_edge_mm": 86.75,
+      "nominal_brim_to_shared_plate_edge_mm": 86.75
+    },
+    "03-02-nfc-sliding-cover-green": {
+      "geometry_source": "ExteriorNFCSlide",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "03-nfc-module/03-02-nfc-sliding-cover-green.stl",
+      "volume_mm3": 3471.691,
+      "xyz_mm": [
+        49.2,
+        58.0,
+        2.35
+      ],
+      "triangles": 2226,
+      "stl_sha256": "faa0fdd6dc815f227c74168282519e0d31fb1093acf5d19848926f71a0f67038",
+      "build_box_xyz_mm": [
+        113.65,
+        99.0,
+        0.0,
+        162.85,
+        157.0,
+        2.35
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 712,
+      "estimated_grams": 4.37,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "03-nfc-module/03-02-nfc-sliding-cover-green.3mf",
+      "project_sha256": "3abd641bbd79ce58b6ffd6b7b20fa8ade458d2139f326124d92cdf98d261bc93",
+      "nominal_brim_to_left_plate_edge_mm": 88.15,
+      "nominal_brim_to_shared_plate_edge_mm": 88.15
+    },
+    "04-01-load-cell-stationary-frame-black": {
+      "geometry_source": "StationaryFrame",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "04-weighing/04-01-load-cell-stationary-frame-black.stl",
+      "volume_mm3": 65049.781,
+      "xyz_mm": [
+        189.5,
+        81.5,
+        22.9
+      ],
+      "triangles": 7444,
+      "stl_sha256": "8be6a86aa733db9eb6972a8ba56b805c29fdb7ed48a3a0ea29d4177f8aa9aa34",
+      "build_box_xyz_mm": [
+        43.5,
+        87.25,
+        0.0,
+        233.0,
+        168.75,
+        22.9
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 9544,
+      "estimated_grams": 61.38,
+      "support_used": true,
+      "offline_toolpath_verified": true,
+      "project_filename": "04-weighing/04-01-load-cell-stationary-frame-black.3mf",
+      "project_sha256": "3a3b0f42ba0433a855ed728eb2cee5aa11fcdb1e9c272a3f3b95234796aefa68",
+      "nominal_brim_to_left_plate_edge_mm": 15.0,
+      "nominal_brim_to_shared_plate_edge_mm": 15.0
+    },
+    "04-02-universal-spool-cradle-green": {
+      "geometry_source": "ExteriorCradle",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "04-weighing/04-02-universal-spool-cradle-green.stl",
+      "volume_mm3": 53775.939,
+      "xyz_mm": [
+        150.0,
+        78.0,
+        50.5
+      ],
+      "triangles": 4540,
+      "stl_sha256": "5afb4e7e8b5421aacac07f7ac70066c15280bd3d02e26c89129eb049a0ec5d59",
+      "build_box_xyz_mm": [
+        63.25,
+        89.0,
+        0.0,
+        213.25,
+        167.0,
+        50.5
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 16499,
+      "estimated_grams": 78.34,
+      "support_used": true,
+      "offline_toolpath_verified": true,
+      "project_filename": "04-weighing/04-02-universal-spool-cradle-green.3mf",
+      "project_sha256": "53527c39f370a32e18cab0d6556f50cc8a8600ad351e9e4fdf8e6010575aa7a3",
+      "nominal_brim_to_left_plate_edge_mm": 36.75,
+      "nominal_brim_to_shared_plate_edge_mm": 36.75
+    },
+    "05-01-main-enclosure-black": {
+      "geometry_source": "ExteriorCase",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "05-main-enclosure/05-01-main-enclosure-black.stl",
+      "volume_mm3": 176102.324,
+      "xyz_mm": [
+        197.0,
+        203.6,
+        98.114
+      ],
+      "triangles": 19366,
+      "stl_sha256": "ede85d71807f57529b2ef550371164baecef50a95f4c529d59c9671a90ebc76e",
+      "build_box_xyz_mm": [
+        36.45,
+        29.5,
+        0.0,
+        240.05,
+        226.5,
+        98.114
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 37349,
+      "estimated_grams": 264.91,
+      "support_used": true,
+      "offline_toolpath_verified": true,
+      "project_filename": "05-main-enclosure/05-01-main-enclosure-black.3mf",
+      "project_sha256": "e17110957136b5489c79733cbef4512edbc620d3e5b3d47d764451e618ccd17d",
+      "nominal_brim_to_left_plate_edge_mm": 5.95,
+      "nominal_brim_to_shared_plate_edge_mm": 5.95
+    },
+    "06-01-bottom-service-cover-black": {
+      "geometry_source": "ExteriorServiceCover",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-01-bottom-service-cover-black.stl",
+      "volume_mm3": 134548.686,
+      "xyz_mm": [
+        190.56,
+        197.16,
+        7.2
+      ],
+      "triangles": 15068,
+      "stl_sha256": "baef858f6299ab7b70cc2b5806b22e08e452ebc4ab688d443942cd6a52cb1321",
+      "build_box_xyz_mm": [
+        42.97,
+        29.42,
+        -0.0,
+        233.53,
+        226.58,
+        7.2
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 12616,
+      "estimated_grams": 127.93,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-01-bottom-service-cover-black.3mf",
+      "project_sha256": "412f927f73324ae241601eb2fee8ef1171b109f6adae35ed78838e81a0de7795",
+      "nominal_brim_to_left_plate_edge_mm": 12.47,
+      "nominal_brim_to_shared_plate_edge_mm": 12.47
+    },
+    "06-02-gpio-carrier-black": {
+      "geometry_source": "GPIOMount",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-02-gpio-carrier-black.stl",
+      "volume_mm3": 2946.955,
+      "xyz_mm": [
+        28.45,
+        65.6,
+        4.0
+      ],
+      "triangles": 3252,
+      "stl_sha256": "124ac23182c90c671db559ea7e17df97acfce02731e6dc859f4ebc5d1d49bd13",
+      "build_box_xyz_mm": [
+        124.025,
+        95.2,
+        0.0,
+        152.475,
+        160.8,
+        4.0
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 974,
+      "estimated_grams": 3.84,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-02-gpio-carrier-black.3mf",
+      "project_sha256": "ad7b8c8c0a33f6518dc716c1674919aaac80b1206a781d5c8674534479bc28ab",
+      "nominal_brim_to_left_plate_edge_mm": 90.2,
+      "nominal_brim_to_shared_plate_edge_mm": 90.2
+    },
+    "06-03-nau7802-cassette-black": {
+      "geometry_source": "ADCMount",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-03-nau7802-cassette-black.stl",
+      "volume_mm3": 1517.351,
+      "xyz_mm": [
+        40.65,
+        31.7,
+        6.34
+      ],
+      "triangles": 2048,
+      "stl_sha256": "76385824e58a021e14697e229d3685bc7dc2457bce32ffed108b59726c6d62eb",
+      "build_box_xyz_mm": [
+        117.925,
+        112.15,
+        -0.0,
+        158.575,
+        143.85,
+        6.34
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 788,
+      "estimated_grams": 2.28,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-03-nau7802-cassette-black.3mf",
+      "project_sha256": "73e97ada412a89628e37e0e9933210bdf67aafcb4785c8746affe1ae3d50f5e3",
+      "nominal_brim_to_left_plate_edge_mm": 92.425,
+      "nominal_brim_to_shared_plate_edge_mm": 92.425
+    },
+    "06-04-nau7802-latch-black": {
+      "geometry_source": "ADCEndLatch",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-04-nau7802-latch-black.stl",
+      "volume_mm3": 65.785,
+      "xyz_mm": [
+        7.55,
+        6.4,
+        5.34
+      ],
+      "triangles": 564,
+      "stl_sha256": "dc90e9e1ade1d9fa48e97bd7f96eff735e942f57057b0f2d0224d2928c9d52ff",
+      "build_box_xyz_mm": [
+        134.475,
+        124.8,
+        0.0,
+        142.025,
+        131.2,
+        5.34
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 170,
+      "estimated_grams": 0.22,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-04-nau7802-latch-black.3mf",
+      "project_sha256": "e966bb36e3de388af725b7375b756f1e2f20618b34a80ecdae910a589fe247be",
+      "nominal_brim_to_left_plate_edge_mm": 109.975,
+      "nominal_brim_to_shared_plate_edge_mm": 109.975
+    },
+    "06-05-power-upper-jaw-black": {
+      "geometry_source": "PowerUpperJaw",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-05-power-upper-jaw-black.stl",
+      "volume_mm3": 674.804,
+      "xyz_mm": [
+        23.5,
+        6.2,
+        6.3
+      ],
+      "triangles": 1356,
+      "stl_sha256": "bb02541268cc4bc48ff74533bb854be539921e12f120acbdefa7d005dae241ac",
+      "build_box_xyz_mm": [
+        126.5,
+        124.9,
+        0.0,
+        150.0,
+        131.1,
+        6.3
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 601,
+      "estimated_grams": 0.99,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-05-power-upper-jaw-black.3mf",
+      "project_sha256": "d4e3c8d6974c216b0f504c504a4b0e15458490d1be820077783deaa26c8e6a55",
+      "nominal_brim_to_left_plate_edge_mm": 102.0,
+      "nominal_brim_to_shared_plate_edge_mm": 102.0
+    },
+    "06-06-power-lower-jaw-black": {
+      "geometry_source": "PowerLowerJaw",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-06-power-lower-jaw-black.stl",
+      "volume_mm3": 294.349,
+      "xyz_mm": [
+        23.5,
+        6.2,
+        3.0
+      ],
+      "triangles": 1356,
+      "stl_sha256": "3fd59176a6412179859fcacf3336ce90c1ac9b55d525dc253fa11074121557c8",
+      "build_box_xyz_mm": [
+        126.5,
+        124.9,
+        0.0,
+        150.0,
+        131.1,
+        3.0
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 305,
+      "estimated_grams": 0.53,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-06-power-lower-jaw-black.3mf",
+      "project_sha256": "3b0ff47cac294143bd7b124af9b8ebfe3e99c5af4599546832bcbb27acd9ad1e",
+      "nominal_brim_to_left_plate_edge_mm": 102.0,
+      "nominal_brim_to_shared_plate_edge_mm": 102.0
+    },
+    "06-07-rear-power-port-liner-black": {
+      "geometry_source": "PowerPortLiner",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-07-rear-power-port-liner-black.stl",
+      "volume_mm3": 284.412,
+      "xyz_mm": [
+        16.08,
+        13.78,
+        4.52
+      ],
+      "triangles": 592,
+      "stl_sha256": "850efb1b0d8d5da33c10d7815eba9e3eee13725059b96a9c1435870cbca4a0d1",
+      "build_box_xyz_mm": [
+        130.21,
+        121.11,
+        0.0,
+        146.29,
+        134.89,
+        4.52
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 406,
+      "estimated_grams": 0.52,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-07-rear-power-port-liner-black.3mf",
+      "project_sha256": "07d71adab273ea4d30f71652b99ba62d53044f029bc563012b71d0e8ea91af4c",
+      "nominal_brim_to_left_plate_edge_mm": 105.71,
+      "nominal_brim_to_shared_plate_edge_mm": 105.71
+    },
+    "06-08-display-bridge-LU-black": {
+      "geometry_source": "BridgeLU",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-08-display-bridge-LU-black.stl",
+      "volume_mm3": 780.837,
+      "xyz_mm": [
+        22.05,
+        10.0,
+        4.0
+      ],
+      "triangles": 1628,
+      "stl_sha256": "b15280f81413cf225940aa1a39181e22e10aeac71e19fcd11d4cccb52a738f4b",
+      "build_box_xyz_mm": [
+        127.225,
+        123.0,
+        0.0,
+        149.275,
+        133.0,
+        4.0
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 420,
+      "estimated_grams": 1.13,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-08-display-bridge-LU-black.3mf",
+      "project_sha256": "7086272f85664eccbe75a458879ce2ed1d6187644d1cd91e1343d70f39803fa8",
+      "nominal_brim_to_left_plate_edge_mm": 102.725,
+      "nominal_brim_to_shared_plate_edge_mm": 102.725
+    },
+    "06-09-display-bridge-RD-black": {
+      "geometry_source": "BridgeRD",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-09-display-bridge-RD-black.stl",
+      "volume_mm3": 776.837,
+      "xyz_mm": [
+        21.95,
+        10.0,
+        4.0
+      ],
+      "triangles": 1628,
+      "stl_sha256": "017cceecea83e96e5f30e1e60be8e37a332553d72066cd0e9f011f54bb7d3d7e",
+      "build_box_xyz_mm": [
+        127.275,
+        123.0,
+        0.0,
+        149.225,
+        133.0,
+        4.0
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 419,
+      "estimated_grams": 1.13,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-09-display-bridge-RD-black.3mf",
+      "project_sha256": "12843a36a7d597c04b4e7fd13e9e3e5a22fa5f8d637053e33d611934b6456ef6",
+      "nominal_brim_to_left_plate_edge_mm": 102.775,
+      "nominal_brim_to_shared_plate_edge_mm": 102.775
+    },
+    "06-10-display-bridge-RU-black": {
+      "geometry_source": "BridgeRU",
+      "assembled_clip_xyz_mm": null,
+      "stl_filename": "06-service-and-electronics/06-10-display-bridge-RU-black.stl",
+      "volume_mm3": 776.837,
+      "xyz_mm": [
+        21.95,
+        10.0,
+        4.0
+      ],
+      "triangles": 1628,
+      "stl_sha256": "bf859242cd076523397c2b76f4266446ccb5068ab602c7f32b64a23adc3981ba",
+      "build_box_xyz_mm": [
+        127.275,
+        123.0,
+        0.0,
+        149.225,
+        133.0,
+        4.0
+      ],
+      "studio_build": "BambuStudio-02.09.02.62",
+      "estimated_seconds": 420,
+      "estimated_grams": 1.13,
+      "support_used": false,
+      "offline_toolpath_verified": true,
+      "project_filename": "06-service-and-electronics/06-10-display-bridge-RU-black.3mf",
+      "project_sha256": "9de21bc695569fdc4dc07a8db7bdb288163a357bd9a3b879768fde9e7d61d067",
+      "nominal_brim_to_left_plate_edge_mm": 102.775,
+      "nominal_brim_to_shared_plate_edge_mm": 102.775
+    }
+  }
+}

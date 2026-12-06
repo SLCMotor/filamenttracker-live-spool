@@ -1,0 +1,40 @@
+{
+  "checkpoint": "57f237e4dd03e63009f38730c597353c41132b9c",
+  "assembly_name": "Live Spool V2 - Phase 7 Exterior.FCStd",
+  "assembly_sha256": "7a260d22f5e3e1205a71e171fbded49573be4589521319b7d6f6ac2916a205ff",
+  "printer": "Bambu Lab X2D 0.4 nozzle",
+  "plate": "Textured PEI Plate",
+  "presets": {
+    "black": {"profile": "Bambu PETG Matte @BBL X2D 0.4 nozzle", "color": "#212426"},
+    "green": {"profile": "Bambu PETG Basic @BBL X2D 0.4 nozzle", "color": "#00AE42"}
+  },
+  "stages": {
+    "01-nfc-fit": "1. NFC rail and detent fit",
+    "02-display-fit": "2. Touchscreen and fasteners",
+    "03-nfc-module": "3. Complete NFC module",
+    "04-weighing": "4. Load-cell frame and cradle",
+    "05-main-enclosure": "5. Main enclosure",
+    "06-service-and-electronics": "6. Service cover and electronics"
+  },
+  "parts": [
+    {"stage":"01-nfc-fit","file":"01-01-nfc-fixed-rail-coupon-black","source":"ExteriorNFCHousing","clip":[-27,188.6,93,54,16,21],"angle":-90,"material":"black","layer":0.16,"walls":4,"infill":25,"brim":5,"auto_support":false,"orientation":"Flat rear face down","support":"Start with the rail channels empty. If the lip sags, try targeted removable support from below and record the change."},
+    {"stage":"01-nfc-fit","file":"01-02-nfc-sliding-detent-coupon-green","source":"ExteriorNFCSlide","clip":[-27,188.6,93,54,16,21],"angle":90,"material":"green","layer":0.16,"walls":4,"infill":95,"brim":5,"auto_support":false,"orientation":"Green scan face down","support":"Leave the flexure slit and detent unfilled. Check the tongue entry for droop."},
+    {"stage":"02-display-fit","file":"02-01-display-lower-left-case-coupon-black","source":"ExteriorCase","clip":[-100,-1,-1,42,33,50],"angle":0,"material":"black","layer":0.20,"walls":5,"infill":25,"brim":6,"auto_support":true,"orientation":"Original case bottom down, operator-left corner","support":"Local ledge and shallow apertures. Check that supports detach without damaging the seat, pilot, or glass entry."},
+    {"stage":"02-display-fit","file":"02-02-display-bridge-LD-black","source":"BridgeLD","angle":-35,"material":"black","layer":0.16,"walls":4,"infill":50,"brim":4,"auto_support":false,"orientation":"Broad bridge face down","support":"None planned. Reuse the passing LD bridge for the final station."},
+    {"stage":"03-nfc-module","file":"03-01-fixed-nfc-housing-black","source":"ExteriorNFCHousing","angle":-90,"material":"black","layer":0.16,"walls":4,"infill":25,"brim":5,"auto_support":false,"orientation":"Flat rear face down, cavity up","support":"Inspect the roof, rail lips, and harness recess. Add local interface only where the preview needs it. Keep the rails clean."},
+    {"stage":"03-nfc-module","file":"03-02-nfc-sliding-cover-green","source":"ExteriorNFCSlide","angle":90,"material":"green","layer":0.16,"walls":4,"infill":95,"brim":5,"auto_support":false,"orientation":"Scan face down, detent in plate plane","support":"None planned. Keep support out of the symbol, scan wall, tongue and relief slit."},
+    {"stage":"04-weighing","file":"04-01-load-cell-stationary-frame-black","source":"StationaryFrame","angle":0,"material":"black","layer":0.20,"walls":6,"infill":40,"brim":8,"auto_support":true,"orientation":"Stationary frame underside down","support":"Inspect horizontal clamp pockets and underside ledges. Clear adjuster nut flats, threads and the bar seat."},
+    {"stage":"04-weighing","file":"04-02-universal-spool-cradle-green","source":"ExteriorCradle","angle":0,"material":"green","layer":0.20,"walls":5,"infill":30,"brim":6,"auto_support":true,"orientation":"Cradle underside down, spool seating faces up","support":"Inspect strike-pad undersides and side returns. Keep support scars off the V faces and contact datums."},
+    {"stage":"05-main-enclosure","file":"05-01-main-enclosure-black","source":"ExteriorCase","angle":0,"material":"black","layer":0.20,"walls":5,"infill":20,"brim":10,"auto_support":true,"orientation":"Service opening down in the original station XY","support":"Preview display-opening roof, bridge ledges, nut pockets and rear power aperture. Reduce auto supports to accessible internal locations and protect the visible fascia."},
+    {"stage":"06-service-and-electronics","file":"06-01-bottom-service-cover-black","source":"ExteriorServiceCover","angle":0,"material":"black","layer":0.20,"walls":5,"infill":25,"brim":10,"auto_support":false,"orientation":"Desk-side face down","support":"Inspect socket counterbores and foot-seat recesses. Add local support only where bridges require it, clear of vents and the mating seam."},
+    {"stage":"06-service-and-electronics","file":"06-02-gpio-carrier-black","source":"GPIOMount","angle":0,"material":"black","layer":0.16,"walls":4,"infill":40,"brim":5,"auto_support":false,"orientation":"Standoff contact face down","support":"Inspect end rebates. Keep the M2.5 and M4 holes clear."},
+    {"stage":"06-service-and-electronics","file":"06-03-nau7802-cassette-black","source":"ADCMount","angle":0,"material":"black","layer":0.16,"walls":4,"infill":35,"brim":5,"auto_support":false,"orientation":"Edge rail lips down","support":"Only the backbone span if needed. Keep support out of the PCB tracks and solder clearance."},
+    {"stage":"06-service-and-electronics","file":"06-04-nau7802-latch-black","source":"ADCEndLatch","angle":0,"material":"black","layer":0.16,"walls":4,"infill":95,"brim":4,"auto_support":false,"orientation":"Flat latch base down","support":"Inspect hook toe. Keep the service screw bore and bearing face clear."},
+    {"stage":"06-service-and-electronics","file":"06-05-power-upper-jaw-black","source":"PowerUpperJaw","angle":180,"material":"black","layer":0.16,"walls":4,"infill":50,"brim":4,"auto_support":false,"orientation":"Outer surface down, grip channel up","support":"None planned. Keep the curved grip and screw bores smooth."},
+    {"stage":"06-service-and-electronics","file":"06-06-power-lower-jaw-black","source":"PowerLowerJaw","angle":0,"material":"black","layer":0.16,"walls":4,"infill":50,"brim":4,"auto_support":false,"orientation":"Lower flat face down, grip channel up","support":"None planned. Keep the curved grip and screw bores smooth."},
+    {"stage":"06-service-and-electronics","file":"06-07-rear-power-port-liner-black","source":"PowerPortLiner","angle":-90,"material":"black","layer":0.16,"walls":4,"infill":95,"brim":4,"auto_support":false,"orientation":"Exterior mouth down","support":"Inspect the flange transition and liner wall. Preserve the rounded bore."},
+    {"stage":"06-service-and-electronics","file":"06-08-display-bridge-LU-black","source":"BridgeLU","angle":-35,"material":"black","layer":0.16,"walls":4,"infill":50,"brim":4,"auto_support":false,"orientation":"Broad bridge face down","support":"None planned. Preserve the operator-left upper orientation."},
+    {"stage":"06-service-and-electronics","file":"06-09-display-bridge-RD-black","source":"BridgeRD","angle":-35,"material":"black","layer":0.16,"walls":4,"infill":50,"brim":4,"auto_support":false,"orientation":"Broad bridge face down","support":"None planned. Preserve the operator-right lower orientation."},
+    {"stage":"06-service-and-electronics","file":"06-10-display-bridge-RU-black","source":"BridgeRU","angle":-35,"material":"black","layer":0.16,"walls":4,"infill":50,"brim":4,"auto_support":false,"orientation":"Broad bridge face down","support":"None planned. Preserve the operator-right upper orientation."}
+  ]
+}

@@ -2,6 +2,11 @@
 
 Mechanical development for the Raspberry Pi 5 Live Spool weighing and NFC station. Phase 1 established the hardware reference and measurement baseline. Phase 2 arranged the hardware. Phase 3 develops the enclosure and removable display mount within the same 197 × 203.60 × 113.60 mm stationary envelope at 35°.
 
+## Phase 8 prototype manufacturing
+
+- Start with the two NFC fit coupons. Use the [print sequence and X2D presets](manufacturing/phase8/README.md) and [per-plate inventory](manufacturing/phase8/PRINT_INVENTORY.md).
+- Follow the [assembly instructions](manufacturing/phase8/ASSEMBLY.md) and [physical validation checklist](manufacturing/phase8/PHYSICAL_VALIDATION.md). Use the [bench worksheet](manufacturing/phase8/TEST_RECORD.md) to record results. Prototype printing and physical validation are pending.
+
 ## Phase 7 review
 
 - [Exterior refinements and print guidance](docs/PHASE_7_EXTERIOR.md) · [10 review figures](docs/PHASE_7_VIEWS.md) · [validation and local exports](docs/PHASE_7_VALIDATION.md).
