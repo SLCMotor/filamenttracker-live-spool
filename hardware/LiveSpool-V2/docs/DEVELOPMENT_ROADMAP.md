@@ -7,9 +7,9 @@
 | 3 | Main enclosure and removable four-post display system. |
 | 4 | Load-path design, overload travel and universal cradle. |
 | 5 | Enclosed fixed PN532 housing, removable green scanning slide, hidden wiring and rail coupons. CAD reviewed and approved. |
-| 6 | Removable GPIO and NAU7802 carriers, cable management, strain relief and ventilated bottom cover. The full-width stationary plate was evaluated and the display opening retained. CAD ready for owner review. |
-| 7 | Exterior refinement, print orientation and optional approved branding. |
+| 6 | Removable GPIO and NAU7802 carriers, cable management, strain relief and ventilated bottom cover. The full-width stationary plate was evaluated and the display opening retained. CAD reviewed and approved. |
+| 7 | Exterior edge refinement and X2D print guidance. Owner branding is applied in Bambu Studio. CAD ready for owner review. |
 | 8 | Test-fit coupons, assembly, thermal, weighing and NFC read/write validation. |
 | 9 | Manufacturing files, assembly instructions and supporting documentation. |
 
-The Bambu Lab X2D is the sole intended printer. The opening behind the touchscreen stays open. Phase 7 starts after Phase 6 owner approval. Bench NFC tests, print trials and load-cell validation remain scheduled under Phase 8.
+The Bambu Lab X2D is the sole intended printer. The opening behind the touchscreen stays open. Phase 8 starts after Phase 7 owner approval. Bench NFC tests, print trials and load-cell validation remain scheduled under Phase 8.

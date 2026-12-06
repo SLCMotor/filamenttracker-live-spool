@@ -1,0 +1,194 @@
+"""Save the Phase 7 source and capture the required exterior review images."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PIL import Image, ImageDraw, ImageFont
+from pivy import coin
+from PySide import QtCore, QtWidgets
+
+SCRIPTS = Path(App.ConfigGet("UserParameter")).parent.parent / "scripts"
+if "__file__" in globals() and Path(__file__).is_file():
+    SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0,str(SCRIPTS))
+from build_exterior import ASSEMBLY, FINISHED, ROOT, TINTS, V, assert_valid, build
+
+OUT = ROOT/"cad/assemblies/phase7-views"
+STATUS = ROOT/"validation/exterior-gui.local.txt"
+FONT = Path("C:/Windows/Fonts")
+CASE = {"MeasuredGlass","MeasuredFrame","ActiveArea","PowerPortLiner",
+        "P6FootFL","P6FootFR","P6FootRL","P6FootRR",
+        *(f"Bridge{s}" for s in ("LU","LD","RU","RD")),*(f"P6CoverHead{i}" for i in range(1,5))}
+BEFORE = {*CASE,*FINISHED}
+AFTER = {*CASE,*FINISHED.values()}
+SAVED = {*AFTER,"MaximumSpool","MeasuredPi","StationaryFrame","MeasuredBar","GPIOMount","ADCMount",
+         "ADCEndLatch","P6GPIOPCB","P6ADCTerminal","P6ADCPCB","PowerUpperJaw","PowerLowerJaw"}
+
+
+def orientation(eye):
+    axis=V(*eye)
+    right=V(-axis.y,axis.x,0)
+    return App.Rotation(right,axis.cross(right),axis,"ZXY")
+
+
+def tint(obj, color):
+    o=obj.ViewObject
+    o.ShapeColor=color
+    o.DiffuseColor=[color]*len(obj.Shape.Faces)
+
+
+def setup(doc):
+    for old, modern in FINISHED.items():
+        tint(doc.getObject(old),TINTS[modern])
+        tint(doc.getObject(modern),TINTS[modern])
+    for name in ("P6FootFL","P6FootFR","P6FootRL","P6FootRR"):
+        tint(doc.getObject(name),(.27,.29,.30))
+    for name in ("MaximumSpool","MinimumSpool"):
+        tint(doc.getObject(name),(.49,.54,.57))
+    for obj in doc.Objects:
+        if hasattr(obj.ViewObject,"Deviation") and hasattr(obj,"Shape"):
+            obj.ViewObject.Deviation=.08
+            obj.ViewObject.AngularDeflection=10
+
+
+def show(doc, names):
+    parents={c.Name:o.Name for o in doc.Objects if hasattr(o,"Group") for c in o.Group}
+    required=set(names)
+    for key in names:
+        assert doc.getObject(key),key
+        while key in parents:
+            key=parents[key]
+            required.add(key)
+    for obj in doc.Objects:
+        if obj.ViewObject and obj.Name in required and hasattr(obj,"Group"):
+            obj.Visibility=True
+    for obj in doc.Objects:
+        if obj.ViewObject:
+            obj.Visibility=obj.Name in required
+
+
+def frame(doc,names,angle,focus=None,span=None):
+    show(doc,names)
+    view=Gui.getDocument(doc.Name).activeView()
+    view.setCameraType("Orthographic")
+    node=view.getCameraNode()
+    node.orientation.setValue(coin.SbRotation(*angle.Q))
+    view.fitAll()
+    Gui.updateGui()
+    if focus:
+        # Pan in the camera plane to keep the near/far clipping range from the initial fit.
+        axis=angle.multVec(V(0,0,1))
+        pos=V(*node.position.getValue().getValue())
+        center=pos-node.focalDistance.getValue()*axis
+        delta=V(*focus)-center
+        shifted=pos+delta-axis*delta.dot(axis)
+        node.position.setValue(shifted.x,shifted.y,shifted.z)
+    if span:
+        node.height.setValue(span)
+    Gui.updateGui()
+    return view
+
+
+def capture(view,path,w,h):
+    view.saveImage(str(path),w,h,"White")
+    return Image.open(path).convert("RGB")
+
+
+def header(canvas,title,subtitle):
+    draw=ImageDraw.Draw(canvas)
+    draw.text((60,24),title,fill="#18282d",font=ImageFont.truetype(str(FONT/"segoeuib.ttf"),45))
+    draw.text((62,80),subtitle,fill="#43616a",font=ImageFont.truetype(str(FONT/"segoeui.ttf"),23))
+    draw.line((62,119,canvas.width-65,119),fill="#cad6da",width=2)
+
+
+def shot(doc,temp,file,title,subtitle,angle,names,focus=None,span=None):
+    view=frame(doc,names,angle,focus,span)
+    picture=capture(view,temp/"frame.png",1800,1170)
+    page=Image.new("RGB",(1840,1320),"white")
+    page.paste(picture,(20,126))
+    header(page,title,subtitle)
+    page.save(OUT/file,optimize=True)
+
+
+def comparison(doc,temp):
+    canvas=Image.new("RGB",(1940,1840),"white")
+    header(canvas,"Same datums, refined exterior edges",
+           "Phase 6 and Phase 7 are shown at identical scales. Light-catching edge treatments are visible at the fascia, cradle and reader.")
+    words=ImageFont.truetype(str(FONT/"segoeuib.ttf"),25)
+    small=ImageFont.truetype(str(FONT/"segoeuib.ttf"),20)
+    views=(
+        ("Touchscreen entry and exterior shoulder",(87,17,41),40,orientation((.88,-1.5,.9))),
+        ("Cradle wing crest and outside edge",(69,120,73),27,orientation((1.2,-1.0,.55))),
+        ("NFC cap and front lip",(16,195,109),24,orientation((1.05,-1.6,.89))),
+    )
+    for j,(label,focus,span,angle) in enumerate(views):
+        y=190+j*534
+        names=({"ServiceShell","MeasuredGlass","ActiveArea"},{"MovingCradle"},{"NFCFixedHousing","NFCSlidingCover"})[j]
+        finished={FINISHED.get(n,n) for n in names}
+        for i,parts in enumerate((names,finished)):
+            view=frame(doc,parts,angle,focus,span)
+            photo=capture(view,temp/"compare.png",900,480)
+            canvas.paste(photo,(46+i*951,y))
+        draw=ImageDraw.Draw(canvas)
+        draw.text((58,y-29),label,fill="#425e69",font=small)
+        draw.line((52,y+492,1874,y+492),fill="#dae4e7",width=2)
+    draw=ImageDraw.Draw(canvas)
+    draw.text((410,130),"Phase 6",fill="#19333d",font=words)
+    draw.text((1359,130),"Phase 7",fill="#19333d",font=words)
+    canvas.save(OUT/"10 Phase 6 and Phase 7.png",optimize=True)
+
+
+def run():
+    OUT.mkdir(parents=True,exist_ok=True)
+    doc=build()
+    setup(doc)
+    front=orientation((1.03,-1.54,1.13))
+    back=orientation((-1.03,1.70,1.02))
+    under=orientation((.44,-.78,-1.74))
+    with TemporaryDirectory() as t:
+        temp=Path(t)
+        shot(doc,temp,"01 Front with 200 mm spool.png","Front isometric with 200 mm spool",
+            "Refined black enclosure and green cradle, with the approved spool and display positions.",front,
+            AFTER|{"MaximumSpool"})
+        shot(doc,temp,"02 Front with 140 mm spool.png","Front isometric with 140 mm spool",
+            "Same cradle, case and aligned rear seat for the smaller spool.",front,AFTER|{"MinimumSpool"})
+        shot(doc,temp,"03 Empty front isometric.png","Empty station from the front",
+            "The touchscreen surround, softened green guide wings and recessed NFC mark are visible.",front,AFTER,(0,102,53),245)
+        shot(doc,temp,"04 Empty rear isometric.png","Empty station from the rear",
+            "The open display bay remains accessible. The NFC cap and rear shoulders share the same edge treatment.",back,AFTER,(0,103,52),217)
+        shot(doc,temp,"05 Side profile.png","Station side profile",
+            "The 35° display angle, casing silhouette, foot height and rear reader datum carry forward.",orientation((1,0,0)),AFTER,(0,101.8,52.8),147)
+        shot(doc,temp,"06 Touchscreen surround close-up.png","Touchscreen surround",
+            "The 0.40 mm entry edge break meets the near-flush glass. The wider exterior bevel follows the outer radius.",
+            orientation((1,-1.7,1.03)),AFTER,(76,19,45),62)
+        shot(doc,temp,"07 Cradle and NFC close-up.png","Green cradle and enclosed NFC reader",
+            "Rounded wing crests and apron edges pair with the refined reader cap and green slide lips.",
+            orientation((1.04,-1.18,1.28)),{"ExteriorCradle","ExteriorNFCHousing","ExteriorNFCSlide"},(0,153,70),131)
+        shot(doc,temp,"08 Bottom seam close-up.png","Bottom service seam",
+            "A small underside bevel eases the first-layer toe. The recessed fasteners and four foot positions are retained.",
+            orientation((1.10,-.68,-.91)),AFTER,(86,20,2),68)
+        shot(doc,temp,"09 Finished underside.png","Finished underside",
+            "The single-piece service cover retains all vent slots, foot seats and recessed M4 heads.",under,AFTER,(0,102,2),265)
+        comparison(doc,temp)
+    frame(doc,SAVED,front)
+    doc.saveAs(str(ASSEMBLY))
+    App.closeDocument(doc.Name)
+    saved=App.openDocument(str(ASSEMBLY))
+    saved.recompute(None,True)
+    for name in FINISHED.values():
+        assert_valid(saved.getObject(name))
+    assert saved.ExteriorCase.Visibility and not saved.ServiceShell.Visibility
+    App.closeDocument(saved.Name)
+    STATUS.write_text("PASS. Saved, reopened and recomputed the Phase 7 assembly. Ten exterior review figures rendered.\n",
+                      encoding="utf-8")
+
+
+try:
+    run()
+except Exception:
+    STATUS.write_text(traceback.format_exc(),encoding="utf-8")
+finally:
+    QtCore.QTimer.singleShot(0,QtWidgets.QApplication.instance().quit)
