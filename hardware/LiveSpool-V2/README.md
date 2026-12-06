@@ -39,12 +39,13 @@ Mechanical development for the Raspberry Pi 5 Live Spool weighing and NFC statio
 
 ## Phase 1 reference and project documents
 
+- [Hardware reference index](docs/HARDWARE-INDEX.md) lists the 32 local hardware files, their classifications and differences from installed measurements.
 - [Hardware reference FreeCAD document](cad/hardware/Live%20Spool%20V2%20Hardware.FCStd), [hardware overview](cad/hardware/Hardware%20isometric.png) and [display and service volumes](cad/hardware/Display%20service%20volumes.png).
 - [T-Scale geometry and component inventory](docs/REFERENCE_GEOMETRY.md), [preliminary compatibility](docs/COMPATIBILITY.md) and [validation record](docs/VALIDATION.md).
 - [Measurement register](docs/HARDWARE_MEASUREMENTS.md) and [FreeCAD parameter source](hardware/measurements/parameters.psv).
 - [Project scope](docs/PROJECT_SCOPE.md), [design requirements](docs/DESIGN_REQUIREMENTS.md), [approved decisions](docs/DESIGN_DECISIONS.md), [open issues](docs/OPEN_ISSUES.md) and [roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
-The Windows working copy is on branch `mechanical/live-spool-v2` in [SLCMotor/filamenttracker-live-spool](https://github.com/SLCMotor/filamenttracker-live-spool). Within that working copy the project is under `hardware/LiveSpool-V2/`. The supplied files in the parent workspace's `references/` were copied with matching SHA-256 hashes. See [reference sources and local file locations](docs/REFERENCE_SOURCES.md).
+The Windows working copy is on branch `mechanical/live-spool-v2` in [SLCMotor/filamenttracker-live-spool](https://github.com/SLCMotor/filamenttracker-live-spool). Within that working copy the project is under `hardware/LiveSpool-V2/`. The parent workspace holds the local hardware library. The original T-Scale 3MF and six STLs also have checksum-verified copies in the ignored project references folder. [Reference sources and local file locations](docs/REFERENCE_SOURCES.md)
 
 ## Editing the hardware model
 

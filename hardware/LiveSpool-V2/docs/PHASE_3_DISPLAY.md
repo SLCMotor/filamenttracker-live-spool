@@ -1,6 +1,6 @@
 # ELECROW 7-inch D-size drawing and measured display
 
-Source is the owner-supplied one-page drawing **LCM OUTLINE**, A4, millimeters, dated **2025-01-04**, with front, right-hand side profile and rear views, a Type-C/HDMI key and notes. The unmodified PDF is in the workspace `references/` and in the ignored `hardware/vendor-models/` folder. SHA-256 is `919aaea964e2fcb347a7eb6e42b4a872c00c66fef54adca1b76de5d6fd631062`. The local rendered drawing remains in `cad/reference/`.
+Source is the owner-supplied one-page drawing **LCM OUTLINE**, A4, millimeters, dated **2025-01-04**, with front, right-hand side profile and rear views, a Type-C/HDMI key and notes. Open `references/Current/ELECROW 7 Inch Touchscreen Monitor - Specs.pdf` in the Windows workspace next to the checkout. SHA-256 is `919aaea964e2fcb347a7eb6e42b4a872c00c66fef54adca1b76de5d6fd631062`. The original Phase 3 staging copy and render remain local under `hardware/vendor-models/` and `cad/reference/` in the mechanical project. [Hardware index and filename history](HARDWARE-INDEX.md#duplicate-and-related-files)
 
 ## Dimensions used in CAD
 
@@ -21,4 +21,4 @@ The general unmarked tolerance is **±0.20 mm**. Notes specify all-direction vie
 
 ## Assembly measurements that supersede the Phase 2 draft
 
-The Pi / active cooler / NVMe / SSD stays in its existing orientation. The rigid assembly starts U=49.45 from the rear-view left glass edge, sits 12 below the top, and measures **89 × 57.56** including rigid connector housings. The rigid back is W=**51**. The fitted 90° AGVEE power adapter and naturally folded ribbon reach **70** overall. The model reserves **75** only at the ribbon and power zones. The cooler sits between the Pi PCB and NVMe HAT, with the inlet, outlet and routes shown as adjustable reservations. `PHASE_3_VALIDATION.md` records geometric and physical-test distinctions.
+The Pi 5 / active cooler / Geekworm X1001 / Patriot P310 stack stays in its existing orientation. The rigid assembly starts U=49.45 from the rear-view left glass edge, sits 12 below the top, and measures **89 × 57.56** including rigid connector housings. The rigid back is W=**51**. The fitted 90° AGVEE power adapter and naturally folded ribbon reach **70** overall. The model reserves **75** only at the ribbon and power zones. The cooler sits between the Pi PCB and NVMe HAT, with the inlet, outlet and routes shown as adjustable reservations. [Phase 3 validation](PHASE_3_VALIDATION.md)

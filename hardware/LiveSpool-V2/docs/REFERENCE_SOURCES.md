@@ -9,13 +9,14 @@
 | [Elechouse PN532 V3 manual](https://www.elechouse.com/elechouse/images/product/PN532_module_V3/PN532_%20Manual_V3.pdf) | Manufacturer gives 42.7 × 40.4 × 4 mm. It gives no dimensioned mounting drawing to resolve the measured diagonal. No vendor CAD is embedded. |
 | [Live Spool official repository](https://github.com/SLCMotor/filamenttracker-live-spool) | The software documentation and legacy hardware attribution have independent scopes. No software or firmware was imported from the design-reference projects. |
 
-See [hardware reference status](HARDWARE_REFERENCE_STATUS.md) for current photographs and superseded GPIO and HX711 images.
+See the [hardware index](HARDWARE-INDEX.md) for the filename and location of each local item, including the renamed ELECROW PDF, and the [hardware reference status](HARDWARE_REFERENCE_STATUS.md) for existing photo classifications.
 
 ## Local review files
 
-- `references/` contains the 3MF and six STLs with the [original and copied file hashes](../validation/reference-sha256.json).
+- The Windows workspace's `references/` folder next to the checkout holds the 32-item hardware library in `Current/`, `Alternative and optional/`, `General inventory/` and `Historical/`. The original T-Scale 3MF and its six STLs also remain in their established workspace locations.
+- The mechanical project's separate, ignored `references/` folder contains the checksum-verified T-Scale 3MF and six STLs. [Original and copied file hashes](../validation/reference-sha256.json)
 - `cad/reference/T-Scale Original - LOCAL.FCStd` contains all six meshes. The tree opens with the shell and base visible in preliminary registration. Show the other parts individually in the tree for inspection in their source print positions.
 - `cad/reference/T-Scale sections.png` and `T-Scale hardware interfaces.png` contain dimensioned section views. `T-Scale body.png` and `T-Scale base.png` are the FreeCAD screenshots. `mesh-results.json` records the parsed transforms, bounds and section calculations.
-- `hardware/vendor-models/` contains the official Adafruit candidate models and the upstream license. `hardware/photos/` is reserved for private hardware measurements and photos.
+- `hardware/vendor-models/` contains the official Adafruit candidate models, the upstream license and the original Phase 3 staging copy for local validation. The canonical ELECROW drawing in the library is `Current/ELECROW 7 Inch Touchscreen Monitor - Specs.pdf`. `hardware/photos/` is reserved for private hardware measurements and photos.
 
 Git carries only the original Live Spool V2 parametric model, screenshots of that model, the reports and supporting scripts. The local reference sources and reference views must be supplied separately from the checkout for local verification.

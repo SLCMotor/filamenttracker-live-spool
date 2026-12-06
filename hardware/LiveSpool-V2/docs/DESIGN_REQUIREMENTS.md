@@ -2,7 +2,7 @@
 
 | Interface | Requirement |
 |---|---|
-| Display | Retain the 1024 × 600 ELECROW display with Pi 5 8 GB, active cooler, existing NVMe adapter and Patriot P310 240 GB M.2 2280 SSD behind it. Remove the old trim for the new fit. Use the existing four posts, provide service removal and conceal fasteners. The front glass must carry no clamping load. |
+| Display | Retain the 1024 × 600 ELECROW display with Pi 5 8 GB, active cooler, Geekworm X1001 NVMe top hat and Patriot P310 240 GB M.2 2280 SSD behind it in the owner's V2. Remove the old trim for the new fit. Use the existing four posts, provide service removal and conceal fasteners. The front glass must carry no clamping load. |
 | Cables and cooling | Retain HDMI and USB touchscreen connections, the 40-pin ribbon, the 90° USB-C adapter and existing Pi power supply. Provide natural bends, rear-facing cable exit and strain relief. Preserve fan inlet/exhaust area and airflow past SSD. Use bottom ventilation and the existing active cooler. |
 | Bottom cover | Removable cover with recessed M4 heads and four independent pads for existing FurniMate rubber feet. Keep feet clear of service screws and allow access with the cover removed. |
 | Scale | Reuse the 5 kg bar and M4 hardware. Isolate fixed and moving ends, protect wiring, leave flexure clear and provide a validation-dependent overload stop. Support 1 kg and 250 g spools on the weighing platform without enclosure contact. |

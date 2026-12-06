@@ -2,7 +2,7 @@
 
 | Check | Result |
 |---|---|
-| Earlier work | Both earlier CAD checkpoints and the seven protected mesh source files passed integrity checks. The original owner-supplied drawing and its local vendor-folder copy match byte for byte. |
+| Earlier work | Both earlier CAD checkpoints and the seven protected mesh source files passed integrity checks. The local vendor-folder staging copy matches the owner-supplied drawing, now filed as `references/Current/ELECROW 7 Inch Touchscreen Monitor - Specs.pdf` in the Windows workspace. [Drawing and checksum](PHASE_3_DISPLAY.md) |
 | FreeCAD | Both Phase 3 FCStd files reopened and recomputed in FreeCAD 1.1.3. The display datums, active area, rigid and cabled depth, outlines and switchable visibility survived reopening. |
 | Parameter edit | Width 197.8, depth 204.4, height 114.0, wall 3.2, tilt 34.5° and bezel slip 0.65 recomputed the shell and all four bridges as valid single solids. The nominal values were restored in memory. |
 | Solid fit | 47 shell pairs and 405 physical component pairs passed with zero volumetric penetrations. The alternate spools were evaluated independently. The 31 recorded detailed pairs include intended joins where the cable corridors extend into the ribbon and AGVEE source zones. |
