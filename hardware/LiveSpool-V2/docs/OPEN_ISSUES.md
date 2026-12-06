@@ -22,3 +22,13 @@
 - **Physical follow-up.** Use the recorded load-cell faces and thread checks for Phase 4, and measure tag center, antenna offset, loaded spool gap and PN532 hole geometry for Phase 5. Later tests establish bar travel, overload stop gap, spool roll, tipping, compressed feet, airflow and NFC reliability.
 
 See [Phase 2 packaging](PHASE_2_PACKAGING.md) and [view index](PHASE_2_VIEWS.md).
+
+## Phase 3 disposition
+
+- **Closed in the model.** The measured glass, pitches, leading edge offsets, post-face depth, Pi plan envelope and 70 mm cabled depth drive Phase 3 CAD. The old 79/85 mm reservations remain archived.
+- **Physical screen fit.** Verify the glass recess and powered viewing area. Check M2.5 thread and engagement and the existing M4 screws, nuts and tool reach.
+- **Routing and cooling.** Verify touch USB position, HDMI and GPIO connector reach, slack at the rear strain relief and the fan's actual inlet and exhaust.
+- **Manufacturing.** The X2D left-nozzle plate and brim fit are verified, as are the X1 Carbon and P1S stock corner exclusions. Check the final slicer support, layer strength and PETG shrinkage through coupons and physical prints.
+- **Next phase.** Verify load direction, mount depth, fastener engagement, cradle travel and overload limits before detailing the moving and stationary supports.
+
+See [Phase 3 review](PHASE_3_ENCLOSURE.md).

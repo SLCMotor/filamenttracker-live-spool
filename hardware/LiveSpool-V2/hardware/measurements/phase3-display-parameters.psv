@@ -1,0 +1,50 @@
+# Alias|FreeCAD value|Evidence or design purpose
+glassWidth|165.10 mm|Measured nominal fit datum. Drawing nominal 164.90 ±0.20
+glassThick|1.62 mm|Measured; drawing 1.60 ±0.20
+displayFrame|5.60 mm|Measured from front glass to frame back
+postW|155 mm|Measured pitch; drawing 154.90 ±0.20
+postH|92 mm|Measured; drawing matches
+postInset|5 mm|Physically confirmed leading edge datum
+postOD|5.5 mm|Measured outer diameter
+postFace|13.25 mm|Measured from front glass to the post face
+pilotRef|2.40 mm|Existing screw OD; M2.5 provisional, no thread modeled
+drawingTol|0.20 mm|Published general and marked tolerances
+drawingW|164.90 mm|Published largest front-view width
+drawingH|102.00 mm|Published largest front-view height
+drawingDepth|15.15 mm|Published full bare-module profile, separate from post face
+clearW|154.68 mm|Published adjacent front window width
+clearH|87.02 mm|Published adjacent front window height
+activeW|154.21 mm|Published active area width
+activeH|85.92 mm|Published active area height
+activeRearLeft|7 mm|Graphical datum from drawing, verify with live display
+activeBottom|10.5 mm|Graphical datum from drawing, verify with live display
+pcbInnerX|53.05 mm|Published rear inner hole from left
+pcbInnerZ|37.76 mm|Published rear inner hole from bottom
+pcbInnerPitchY|49 mm|Published internal rear vertical hole pitch
+pcbInnerPitchX|58 mm|Published internal rear horizontal hole pitch
+hdmiFromLeft|108 mm|Approximate rear-view graphic-scaled HDMI center, not a dimension
+hdmiFromTop|34.73 mm|Published side view locates HDMI
+usbCFromLeft|111 mm|Approximate rear-view graphic-scaled Type-C center
+usbCFromBottom|46.76 mm|Published side view locates display Type-C
+ribbonHeaderX|=drawingW - 79.45 mm|Published top connector from right, converted to rear left
+ribbonHeaderTop|11.69 mm|Published top connector dimension
+finTop|18.80 mm|Published rear fin-zone top offset
+finHeight|64.40 mm|Published rear fin-zone height
+finWidth|50.35 mm|Published rear fin-zone width
+sideUSB|6.86 mm|Measured protrusion at rear-view right; actual along-edge datum unverified
+piLeft|49.45 mm|Measured from rear-view left edge of glass
+piTop|12 mm|Measured from glass top edge
+piWidth|89 mm|Measured including rigid connector housings
+piHeight|57.56 mm|Measured including rigid connector housings
+rigidDepth|51 mm|Measured rigid depth from front glass
+cabledDepth|70 mm|Measured both natural ribbon and AGVEE assembly
+localDepth|75 mm|Proposed 5 mm allowance, local only
+bezelGap|0.50 mm|Proposed slip per edge; test in PETG
+bezelRecess|0.55 mm|Proposed glass recess relative to face
+bracketT|4 mm|PETG bracket thickness at fasteners
+m2Clear|2.90 mm|Proposed M2.5 through clearance
+m4Clear|4.50 mm|Proposed M4 through clearance
+anchorInset|8.00 mm|M4 center inset from side edge
+anchorT|6 mm|Shell anchor thickness normal to screen
+nfcPocket|1.35 mm|Higher local cavity reservation at connector for Phase 5
+serviceStroke|45 mm|Screen stack outward travel screened

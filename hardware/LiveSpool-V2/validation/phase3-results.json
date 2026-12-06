@@ -1,0 +1,409 @@
+{
+  "physical_and_reservation_shell_distances": {
+    "BridgeLU": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLD": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRU": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRD": {
+      "mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "MeasuredGlass": {
+      "mm": 0.376,
+      "overlap_mm3": 0.0
+    },
+    "MeasuredFrame": {
+      "mm": 0.376,
+      "overlap_mm3": 0.0
+    },
+    "MeasuredPi": {
+      "mm": 12.891,
+      "overlap_mm3": 0.0
+    },
+    "Floor": {
+      "mm": 0.2,
+      "overlap_mm3": 0.0
+    },
+    "LoadCell": {
+      "mm": 15.8,
+      "overlap_mm3": 0.0
+    },
+    "FixedSupport": {
+      "mm": 65.0,
+      "overlap_mm3": 0.0
+    },
+    "CradleSurface": {
+      "mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    "MovingSaddle": {
+      "mm": 14.49,
+      "overlap_mm3": 0.0
+    },
+    "RearAxialStop": {
+      "mm": 6.576,
+      "overlap_mm3": 0.0
+    },
+    "FrontAxialStop": {
+      "mm": 41.548,
+      "overlap_mm3": 0.0
+    },
+    "ADC": {
+      "mm": 11.5,
+      "overlap_mm3": 0.0
+    },
+    "GPIOBoard": {
+      "mm": 19.6,
+      "overlap_mm3": 0.0
+    },
+    "GPIOTerminals": {
+      "mm": 25.2,
+      "overlap_mm3": 0.0
+    },
+    "NFCBoard": {
+      "mm": 15.15,
+      "overlap_mm3": 0.0
+    },
+    "NFCPlug": {
+      "mm": 15.15,
+      "overlap_mm3": 0.0
+    },
+    "NFCSkin": {
+      "mm": 4.0,
+      "overlap_mm3": 0.0
+    },
+    "NFCRear": {
+      "mm": 3.084,
+      "overlap_mm3": 0.0
+    },
+    "GPIOStandoff1": {
+      "mm": 25.369,
+      "overlap_mm3": 0.0
+    },
+    "GPIOStandoff2": {
+      "mm": 16.863,
+      "overlap_mm3": 0.0
+    },
+    "Foot1": {
+      "mm": 9.715,
+      "overlap_mm3": 0.0
+    },
+    "Foot2": {
+      "mm": 10.315,
+      "overlap_mm3": 0.0
+    },
+    "Foot3": {
+      "mm": 9.715,
+      "overlap_mm3": 0.0
+    },
+    "Foot4": {
+      "mm": 10.315,
+      "overlap_mm3": 0.0
+    },
+    "MaximumSpool": {
+      "mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    "MinimumSpool": {
+      "mm": 2.0,
+      "overlap_mm3": 0.0
+    },
+    "MeasuredUSBSide": {
+      "mm": 0.8,
+      "overlap_mm3": 0.0
+    },
+    "Ribbon70": {
+      "mm": 41.899,
+      "overlap_mm3": 0.0
+    },
+    "AGVEE70": {
+      "mm": 43.886,
+      "overlap_mm3": 0.0
+    },
+    "Local75": {
+      "mm": 43.367,
+      "overlap_mm3": 0.0
+    },
+    "InterboardAir": {
+      "mm": 50.93,
+      "overlap_mm3": 0.0
+    },
+    "CoolerTransfer": {
+      "mm": 37.6,
+      "overlap_mm3": 0.0
+    },
+    "PowerRoute": {
+      "mm": 1.0,
+      "overlap_mm3": 0.0
+    },
+    "RibbonRoute": {
+      "mm": 29.0,
+      "overlap_mm3": 0.0
+    },
+    "NFCWireRun": {
+      "mm": 0.6,
+      "overlap_mm3": 0.0
+    },
+    "StrainRelief": {
+      "mm": 0.561,
+      "overlap_mm3": 0.0
+    },
+    "DriverLU1": {
+      "mm": 4.744,
+      "overlap_mm3": 0.0
+    },
+    "DriverLU2": {
+      "mm": 0.5,
+      "overlap_mm3": 0.0
+    },
+    "DriverLD1": {
+      "mm": 4.744,
+      "overlap_mm3": 0.0
+    },
+    "DriverLD2": {
+      "mm": 0.5,
+      "overlap_mm3": 0.0
+    },
+    "DriverRU1": {
+      "mm": 4.691,
+      "overlap_mm3": 0.0
+    },
+    "DriverRU2": {
+      "mm": 0.5,
+      "overlap_mm3": 0.0
+    },
+    "DriverRD1": {
+      "mm": 4.691,
+      "overlap_mm3": 0.0
+    },
+    "DriverRD2": {
+      "mm": 0.5,
+      "overlap_mm3": 0.0
+    }
+  },
+  "component_distance_checks": {
+    "BridgeLU / MeasuredGlass": {
+      "mm": 11.63,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLU / MeasuredFrame": {
+      "mm": 7.65,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLU / MeasuredPi": {
+      "mm": 16.89,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLU / MaximumSpool": {
+      "mm": 18.952,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLU / MinimumSpool": {
+      "mm": 51.499,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLD / MeasuredGlass": {
+      "mm": 11.63,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLD / MeasuredFrame": {
+      "mm": 7.65,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLD / MeasuredPi": {
+      "mm": 28.802,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLD / MaximumSpool": {
+      "mm": 100.901,
+      "overlap_mm3": 0.0
+    },
+    "BridgeLD / MinimumSpool": {
+      "mm": 132.607,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRU / MeasuredGlass": {
+      "mm": 11.63,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRU / MeasuredFrame": {
+      "mm": 7.65,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRU / MeasuredPi": {
+      "mm": 39.602,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRU / MaximumSpool": {
+      "mm": 18.952,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRU / MinimumSpool": {
+      "mm": 51.518,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRD / MeasuredGlass": {
+      "mm": 11.63,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRD / MeasuredFrame": {
+      "mm": 7.65,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRD / MeasuredPi": {
+      "mm": 46.172,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRD / MaximumSpool": {
+      "mm": 100.921,
+      "overlap_mm3": 0.0
+    },
+    "BridgeRD / MinimumSpool": {
+      "mm": 132.628,
+      "overlap_mm3": 0.0
+    },
+    "MeasuredPi / Floor": {
+      "mm": 8.973,
+      "overlap_mm3": 0.0
+    },
+    "MeasuredPi / CradleSurface": {
+      "mm": 2.219,
+      "overlap_mm3": 0.0
+    },
+    "Local75 / Floor": {
+      "mm": 6.269,
+      "overlap_mm3": 0.0
+    },
+    "NFCPlug / NFCRear": {
+      "mm": 1.7,
+      "overlap_mm3": 0.0
+    },
+    "NFCSkin / MaximumSpool": {
+      "mm": 1.5,
+      "overlap_mm3": 0.0
+    },
+    "NFCSkin / MinimumSpool": {
+      "mm": 1.5,
+      "overlap_mm3": 0.0
+    },
+    "CoolerTransfer / PowerRoute": {
+      "mm": 19.16,
+      "overlap_mm3": 0.0
+    },
+    "InterboardAir / RibbonRoute": {
+      "mm": 25.79,
+      "overlap_mm3": 0.0
+    },
+    "PowerRoute / RibbonRoute": {
+      "mm": 2.306,
+      "overlap_mm3": 0.0
+    },
+    "Ribbon70 / RibbonRoute": {
+      "mm": 0.0,
+      "overlap_mm3": 598.566
+    },
+    "AGVEE70 / PowerRoute": {
+      "mm": 0.0,
+      "overlap_mm3": 1138.284
+    }
+  },
+  "physical_pairs_excluding_alternate_spool_overlap": 405,
+  "minimum_clearance_over_45mm_extraction": {
+    "MeasuredGlass / MainEnclosure": 0.376,
+    "MeasuredGlass / LoadCell": 59.596,
+    "MeasuredGlass / CradleSurface": 37.536,
+    "MeasuredGlass / Floor": 30.673,
+    "MeasuredFrame / MainEnclosure": 0.376,
+    "MeasuredFrame / LoadCell": 55.616,
+    "MeasuredFrame / CradleSurface": 33.556,
+    "MeasuredFrame / Floor": 27.413,
+    "MeasuredPi / MainEnclosure": 12.5,
+    "MeasuredPi / LoadCell": 10.216,
+    "MeasuredPi / CradleSurface": 2.219,
+    "MeasuredPi / Floor": 8.973,
+    "MeasuredPost1 / MainEnclosure": 2.75,
+    "MeasuredPost1 / LoadCell": 112.546,
+    "MeasuredPost1 / CradleSurface": 93.016,
+    "MeasuredPost1 / Floor": 22.437,
+    "MeasuredPost2 / MainEnclosure": 2.75,
+    "MeasuredPost2 / LoadCell": 84.931,
+    "MeasuredPost2 / CradleSurface": 29.153,
+    "MeasuredPost2 / Floor": 75.206,
+    "MeasuredPost3 / MainEnclosure": 2.75,
+    "MeasuredPost3 / LoadCell": 112.484,
+    "MeasuredPost3 / CradleSurface": 93.0,
+    "MeasuredPost3 / Floor": 22.437,
+    "MeasuredPost4 / MainEnclosure": 2.85,
+    "MeasuredPost4 / LoadCell": 84.851,
+    "MeasuredPost4 / CradleSurface": 29.109,
+    "MeasuredPost4 / Floor": 75.206
+  },
+  "moving_platform_test": {
+    "CradleSurface Y-0.5 Z-0.5": 2.5,
+    "CradleSurface Y+0.5 Z-0.5": 1.5,
+    "RearAxialStop Y-0.5 Z-0.5": 7.159,
+    "RearAxialStop Y+0.5 Z-0.5": 7.018,
+    "MaximumSpool Y-0.5 Z-0.5": 1.77,
+    "MaximumSpool Y+0.5 Z-0.5": 1.5,
+    "MinimumSpool Y-0.5 Z-0.5": 2.5,
+    "MinimumSpool Y+0.5 Z-0.5": 1.5
+  },
+  "sampled_wall_mm": {
+    "xside -1 at y45.5": 3.0,
+    "xside +1 at y45.5": 3.0,
+    "xside -1 at y148.5": 3.0,
+    "xside +1 at y148.5": 3.0
+  },
+  "parameter_edit": {
+    "width": "197.8 mm",
+    "depth": "204.4 mm",
+    "height": "114.0 mm",
+    "wall": "3.2 mm",
+    "tilt": "34.5 deg",
+    "bezelGap": "0.65 mm"
+  },
+  "exports": {
+    "MainEnclosure": {
+      "stl_triangles": 3048,
+      "step_valid_solid": true
+    },
+    "BridgeLU": {
+      "stl_triangles": 1108,
+      "step_valid_solid": true
+    },
+    "BridgeLD": {
+      "stl_triangles": 1108,
+      "step_valid_solid": true
+    },
+    "BridgeRU": {
+      "stl_triangles": 1108,
+      "step_valid_solid": true
+    },
+    "BridgeRD": {
+      "stl_triangles": 1108,
+      "step_valid_solid": true
+    }
+  },
+  "envelope_mm": [
+    197.0,
+    203.6,
+    113.6
+  ],
+  "case_bed_footprint_with_10mm_brim_mm": [
+    217,
+    223.6
+  ],
+  "protected_reference_checks": {
+    "workspace": 7,
+    "mechanical": 7
+  },
+  "source_drawing_sha256": "919aaea964e2fcb347a7eb6e42b4a872c00c66fef54adca1b76de5d6fd631062"
+}

@@ -1,0 +1,38 @@
+# Phase 3 enclosure
+
+**Stationary target: 197.00 × 203.60 × 113.60 mm** at **35°** with the lower glass edge at **Z=35**. The Phase 3 shell alone measures **197.00 × 203.60 × 98.11 mm**, with the Phase 2 fixed NFC allowance above it. The Phase 3 layout shifts the glass lower edge from Y=9 to **Y=7.50**. This 1.50 mm change adds clearance to the newly measured rigid Pi footprint without changing the height, tilt or outline.
+
+The case is a single original hollow shell with a 12 mm plan corner radius, lower front relief and an inclined display face that transitions into a tapered rear weighing section. The outside is matte black PETG in the appearance study, with green reserved for the moving cradle and fixed NFC cover. The accessory forms carried from Phase 2 remain packaging proxies. The internal 3 mm wall parameter drives the side offset and the screen-plane depth. Rear transition wall geometry varies by segment. A wide central opening keeps the stationary shell clear of both spool sizes and the moving cradle.
+
+## Display and concealed mount
+
+Four separate removable rounded corner bridges connect the display to integral reinforced side ledges. The bridge rests on each 13.25 mm post face and the corresponding stationary ledge face. A nominal **Ø2.90** clearance hole accepts the existing likely M2.5 display screw. A separate **Ø4.50** through-hole at the side ledge is for existing M4 hardware. The model carries a **4 mm** bridge and **6 mm** ledge, with a location allowance to fit an M4 nut on the face side of each ledge. Before fixing screw lengths, check actual M2.5 thread and post depth, M4 head and nut access, safe engagement at both locations and PETG deflection under touch. The post and side ledge receive assembly loads. The glass floats in a full-outline passage with **0.50 mm** nominal per-side slip and **0.55 mm** recess into the bezel. The tightest modeled clearance at the rounded aperture corner is about **0.38 mm**.
+
+Fit the display stack and secure the removable bridges from the service side before installing the cover. For removal, take out the spool, disconnect power and remove the cover with the feet. Unplug the touch/HDMI, GPIO and power connections and release the four bridges. Withdraw the entire display/Pi stack outward along the glass normal. The four bridge parts can be exported independently. Existing fastener inventory should be reviewed against the real stack-up before fit trials.
+
+## Rest of assembly
+
+- **Load cell and cradle.** Keep the Phase 2 working volume, 75 mm usable depth and independent moving tray. Initial shell contact on the large-spool front shoulder was removed by widening the cutout to **158 mm**. The minimum nominal shell clearance to either spool is **2.00 mm**, and the new Pi envelope clears the tray by **2.22 mm**. The build screens small trial motions. Actual load-cell travel and stops belong to Phase 4.
+- **NFC.** Keep the **1.50 mm** spool-to-cover gap and the same antenna and board datums. Reserve **1.35 mm** extra depth behind the connector to raise its modeled rear clearance from 0.35 to **1.70 mm**. This is a cavity reservation for Phase 5. The slim rear boundary at that height is a planning proxy. The locked reader cover and NFC throat are not being detailed here. NFC wire pass-through is on the rear shelf and shielded from front view.
+- **Electronics and cable service.** Preserve Phase 2 ADC, GPIO and load-cell support datums. Route the measured rear-right touch USB protrusion into a hidden local shell pocket. Route the AGVEE power connection toward the right-hand rear exit and the ribbon toward the GPIO bay. Existing spacer, clip and strain-relief geometry is reserved for later test fitting. Fit the original harness before locating production restraints.
+- **Cooling and cover.** Provide underside-aperture planning space, an inter-board cooler reservation and path to the bottom beneath the cooler. Retain all four feet and nominal 7.62 mm height. The rounded removable cover shape in this study represents the fit interface only. Final inlet/exhaust geometry, compressed foot clearance and fixture mounting remain later work. The shell has no visible rear exhaust specified.
+- **Manufacturability.** The body is one valid solid in CAD and the four brackets are individual solids. The shell’s flat service-side footprint needs at least **197 × 203.60 mm** usable plate area and about **98.12 mm** build height. A 10 mm brim requires **217 × 223.60 mm** before printer exclusions. The selected X2D left nozzle fits the entire 10 mm brim in the stock 0.4 mm profile, with 16.2 mm minimum to the plate edge. Use matte black PETG. Support generation and the physical print remain open. Start the slicer review with the open service side toward the plate. Inspect sloped fascia overhangs, ledge supports and the front glass-passage bridge, and produce a corner/ledge fit coupon first.
+
+## Printer fit
+
+The exported shell has a conservative **197.00 × 203.60 × 98.12 mm** envelope. A **10 mm outward brim on each side** gives a **217.00 × 223.60 mm** XY footprint. The model and brim were checked against the installed stock Bambu Studio 0.4 mm machine profiles. XY margins exclude any optional purge tower or separate support footprint. Use the X2D's main left nozzle for the matte black PETG shell.
+
+| Printer mode | Usable XY and conservative Z | Part center on plate | Fit with 10 mm brim |
+|---|---|---|---|
+| **X2D, left nozzle** | **256 × 256 × 260 mm**, no profile exclusion | X=128, Y=128 | **16.20 mm** minimum plate-edge gap, 161.88 mm headroom |
+| X2D, auxiliary or both | **235.50 × 256 × 256 mm** within X=20.50–256 | X=138.25, Y=128 | 9.25 mm minimum plate-edge gap for shell and brim alone |
+| X1 Carbon | 256 × 256 mm less the profile's 18 × 28 mm front-left exclusion. Stock profile Z=250. | X=131, Y=131 | 13.20 mm minimum plate-edge gap and **4.50 mm** to the exclusion |
+| P1S | 256 × 256 mm less the same front-left exclusion. Stock profile Z=250. | X=131, Y=131 | 13.20 mm minimum plate-edge gap and **4.50 mm** to the exclusion |
+
+The local X2D preset allows 261 mm in the left-nozzle setting. This check uses Bambu's more conservative published 260 mm. Bambu publishes 256 mm nominal Z for both alternatives. This check applies the installed slicer's 250 mm limit to each. [X2D nozzle reach](https://blog.bambulab.com/two-extruders-one-purpose-what-is-x2d-direct-drive-extrusion-and-auxiliary-extrusion/) · [X1 Carbon specifications](https://public-cdn.bambulab.com/store/bambulab-X1-carbon-tech-specs.pdf?v=20250715085516) · [P1S guide](https://cdn1.bambulab.com/documentation/quick-start-59b0cefdc0fc4/P1S/English%20version-Quick%20Start%20Guide%20for%20P1S.pdf#page=13)
+
+The [printer fit diagram](../cad/assemblies/phase3-views/18%20Printer%20build%20area.png) and [exact placement and profile bounds](../validation/phase3-printer-fit.json) document the check. Preview brim separation, support placement and any extra features in the final build plate setup.
+
+## Evidence, approvals and next phase
+
+The [display drawing notes](PHASE_3_DISPLAY.md) distinguish measured, published, graphical and provisional values. The [validation record](PHASE_3_VALIDATION.md) covers nominal packaging, neutral file integrity and the parameter trial. The [visual review](PHASE_3_VIEWS.md) shows the design and openings from the relevant directions. A real fit check is still needed for cable connector locations, insert tools, angular tolerance and fan airflow. No approved architecture change is proposed. Phase 4 should detail the load path, moving platform, overload limits and spool seating after owner approval.

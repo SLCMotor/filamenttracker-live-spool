@@ -1,0 +1,180 @@
+"""Save and verify the Phase 3 editor documents and capture orthographic review views."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from math import sin, cos, radians
+import sys
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PIL import Image, ImageDraw, ImageFont
+from pivy import coin
+from PySide import QtCore, QtWidgets
+
+SCRIPTS = Path(App.ConfigGet("UserParameter")).parent.parent / "scripts"
+if "__file__" in globals() and Path(__file__).is_file():
+    SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+from build_enclosure import ASSEMBLY, FIT, PHASE2, ROOT, V, build, world
+
+OUT = ROOT / "cad/assemblies/phase3-views"
+STATUS = ROOT / "validation/enclosure-gui.local.txt"
+FONT = Path("C:/Windows/Fonts")
+DEFAULT = {"MeasuredDisplayTilt","Fabrication","Large","Cradle","NFC","Feet"}
+CORE = ("MeasuredDisplayTilt","DrawingFeaturesTilt","UpdatedDisplayWiringTilt","UpdatedCoolingTilt","Fabrication",
+        "Large","Small","Cradle","NFC","Feet","Wiring","Airflow","Service","Enclosure","CoverReference","Load",
+        "Amplifier","GPIO")
+TRIAL = radians(35)
+
+
+def camera_at(eye):
+    horizontal = V(-eye.y, eye.x, 0)
+    return App.Rotation(horizontal, eye.cross(horizontal), eye, "ZXY")
+
+
+FRONT = camera_at(V(1.20,-1.45,0.96))
+REAR = camera_at(V(-1.15,1.54,1.00))
+SIDES = {"Front": camera_at(V(0,-1,0)), "Rear":camera_at(V(0,1,0)), "Left":camera_at(V(-1,0,0)),
+         "Right":camera_at(V(1,0,0)), "Top":App.Rotation(), "Bottom":App.Rotation(V(1,0,0),180)}
+
+
+def select(doc, groups, shell_alpha=0):
+    for key in CORE:
+        obj=doc.getObject(key)
+        if obj:
+            obj.Visibility = key in groups
+    # FreeCAD document groups can retain newly added children's visibility
+    # when the parent's saved state was already hidden.
+    for key in ("Wiring", "Airflow", "Service"):
+        queue = list(doc.getObject(key).Group)
+        while queue:
+            obj = queue.pop()
+            obj.Visibility = key in groups
+            if hasattr(obj, "Group"):
+                queue.extend(obj.Group)
+    if doc.getObject("LowerPowerSensitivity"):
+        doc.LowerPowerSensitivity.Visibility = False
+    for name in ("CradleBlank","CradleArc","OuterLimit","Tag","FloorStock3","ConceptMass"):
+        obj=doc.getObject(name)
+        if obj:
+            obj.Visibility = False
+    if doc.getObject("MainEnclosure"):
+        doc.MainEnclosure.ViewObject.Transparency = shell_alpha
+        doc.MainEnclosure.Visibility = "Fabrication" in groups and "ShellOff" not in groups
+        if "BridgeDetail" in groups:
+            for obj in doc.Fabrication.Group:
+                obj.Visibility = obj.Name.startswith("Bridge")
+    if doc.getObject("MeasuredGlass") and "MeasuredDisplayTilt" in groups:
+        for key in ("MeasuredGlass","MeasuredFrame","ActiveArea"):
+            doc.getObject(key).Visibility = "GlassOff" not in groups
+
+
+def camera(doc, angle):
+    view = Gui.getDocument(doc.Name).activeView()
+    node = view.getCameraNode()
+    node.orientation.setValue(coin.SbRotation(*angle.Q))
+    view.fitAll()
+    Gui.updateGui()
+    assert abs(sum(a*b for a,b in zip(node.orientation.getValue().getValue(),angle.Q))) > 0.999
+    return view
+
+
+def capture(doc, temp, filename, title, sub, angle, visible=None, alpha=0):
+    if visible is not None:
+        select(doc,visible,alpha)
+    view = camera(doc,angle)
+    image = temp / "editor.png"
+    view.saveImage(str(image),1760,1220,"White")
+    canvas=Image.new("RGB",(1800,1340),"white")
+    canvas.paste(Image.open(image).convert("RGB"),(20,102))
+    draw=ImageDraw.Draw(canvas)
+    draw.text((55,19),title,fill="#172d38",font=ImageFont.truetype(str(FONT/"segoeuib.ttf"),45))
+    draw.text((58,77),sub,fill="#4c616d",font=ImageFont.truetype(str(FONT/"segoeui.ttf"),23))
+    draw.line((58,120,1740,120),fill="#c7d8df",width=2)
+    canvas.save(OUT/filename,optimize=True)
+
+
+def old_style(temp):
+    prior=App.openDocument(str(PHASE2))
+    for name in ("Display","Load","GPIO","Amplifier","Wiring","Airflow","Service","Enclosure","Small"):
+        prior.getObject(name).Visibility=False
+    for name in ("Appearance","NFC","Cradle","Large","Feet"):
+        prior.getObject(name).Visibility=True
+    for name in ("CradleArc","CradleBlank","Tag"):
+        prior.getObject(name).Visibility=False
+    capture(prior,temp,"16a Phase 2 appearance.local.png","Phase 2 packaging","Original in-house massing used for placement",
+            FRONT)
+    App.closeDocument(prior.Name)
+
+
+def explode(doc,temp):
+    select(doc,{"MeasuredDisplayTilt","Fabrication","DrawingFeaturesTilt"},77)
+    doc.DrawingFeaturesTilt.Visibility=False
+    tilt=doc.MeasuredDisplayTilt
+    base=tilt.Placement.Base
+    tilt.setExpression("Placement.Base.y",None)
+    tilt.setExpression("Placement.Base.z",None)
+    tilt.Placement.Base=base+V(0,-33*sin(TRIAL),33*cos(TRIAL))
+    for name in ("BridgeLU","BridgeLD","BridgeRU","BridgeRD"):
+        obj=doc.getObject(name)
+        q=obj.Placement
+        q.Base=q.Base+V(-5 if name[6]=="L" else 5,12*sin(TRIAL),-12*cos(TRIAL))
+        obj.Placement=q
+    doc.recompute()
+    capture(doc,temp,"14 Exploded display.png","Display removal sequence",
+            "Disconnect cables from below, release four post bridges, then withdraw the intact display/Pi stack along its normal",
+            camera_at(V(-1.0,-1.32,1.2)))
+
+
+def run():
+    OUT.mkdir(parents=True,exist_ok=True)
+    fit=build(False)
+    select(fit,{"MeasuredDisplayTilt","DrawingFeaturesTilt","Large","Cradle","NFC","Feet","Enclosure"})
+    fit.DrawingWindow.Visibility=False
+    camera(fit,REAR)
+    fit.saveAs(str(FIT))
+    App.closeDocument(fit.Name)
+    doc=build(True)
+    with TemporaryDirectory() as folder:
+        temp=Path(folder)
+        capture(doc,temp,"01 Front isometric.png","Live Spool V2",
+                "Phase 3 enclosure  •  matte black PETG, green cradle and NFC cover  •  Ø200 spool",FRONT,DEFAULT)
+        capture(doc,temp,"02 Rear isometric.png","Rear isometric",
+                "Fixed NFC envelope and rear power passage  •  Ø200 spool",REAR,DEFAULT)
+        capture(doc,temp,"03 Front isometric no spool.png","Enclosure without spool",
+                "Rounded side transitions and the near-flush display seat",FRONT,DEFAULT-{"Large"})
+        for idx,label in enumerate(("Front","Rear","Left","Right","Top","Bottom"),4):
+            capture(doc,temp,f"{idx:02d} {label}.png",f"{label} view",
+                    "Phase 3 preliminary stationary enclosure  •  spool and NFC shown for context",
+                    SIDES[label],DEFAULT|({"CoverReference"} if label=="Bottom" else set()))
+        capture(doc,temp,"10 Transparent enclosure.png","Installed hardware",
+                "Transparent shell and provisional board and load interfaces  •  alternate Ø140 spool",
+                REAR,(DEFAULT-{"Large"})|{"Small","Amplifier","GPIO","Load","CoverReference"},76)
+        capture(doc,temp,"13 Mount and fastener detail.png","Four removable corner bridges",
+                "M2.5 post bores and separate M4 side ledge bores  •  underside with floor and outer shell hidden",
+                camera_at(V(0,-0.55,-1)),{"MeasuredDisplayTilt","Fabrication","ShellOff","BridgeDetail","GlassOff"})
+        capture(doc,temp,"15 Cable and cooling.png","Localized cable and cooling reservations",
+                "Blue: routes and local 75 mm range  •  cyan: cooler and bottom ventilation  •  violet: bottom access",
+                REAR,{"MeasuredDisplayTilt","UpdatedDisplayWiringTilt","UpdatedCoolingTilt","Wiring","Airflow",
+                      "Service","Amplifier","GPIO","Load","NFC","Fabrication","GlassOff"},83)
+        select(doc,DEFAULT)
+        camera(doc,FRONT)
+        doc.saveAs(str(ASSEMBLY))
+        explode(doc,temp)
+        App.closeDocument(doc.Name)
+        old_style(temp)
+    for path,key in ((FIT,"MeasuredGlass"),(ASSEMBLY,"MainEnclosure")):
+        reopened=App.openDocument(str(path))
+        reopened.recompute(None,True)
+        assert world(reopened.getObject(key)).isValid()
+        assert reopened.getObject(key).Visibility
+        App.closeDocument(reopened.Name)
+    STATUS.write_text("PASS: both Phase 3 FCStd files reopened and recomputed. Fourteen editor views captured.\n",encoding="utf-8")
+
+
+try:
+    run()
+except Exception:
+    STATUS.write_text(traceback.format_exc(),encoding="utf-8")
+finally:
+    QtCore.QTimer.singleShot(0, QtWidgets.QApplication.instance().quit)

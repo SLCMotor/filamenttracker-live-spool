@@ -1,0 +1,153 @@
+{
+  "case_export_bounds_mm": [
+    197.0,
+    203.60000610351562,
+    98.11376190185547
+  ],
+  "conservative_shell_size_mm": [
+    197.0,
+    203.6,
+    98.12
+  ],
+  "brim_per_side_mm": 10.0,
+  "footprint_including_brim_mm": [
+    217.0,
+    223.6
+  ],
+  "profiles": {
+    "X2D, left nozzle": {
+      "profile": "Bambu Lab X2D 0.4 nozzle",
+      "bed_xy_bounds_mm": [
+        0.0,
+        0.0,
+        256.0,
+        256.0
+      ],
+      "keepouts_xy_bounds_mm": [],
+      "height_limit_mm": 260,
+      "shell_center_xy_mm": [
+        128,
+        128
+      ],
+      "brim_xy_bounds_mm": [
+        19.5,
+        16.200000000000003,
+        236.5,
+        239.8
+      ],
+      "edge_gaps_left_front_right_rear_mm": [
+        19.5,
+        16.200000000000003,
+        19.5,
+        16.19999999999999
+      ],
+      "keepout_gaps_mm": [],
+      "height_gap_mm": 161.88
+    },
+    "X2D, auxiliary or both": {
+      "profile": "Bambu Lab X2D 0.4 nozzle",
+      "bed_xy_bounds_mm": [
+        20.5,
+        0.0,
+        256.0,
+        256.0
+      ],
+      "keepouts_xy_bounds_mm": [],
+      "height_limit_mm": 256.0,
+      "shell_center_xy_mm": [
+        138.25,
+        128
+      ],
+      "brim_xy_bounds_mm": [
+        29.75,
+        16.200000000000003,
+        246.75,
+        239.8
+      ],
+      "edge_gaps_left_front_right_rear_mm": [
+        9.25,
+        16.200000000000003,
+        9.25,
+        16.19999999999999
+      ],
+      "keepout_gaps_mm": [],
+      "height_gap_mm": 157.88
+    },
+    "X1 Carbon": {
+      "profile": "Bambu Lab X1 Carbon 0.4 nozzle",
+      "bed_xy_bounds_mm": [
+        0.0,
+        0.0,
+        256.0,
+        256.0
+      ],
+      "keepouts_xy_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          18.0,
+          28.0
+        ]
+      ],
+      "height_limit_mm": 250.0,
+      "shell_center_xy_mm": [
+        131,
+        131
+      ],
+      "brim_xy_bounds_mm": [
+        22.5,
+        19.200000000000003,
+        239.5,
+        242.8
+      ],
+      "edge_gaps_left_front_right_rear_mm": [
+        22.5,
+        19.200000000000003,
+        16.5,
+        13.199999999999989
+      ],
+      "keepout_gaps_mm": [
+        4.5
+      ],
+      "height_gap_mm": 151.88
+    },
+    "P1S": {
+      "profile": "Bambu Lab P1S 0.4 nozzle",
+      "bed_xy_bounds_mm": [
+        0.0,
+        0.0,
+        256.0,
+        256.0
+      ],
+      "keepouts_xy_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          18.0,
+          28.0
+        ]
+      ],
+      "height_limit_mm": 250.0,
+      "shell_center_xy_mm": [
+        131,
+        131
+      ],
+      "brim_xy_bounds_mm": [
+        22.5,
+        19.200000000000003,
+        239.5,
+        242.8
+      ],
+      "edge_gaps_left_front_right_rear_mm": [
+        22.5,
+        19.200000000000003,
+        16.5,
+        13.199999999999989
+      ],
+      "keepout_gaps_mm": [
+        4.5
+      ],
+      "height_gap_mm": 151.88
+    }
+  }
+}
