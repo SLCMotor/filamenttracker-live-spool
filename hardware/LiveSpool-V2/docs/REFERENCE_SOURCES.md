@@ -9,6 +9,8 @@
 | [Elechouse PN532 V3 manual](https://www.elechouse.com/elechouse/images/product/PN532_module_V3/PN532_%20Manual_V3.pdf) | Manufacturer gives 42.7 × 40.4 × 4 mm. It gives no dimensioned mounting drawing to resolve the measured diagonal. No vendor CAD is embedded. |
 | [Live Spool official repository](https://github.com/SLCMotor/filamenttracker-live-spool) | The software documentation and legacy hardware attribution have independent scopes. No software or firmware was imported from the design-reference projects. |
 
+See [hardware reference status](HARDWARE_REFERENCE_STATUS.md) for current photographs and superseded GPIO and HX711 images.
+
 ## Local review files
 
 - `references/` contains the 3MF and six STLs with the [original and copied file hashes](../validation/reference-sha256.json).

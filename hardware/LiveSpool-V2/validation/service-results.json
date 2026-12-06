@@ -1,0 +1,555 @@
+{
+  "X2D_and_exports": {
+    "parts": {
+      "ADCEndLatch": {
+        "brim_footprint_mm": [
+          17.55,
+          16.4
+        ],
+        "brim_mm": 5,
+        "min_left_and_dual_gap_mm": [
+          119.225,
+          108.975
+        ],
+        "model_and_print_size_mm": [
+          [
+            7.55,
+            6.4,
+            5.34
+          ],
+          [
+            7.55,
+            6.4,
+            5.34
+          ]
+        ]
+      },
+      "ADCMount": {
+        "brim_footprint_mm": [
+          50.65,
+          41.7
+        ],
+        "brim_mm": 5,
+        "min_left_and_dual_gap_mm": [
+          102.675,
+          92.425
+        ],
+        "model_and_print_size_mm": [
+          [
+            40.65,
+            31.7,
+            6.34
+          ],
+          [
+            40.65,
+            31.7,
+            6.34
+          ]
+        ]
+      },
+      "BottomServiceCover": {
+        "brim_footprint_mm": [
+          210.56,
+          217.16
+        ],
+        "brim_mm": 10,
+        "min_left_and_dual_gap_mm": [
+          19.42,
+          12.47
+        ],
+        "model_and_print_size_mm": [
+          [
+            190.56,
+            197.16,
+            7.2
+          ],
+          [
+            190.56,
+            197.16,
+            7.2
+          ]
+        ]
+      },
+      "GPIOMount": {
+        "brim_footprint_mm": [
+          38.45,
+          75.6
+        ],
+        "brim_mm": 5,
+        "min_left_and_dual_gap_mm": [
+          90.2,
+          90.2
+        ],
+        "model_and_print_size_mm": [
+          [
+            28.45,
+            65.6,
+            4.0
+          ],
+          [
+            28.45,
+            65.6,
+            4.0
+          ]
+        ]
+      },
+      "PowerLowerJaw": {
+        "brim_footprint_mm": [
+          33.5,
+          16.2
+        ],
+        "brim_mm": 5,
+        "min_left_and_dual_gap_mm": [
+          111.25,
+          101.0
+        ],
+        "model_and_print_size_mm": [
+          [
+            23.5,
+            6.2,
+            3.0
+          ],
+          [
+            23.5,
+            6.2,
+            3.0
+          ]
+        ]
+      },
+      "PowerPortLiner": {
+        "brim_footprint_mm": [
+          26.08,
+          23.78
+        ],
+        "brim_mm": 5,
+        "min_left_and_dual_gap_mm": [
+          114.96,
+          104.71
+        ],
+        "model_and_print_size_mm": [
+          [
+            16.08,
+            4.52,
+            13.78
+          ],
+          [
+            16.08,
+            13.78,
+            4.52
+          ]
+        ]
+      },
+      "PowerUpperJaw": {
+        "brim_footprint_mm": [
+          33.5,
+          16.2
+        ],
+        "brim_mm": 5,
+        "min_left_and_dual_gap_mm": [
+          111.25,
+          101.0
+        ],
+        "model_and_print_size_mm": [
+          [
+            23.5,
+            6.2,
+            6.3
+          ],
+          [
+            23.5,
+            6.2,
+            6.3
+          ]
+        ]
+      },
+      "ServiceShell": {
+        "brim_footprint_mm": [
+          217.0,
+          223.6
+        ],
+        "brim_mm": 10,
+        "min_left_and_dual_gap_mm": [
+          16.2,
+          9.25
+        ],
+        "model_and_print_size_mm": [
+          [
+            197.0,
+            203.6,
+            98.114
+          ],
+          [
+            197.0,
+            203.6,
+            98.114
+          ]
+        ]
+      }
+    },
+    "plate_dual_bounds_mm": [
+      20.5,
+      0.0,
+      256.0,
+      256.0
+    ],
+    "plate_left_bounds_mm": [
+      0.0,
+      0.0,
+      256.0,
+      256.0
+    ]
+  },
+  "access": {
+    "closure_tool_gaps_mm": {
+      "1": 4.711,
+      "2": 4.711,
+      "3": 3.865,
+      "4": 4.711
+    },
+    "screw_stack": {
+      "adc_case_screw_insertion_mm": 4.85,
+      "cover_head_recession_mm": 0.35,
+      "cover_screw_thread_beyond_nut_mm": 0.98,
+      "gpio_case_screw_insertion_mm": 4.0,
+      "gpio_standoff_screw_insertion_mm": 3.0,
+      "power_screw_insertion_mm": 6.699999999999999
+    },
+    "tool_min_mm_cover_off": {
+      "BarTool1": 2.3,
+      "BarTool2": 2.3,
+      "DriverGPIO": 7.58,
+      "DriverLD1": 4.744,
+      "DriverLD2": 0.5,
+      "DriverLU1": 3.879,
+      "DriverLU2": 0.5,
+      "DriverRD1": 4.691,
+      "DriverRD2": 0.5,
+      "DriverRU1": 3.94,
+      "DriverRU2": 0.5,
+      "FrameDriverL1": 1.8,
+      "FrameDriverL2": 1.8,
+      "FrameDriverR1": 1.8,
+      "FrameDriverR2": 1.8,
+      "NFCMountDriver1": 2.053,
+      "NFCMountDriver2": 2.053,
+      "P6ADCDriver1": 1.836,
+      "P6ADCDriver2": 1.671,
+      "P6ADCLatchTool": 4.0,
+      "P6ADCTermDriver": 8.08,
+      "P6GPIODriver1": 2.7,
+      "P6GPIODriver2": 1.5,
+      "P6PowerDriver1": 4.0,
+      "P6PowerDriver2": 0.85,
+      "StopAdjustL": 0.15,
+      "StopAdjustR": 0.15
+    }
+  },
+  "baseline": {
+    "added_case_mm3": 7887.969,
+    "gpio_board_world_xyz_mm": [
+      17.5,
+      63.0,
+      1.6
+    ],
+    "gpio_reserved_world_xyz_mm": [
+      35.0,
+      70.0,
+      35.0
+    ],
+    "housing_envelope_mm": [
+      197.0,
+      203.6,
+      113.6
+    ],
+    "local_clearance_material_removed_mm3": 27.978,
+    "protected_solids": [
+      "NFCShell",
+      "MeasuredPi",
+      "MeasuredGlass",
+      "MeasuredFrame",
+      "Ribbon70",
+      "Ribbon75",
+      "Power70",
+      "Power75",
+      "StationaryFrame",
+      "MovingCradle",
+      "StopHeadL",
+      "StopHeadR",
+      "MeasuredBar",
+      "BridgeLU",
+      "BridgeLD",
+      "BridgeRU",
+      "BridgeRD",
+      "NFCFixedHousing",
+      "NFCSlidingCover",
+      "PN532PCB",
+      "PN532Connector",
+      "PN532Drop",
+      "PN532Harness",
+      "MaximumSpool",
+      "MinimumSpool"
+    ]
+  },
+  "cooling_and_plate": {
+    "cooler_reservation_min_mm": {
+      "CoolerTransfer": 17.691,
+      "InterboardAir": 15.986
+    },
+    "measured_open_probe_count": 14,
+    "open_area_per_bank_mm2": 411.034,
+    "rejected_full_width_trials_overlap_mm3": {
+      "P6FullPlateLow": {
+        "P6PowerRoute": 1086.358
+      },
+      "P6FullPlateRaised": {
+        "HDMIRoute": 66.352,
+        "MeasuredPi": 7875.018
+      }
+    },
+    "smallest_probe_wall_gap_mm": 0.16
+  },
+  "interference": {
+    "full_screen_pairs": 894,
+    "intentional_jacket_compression_mm_on_diameter": 0.2,
+    "selected_clearances_mm": {
+      "HDMIRoute/ADCMount": 41.991,
+      "HDMIRoute/BottomServiceCover": 30.1,
+      "HDMIRoute/GPIOMount": 93.427,
+      "HDMIRoute/MovingCradle": 19.228,
+      "HDMIRoute/ServiceShell": 34.427,
+      "HDMIRoute/StationaryFrame": 13.101,
+      "P6ADCLogic/ADCMount": 1.417,
+      "P6ADCLogic/BottomServiceCover": 2.7,
+      "P6ADCLogic/GPIOMount": 3.102,
+      "P6ADCLogic/MovingCradle": 10.519,
+      "P6ADCLogic/P6RibbonRoute": 8.979,
+      "P6ADCLogic/P6RibbonTail": 5.008,
+      "P6ADCLogic/ServiceShell": 15.3,
+      "P6ADCLogic/StationaryFrame": 0.905,
+      "P6LoadWire/ADCMount": 0.541,
+      "P6LoadWire/BottomServiceCover": 4.4,
+      "P6LoadWire/GPIOMount": 58.259,
+      "P6LoadWire/MovingCradle": 2.704,
+      "P6LoadWire/P6ADCLogic": 0.216,
+      "P6LoadWire/PN532Harness": 30.173,
+      "P6LoadWire/ServiceShell": 18.871,
+      "P6LoadWire/StationaryFrame": 3.144,
+      "P6PowerCable/ADCMount": 136.002,
+      "P6PowerCable/BottomServiceCover": 5.0,
+      "P6PowerCable/GPIOMount": 26.528,
+      "P6PowerCable/MovingCradle": 35.952,
+      "P6PowerCable/ServiceShell": 3.1,
+      "P6PowerCable/StationaryFrame": 55.798,
+      "P6PowerRoute/ADCMount": 35.388,
+      "P6PowerRoute/BottomServiceCover": 2.736,
+      "P6PowerRoute/GPIOMount": 11.487,
+      "P6PowerRoute/MovingCradle": 18.071,
+      "P6PowerRoute/P6ADCLogic": 2.457,
+      "P6PowerRoute/P6RibbonRoute": 10.065,
+      "P6PowerRoute/ServiceShell": 1.372,
+      "P6PowerRoute/StationaryFrame": 3.886,
+      "P6RibbonRoute/ADCMount": 66.547,
+      "P6RibbonRoute/BottomServiceCover": 8.7,
+      "P6RibbonRoute/GPIOMount": 0.164,
+      "P6RibbonRoute/MovingCradle": 2.831,
+      "P6RibbonRoute/ServiceShell": 9.128,
+      "P6RibbonRoute/StationaryFrame": 1.745,
+      "P6RibbonTail/ADCMount": 115.876,
+      "P6RibbonTail/BottomServiceCover": 5.68,
+      "P6RibbonTail/GPIOMount": 21.6,
+      "P6RibbonTail/MovingCradle": 34.6,
+      "P6RibbonTail/ServiceShell": 3.6,
+      "P6RibbonTail/StationaryFrame": 10.0,
+      "PN532Drop/ADCMount": 63.728,
+      "PN532Drop/BottomServiceCover": 26.0,
+      "PN532Drop/GPIOMount": 57.576,
+      "PN532Drop/MovingCradle": 5.1,
+      "PN532Drop/ServiceShell": 1.1,
+      "PN532Drop/StationaryFrame": 22.748,
+      "PN532Harness/ADCMount": 4.069,
+      "PN532Harness/BottomServiceCover": 6.9,
+      "PN532Harness/GPIOMount": 57.635,
+      "PN532Harness/MovingCradle": 5.033,
+      "PN532Harness/ServiceShell": 1.1,
+      "PN532Harness/StationaryFrame": 2.289,
+      "USBRoute/ADCMount": 32.55,
+      "USBRoute/BottomServiceCover": 25.2,
+      "USBRoute/GPIOMount": 104.727,
+      "USBRoute/MovingCradle": 21.18,
+      "USBRoute/ServiceShell": 3.3,
+      "USBRoute/StationaryFrame": 9.368
+    }
+  },
+  "isolation_and_foot_support": {
+    "dummy_clearance_at_both_stops_mm": 0.764,
+    "illustrative_1.5kg_station_10N_input_at_Z97": {
+      "MaximumSpool": {
+        "assembly_y_mm": 122.289,
+        "assumed_spool_kg": 1.2,
+        "front_lever_mm": 99.289,
+        "rear_lever_mm": 57.711,
+        "rear_tip_horizontal_force_N": 14.636
+      },
+      "MinimumSpool": {
+        "assembly_y_mm": 122.27,
+        "assumed_spool_kg": 0.8,
+        "front_lever_mm": 99.27,
+        "rear_lever_mm": 57.73,
+        "rear_tip_horizontal_force_N": 12.472
+      }
+    },
+    "motion_min_by_setting_mm": {
+      "MaximumSpool": {
+        "-0.35:-2": 0.715,
+        "-0.35:2": 0.715,
+        "0.35:-2": 1.034,
+        "0.35:2": 1.034,
+        "nominal": 1.5
+      },
+      "MinimumSpool": {
+        "-0.35:-2": 0.715,
+        "-0.35:2": 0.715,
+        "0.35:-2": 1.408,
+        "0.35:2": 1.408,
+        "nominal": 1.5
+      },
+      "MovingCradle": {
+        "-0.35:-2": 1.592,
+        "-0.35:2": 1.592,
+        "0.35:-2": 1.889,
+        "0.35:2": 1.889,
+        "nominal": 2.0
+      }
+    },
+    "nominal_floor_clearance_mm": 7.44,
+    "nominal_foot_compression_contacts_mm2": {
+      "1": 64.0,
+      "2": 64.0,
+      "3": 64.0,
+      "4": 64.0
+    }
+  },
+  "parameter_trial": {
+    "p6ADCL": "25.45 mm",
+    "p6ADCPlay": "0.37 mm",
+    "p6CoverT": "3.75 mm",
+    "p6GPIOPitch": "58.15 mm",
+    "p6GPIOStandoff": "10.15 mm",
+    "p6Grip": "4.65 mm",
+    "p6NutAF": "7.28 mm",
+    "p6PadPocket": "0.20 mm",
+    "p6RibbonW": "50.5 mm",
+    "p6ScrewRL": "164 mm",
+    "p6Seam": "0.28 mm",
+    "p6VentL": "17.8 mm",
+    "p6VentW": "3.3 mm"
+  },
+  "removal": {
+    "display_removal_45mm_after_bridge_release": {
+      "MeasuredFrame": 0.376,
+      "MeasuredGlass": 0.376,
+      "MeasuredPi": 2.046,
+      "MeasuredPost1": 2.75,
+      "MeasuredPost2": 2.75,
+      "MeasuredPost3": 2.75,
+      "MeasuredPost4": 2.85
+    },
+    "service_sweeps_mm": {
+      "ADC": {
+        "0": 0.0,
+        "0.25": 0.25,
+        "1": 1.0,
+        "10": 3.35,
+        "15": 3.353,
+        "2": 2.0,
+        "25": 4.911,
+        "40": 18.293,
+        "5": 3.35
+      },
+      "ADC edge release on bench": {
+        "0": 0.17,
+        "1": 0.17,
+        "16": 0.17,
+        "28": 0.17,
+        "3": 0.17,
+        "36": 2.855,
+        "8": 0.17
+      },
+      "GPIO": {
+        "0": 0.0,
+        "0.25": 0.25,
+        "1": 1.0,
+        "10": 4.0,
+        "15": 2.7,
+        "2": 2.0,
+        "25": 1.4,
+        "40": 5.188,
+        "5": 4.0
+      },
+      "cover": {
+        "0": 0.0,
+        "0.25": 0.06,
+        "1": 0.06,
+        "10": 6.4,
+        "15": 11.225,
+        "2": 0.06,
+        "25": 19.725,
+        "40": 33.883,
+        "5": 1.401
+      },
+      "power jaws": {
+        "0": 0.0,
+        "0.25": 0.122,
+        "1": 0.122,
+        "10": 0.122,
+        "15": 0.122,
+        "2": 0.122,
+        "25": 7.701,
+        "40": 22.7,
+        "5": 0.122
+      },
+      "rigid plug through liner": {
+        "0": 1.3,
+        "1": 0.539,
+        "10": 0.5,
+        "11": 0.5,
+        "12": 0.5,
+        "13": 0.5,
+        "14": 0.5,
+        "15": 0.5,
+        "16": 0.5,
+        "17": 0.5,
+        "18": 0.5,
+        "19": 0.5,
+        "2": 0.5,
+        "20": 0.5,
+        "21": 0.5,
+        "22": 0.5,
+        "23": 0.5,
+        "24": 0.5,
+        "25": 0.5,
+        "26": 0.3,
+        "27": 0.3,
+        "28": 0.3,
+        "29": 0.3,
+        "3": 0.5,
+        "30": 0.3,
+        "31": 0.3,
+        "32": 0.3,
+        "33": 0.3,
+        "34": 0.3,
+        "35": 0.3,
+        "36": 0.3,
+        "37": 0.3,
+        "38": 0.3,
+        "39": 0.3,
+        "4": 0.5,
+        "5": 0.5,
+        "6": 0.5,
+        "7": 0.5,
+        "8": 0.5,
+        "9": 0.5
+      }
+    }
+  }
+}

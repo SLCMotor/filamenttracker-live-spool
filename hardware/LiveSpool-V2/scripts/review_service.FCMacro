@@ -1,0 +1,208 @@
+"""Render and save the native Phase 6 workshop model in FreeCAD."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from PIL import Image, ImageDraw, ImageFont
+from pivy import coin
+from PySide import QtCore, QtWidgets
+
+SCRIPTS = Path(App.ConfigGet("UserParameter")).parent.parent / "scripts"
+if "__file__" in globals() and Path(__file__).is_file():
+    SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+from build_service import ASSEMBLY, BLACK, BOARD, CABLE, CLIP, ROOT, STEEL, TERMINAL, V, build, world
+
+OUT = ROOT/"cad/assemblies/phase6-views"
+STATUS = ROOT/"validation/service-gui.local.txt"
+FONT = Path("C:/Windows/Fonts")
+FEET = {"P6FootFL","P6FootFR","P6FootRL","P6FootRR"}
+BRIDGES = {f"Bridge{s}" for s in ("LU","LD","RU","RD")}
+P5 = {"NFCFixedHousing","NFCSlidingCover","MovingCradle","MeasuredGlass","MeasuredFrame","ActiveArea"}
+ALL_EXTERNAL = {"ServiceShell","BottomServiceCover","PowerPortLiner", *FEET,*P5,*BRIDGES,
+                *(f"P6CoverHead{i}" for i in range(1,5))}
+ADC = {"ADCMount","ADCEndLatch","P6ADCPCB","P6ADCTerminal","P6ADCQTL","P6ADCQTR",
+       "P6ADCLatchScrew","P6ADCM41","P6ADCM42"}
+GPIO = {"GPIOMount","P6GPIOPCB","P6GPIOStandoff1","P6GPIOStandoff2","P6GPIOTerminals","P6GPIORibbonHeader",
+        "P6GPIOM251","P6GPIOM252","P6GPIOM41","P6GPIOM42"}
+POWER = {"PowerUpperJaw","PowerLowerJaw","PowerPortLiner","P6PowerM41","P6PowerM42","P6PowerCable"}
+INTERNAL = {"StationaryFrame","MeasuredBar","MeasuredPi","StopHeadL","StopHeadR",
+            "StopHexL2","StopHexR2","StopShaftL","StopShaftR",*ADC,*GPIO,*POWER,*BRIDGES}
+ROUTES = {"P6PowerRoute","P6ADCLogic","P6LoadWire","Ribbon70","P6RibbonRoute","P6RibbonTail","USBRoute","HDMIRoute",
+           "PN532Drop","PN532Harness"}
+ACCESS = {"P6ADCTermDriver","P6GPIODriver1","P6ADCDriver1","DriverLD1","DriverRD1","DriverLU1","DriverRU1",
+          "FrameDriverL1","FrameDriverR1","BarTool1","BarTool2","NFCMountDriver1","NFCMountDriver2"}
+
+
+def orient(point):
+    eye = V(*point)
+    right = V(-eye.y,eye.x,0)
+    return App.Rotation(right,eye.cross(right),eye,"ZXY")
+
+
+def tint(obj, color):
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.DiffuseColor = [color]*len(obj.Shape.Faces)
+
+
+def staging(doc, names):
+    parents = {child.Name: obj.Name for obj in doc.Objects if hasattr(obj,"Group") for child in obj.Group}
+    req = set(names)
+    for key in names:
+        assert doc.getObject(key),key
+        while key in parents:
+            key = parents[key]
+            req.add(key)
+    for item in doc.Objects:
+        if item.ViewObject and item.Name in req and hasattr(item,"Group"):
+            item.Visibility=True
+    for item in doc.Objects:
+        if item.ViewObject:
+            item.Visibility=item.Name in req
+
+
+def camera(doc, direction):
+    view=Gui.getDocument(doc.Name).activeView()
+    view.setCameraType("Orthographic")
+    node=view.getCameraNode()
+    node.orientation.setValue(coin.SbRotation(*direction.Q))
+    view.fitAll()
+    Gui.updateGui()
+    return view
+
+
+def shot(doc,temp,filename,title,subtitle,direction,names,alpha=0):
+    staging(doc,names)
+    doc.ServiceShell.ViewObject.Transparency=alpha
+    view=camera(doc,direction)
+    scratch=temp/"frame.png"
+    view.saveImage(str(scratch),1800,1170,"White")
+    frame=Image.open(scratch).convert("RGB")
+    canvas=Image.new("RGB",(1840,1320),"white")
+    canvas.paste(frame,(20,126))
+    d=ImageDraw.Draw(canvas)
+    d.text((60,24),title,fill="#18282d",font=ImageFont.truetype(str(FONT/"segoeuib.ttf"),45))
+    d.text((62,80),subtitle,fill="#43616a",font=ImageFont.truetype(str(FONT/"segoeui.ttf"),23))
+    d.line((62,119,1774,119),fill="#cad6da",width=2)
+    canvas.save(OUT/filename,optimize=True)
+
+
+def setup(doc):
+    for key in (*ALL_EXTERNAL,*INTERNAL):
+        obj=doc.getObject(key)
+        if obj and hasattr(obj.ViewObject,"ShapeColor") and hasattr(obj,"StudyColor"):
+            tint(obj,obj.StudyColor)
+            obj.ViewObject.Deviation=.14
+            obj.ViewObject.AngularDeflection=14
+    for name,color in (
+        ("ServiceShell",BLACK),("BottomServiceCover",BLACK),("GPIOMount",CLIP),("ADCMount",CLIP),
+        ("ADCEndLatch",CLIP),("NFCSlidingCover",(.23,.66,.30)),("MovingCradle",(.20,.60,.30)),
+        ("P6ADCPCB",(.15,.19,.20)),("P6ADCTerminal",TERMINAL),("P6GPIOPCB",BOARD),
+        ("P6GPIOTerminals",TERMINAL),("P6PowerCable",(.16,.17,.17)),
+    ):
+        tint(doc.getObject(name),color)
+    for key in FEET:
+        tint(doc.getObject(key),(.27,.29,.30))
+    for k in ACCESS:
+        o=doc.getObject(k)
+        tint(o,(.60,.39,.79))
+        o.ViewObject.Transparency=65
+    for name, color in (
+        ("P6PowerRoute",(.89,.47,.23)),("P6ADCLogic",(.70,.33,.81)),("P6LoadWire",(.32,.67,.46)),
+        ("P6RibbonRoute",(.28,.51,.86)),("P6RibbonTail",(.28,.51,.86)),("Ribbon70",(.28,.51,.86)),
+        ("USBRoute",(.18,.54,.60)),("HDMIRoute",(.21,.64,.68)),("PN532Drop",(.75,.55,.22)),
+        ("PN532Harness",(.75,.55,.22)),
+    ):
+        obj=doc.getObject(name)
+        tint(obj,color)
+        obj.ViewObject.Transparency=8
+
+
+def moved(doc, names, offset, prefix):
+    result=set()
+    for i,key in enumerate(sorted(names)):
+        ref=doc.getObject(key)
+        clone=doc.addObject("Part::Feature",f"{prefix}{i}")
+        clone.Shape=world(ref).translated(V(*offset))
+        color=ref.ViewObject.ShapeColor
+        tint(clone,color)
+        result.add(clone.Name)
+    return result
+
+
+def run():
+    OUT.mkdir(parents=True,exist_ok=True)
+    doc=build()
+    setup(doc)
+    front=orient((1.04,-1.52,1.15))
+    rear=orient((-.95,1.56,1.0))
+    btm=orient((.42,-.77,-1.72))
+    diag=orient((.90,.79,-1.48))
+    inside={"ServiceShell",*INTERNAL,*P5}
+    with TemporaryDirectory() as d:
+        temp=Path(d)
+        shot(doc,temp,"01 Assembled 200 mm.png","Assembled station with 200 mm spool",
+             "The approved green cradle and reader stay above the new bottom service cover.",front,ALL_EXTERNAL|{"MaximumSpool"})
+        shot(doc,temp,"02 Empty station.png","Complete empty station",
+             "The area behind the 35° display stays open for service and airflow.",front,ALL_EXTERNAL)
+        shot(doc,temp,"03 Rear assembled.png","Station from the rear",
+             "The existing rear power exit gains a rounded liner. Cable pull is taken by the internal grip.",
+             rear,ALL_EXTERNAL|{"P6PowerCable"})
+        shot(doc,temp,"04 Finished underside.png","Finished underside",
+             "Four 22 mm foot seats, recessed M4 fasteners and two discreet vent banks.",
+             btm,ALL_EXTERNAL)
+        shot(doc,temp,"05 Service cover removed.png","Case with service cover removed",
+             "Electronics stay on the stationary shell when the cover comes away.",
+             btm,inside,24)
+        exploded=moved(doc,{"BottomServiceCover",*FEET},(106,-49,-66),"OnlyBase")
+        shot(doc,temp,"06 Exploded service stack.png","Exploded bottom service assembly",
+             "The cover and feet come away together. The GPIO module, ADC and power grip are individually removable.",
+             diag,inside|exploded,44)
+        for name in exploded:
+            doc.removeObject(name)
+        shot(doc,temp,"07 GPIO carrier.png","40-pin GPIO screw-terminal carrier",
+             "Downward-facing terminals remain accessible. The 58 mm standoff pattern and existing M2.5 screws are retained.",
+             orient((1.0,-0.73,-1.28)), GPIO|{"P6RibbonTail"})
+        shot(doc,temp,"08 ADC cassette.png","NAU7802 edge cassette",
+             "The four-position terminal faces down. The separate end latch retains the bare PCB edges.",
+             orient((.95,-1.1,-.77)),ADC)
+        shot(doc,temp,"09 Internal routing.png","Internal harness routing",
+             "Blue ribbon, teal display leads, green sense lead, purple ADC logic, amber NFC and orange power.",
+             orient((.34,-.35,-2.2)),inside|ROUTES,75)
+        local=doc.addObject("Part::Feature","OnlyRearSection")
+        local.Shape=world(doc.ServiceShell).common(Part.makeBox(43,26,28,V(57,177.6,3.3)))
+        tint(local,BLACK)
+        jaws=moved(doc,{"PowerLowerJaw","P6PowerM41","P6PowerM42"},(0,0,-9),"OnlyJaw")
+        shot(doc,temp,"11 Rear power grip.png","Rear power exit and removable grip",
+             "A flanged sleeve protects the exit. Removing the two screws releases both jacket grip halves.",
+             orient((1.1,-.66,-.85)),(POWER-{"PowerLowerJaw","P6PowerM41","P6PowerM42"})|jaws|{local.Name})
+        for k in (*jaws,local.Name):
+            doc.removeObject(k)
+        shot(doc,temp,"13 Maintenance access.png","Bottom-access maintenance",
+             "Violet tool corridors show display bridges, scale frame, fixed load-cell screws and NFC mounting access.",
+             btm,inside|ACCESS,71)
+    staging(doc,ALL_EXTERNAL|INTERNAL|{"MaximumSpool"})
+    doc.ServiceShell.ViewObject.Transparency=0
+    camera(doc,front)
+    doc.saveAs(str(ASSEMBLY))
+    App.closeDocument(doc.Name)
+    reopened=App.openDocument(str(ASSEMBLY))
+    reopened.recompute(None,True)
+    for name in ("ServiceShell","BottomServiceCover","GPIOMount","ADCMount","ADCEndLatch","PowerPortLiner"):
+        s=world(reopened.getObject(name))
+        assert s.isValid() and len(s.Solids)==1,name
+    assert reopened.BottomServiceCover.Visibility and not reopened.P6FullPlateRaised.Visibility
+    App.closeDocument(reopened.Name)
+    STATUS.write_text("PASS. Phase 6 source saved, reopened and recomputed. Eleven CAD views rendered.\n",encoding="utf-8")
+
+
+try:
+    run()
+except Exception:
+    STATUS.write_text(traceback.format_exc(),encoding="utf-8")
+finally:
+    QtCore.QTimer.singleShot(0,QtWidgets.QApplication.instance().quit)

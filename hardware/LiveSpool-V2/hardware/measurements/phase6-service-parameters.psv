@@ -1,0 +1,54 @@
+# Alias|FreeCAD spreadsheet value|Evidence
+p6CoverT|3.6 mm|Nominal flat PETG base thickness
+p6Seam|0.22 mm|Fit trial per side between shell and plate
+p6Inset|=wall+p6Seam|Inset plate lower outline
+p6CoverR|=12 mm-p6Inset|Offset from approved R12 plan
+p6BossTop|7.2 mm|Compression face of the closure bosses
+p6CapPD|8.5 mm|M4 cap counterbore diameter
+p6CapSeat|4.35 mm|Counterbore depth from finished underside
+p6M4Clear|4.4 mm|M4 through clearance
+p6NutAF|7.25 mm|Pocket across flats allowance
+p6NutZ|8.05 mm|Captive-nut center stack lower face
+p6NutH|3.55 mm|Pocket thickness for nominal 3.2 mm nut
+p6ScrewX|80.9 mm|Cover screw X half-pitch
+p6ScrewF|56 mm|Forward service fasteners
+p6ScrewR|156 mm|Rear service fasteners
+p6Pad|22 mm|Owner-approved rubber-foot landing width
+p6PadPocket|0.18 mm|Shallow foot-locating recess
+p6FootW|20.57 mm|Nominal FurniMate width
+p6FeetH|7.62 mm|Nominal FurniMate height before compression
+p6VentW|3.4 mm|Open slot width
+p6VentL|18 mm|Rounded slot overall length
+p6VentPitch|6 mm|Seven slots per bank
+p6VentY|82 mm|Air bank center front to rear
+p6GPIOW|17.50 mm|Owner measured current screw-terminal PCB
+p6GPIOL|63 mm|Owner measured current screw-terminal PCB
+p6GPIOPitch|58 mm|Owner measured current hole center spacing
+p6GPIOStandoff|10 mm|Existing plastic stand-off height
+p6GPIOThickness|26.33 mm|Owner measured assembled thickness
+p6GPIOWired|29.27 mm|Owner measured width with cable
+p6GPIOPlateT|4 mm|Printed right bay mounting spine thickness
+p6GPIOPinX|61.75 mm|Retained world location of standoff axes
+p6GPIOFront|118 mm|Retained forward PCB edge of right bay
+p6GPIOPlane|35 mm|Retained standoff base height
+p6GPIOFitX|82 mm|GPIO carrier case attachment axis
+p6ADCL|25.30 mm|Published candidate board length
+p6ADCW|23 mm|Published candidate board width
+p6ADCT|1.57 mm|Candidate laminate thickness
+p6ADCTerm|8.8 mm|Provisional height of installed four-position terminal
+p6ADCSolder|2 mm|Under-PCB solder-side reservation
+p6ADCY|129 mm|ADC close to retained left bay, moved 9 mm rear for wiring
+p6ADCX|=-84 mm|Inherited lateral PCB edge
+p6ADCZ|18.6 mm|Contact datum of the underside carrier
+p6ADCPlay|0.34 mm|Edge rail tolerance
+p6ADCWireL|52.30 mm|Measured installed extent, paper axis to confirm
+p6ADCWireW|25.94 mm|Measured installed extent, paper axis to confirm
+p6PortX|84 mm|Existing rear wire exit center
+p6PowerZ|11 mm|Rear cable installed center
+p6PowerJacket|4.8 mm|Provisional cable jacket diameter
+p6Grip|4.6 mm|Trial saddle hole, adjust from real jacket diameter
+p6PullW|12.0 mm|Replacement detachable plug test envelope
+p6PullH|9.0 mm|Replacement detachable plug test envelope
+p6PlugL|22 mm|Plug insertion envelope including molding
+p6RibbonW|51 mm|Provisional full-width flat tail of the current 40-pin ribbon
+p6ScrewRL|163.1 mm|Left rear closure axis shifted for vertical ADC service access
