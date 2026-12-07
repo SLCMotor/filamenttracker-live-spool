@@ -1,4 +1,6 @@
 """Build the rear-service NFC housing on the approved Phase 8 assembly."""
+from math import sqrt
+
 import FreeCAD as App
 import Part
 
@@ -22,6 +24,9 @@ PORT_CHAMFER = 2.00
 BOARD_THICKNESS = 1.60
 CONNECTOR_STACK = 8.65
 BOOT_HEIGHT = CONNECTOR_STACK - BOARD_THICKNESS
+NECK_X = 23.7 - 0.20
+CHAMFER_SUM = (25.6 + 22.0) - sqrt(2) * 0.20
+SLIDE_TIP_Y = 21.95
 
 
 def profile(doc, parent, key, label, points, z, length, y=FRONT):
@@ -45,8 +50,10 @@ def parameters(sheet):
         "r4Face":("1.20 mm","Scan wall before the 0.25 mm symbol"),
         "r4Seat":("56.00 mm","Cover stop and cavity floor"),
         "r4Post":("4.00 mm","Front wall inner plane to PCB seat"),
-        "r4PitchX":("27.50 mm","42.70 minus twice the measured 7.60 mm edge offset"),
-        "r4PitchZ":("25.80 mm","41.00 minus twice the measured 7.60 mm edge offset"),
+        "r4PitchX":("26.50 mm","Owner fit check: horizontal offset from the upper-right boss"),
+        "r4PitchZ":("28.50 mm","Owner fit check: vertical offset down from the upper-right boss"),
+        "r4UpperXOffset":("13.75 mm","Physically approved upper-right boss offset toward negative station X"),
+        "r4UpperZ":("101.40 mm","Physically approved upper-right boss station Z"),
         "r4Boss":("7.00 mm","PETG outside diameter"),
         "r4Pilot":("2.40 mm","Starting diameter for M3 self-tapping screws"),
         "r4Depth":("19.40 mm","Fits the 8.65 mm PCB/plug stack plus 0.70 mm and the unchanged T slide"),
@@ -102,9 +109,11 @@ def build():
                     (x,191,52),(8,7.1,8.4)) for i,x in enumerate((-21,13),1)]
         pilots=[doc.NFCHousingPilot1,doc.NFCHousingPilot2]
         board_holes=[]
-        for suffix,sign in (("UpperRight",-1),("LowerLeft",1)):
-            x=f"({sign})*Layout.r4PitchX/2"
-            z=f"Layout.tagZ-({sign})*Layout.r4PitchZ/2"
+        centers = (
+            ("UpperRight", "-Layout.r4UpperXOffset", "Layout.r4UpperZ"),
+            ("LowerLeft", "-Layout.r4UpperXOffset+Layout.r4PitchX", "Layout.r4UpperZ-Layout.r4PitchZ"),
+        )
+        for suffix,x,z in centers:
             mounts.append(rod(doc,tree,"Rev4Post"+suffix,"4 mm PCB standoff",x,
                               f"{FRONT}+{FACE}-0.15 mm",z,"Layout.r4Boss","Layout.r4Post+0.15 mm"))
             pilots.append(rod(doc,tree,"Rev4Pilot"+suffix,"Blind self-tapping pilot",x,
@@ -117,7 +126,8 @@ def build():
         flange=box(doc,tree,"Rev4Flange","Full-width rear cover flange",(-29,f"{FRONT}+27.0 mm+{REAR_SHIFT}",SEAT),
                    (58,2,f"{TOP}-{SEAT}"))
         tongue=profile(doc,tree,"Rev4Dovetail","T-neck and 45 degree captured tongue",
-                       symmetric([(25.17,21.95),(23.4,23.72),(23.4,27.12)]),
+                       symmetric([(CHAMFER_SUM-SLIDE_TIP_Y,SLIDE_TIP_Y),
+                                  (NECK_X,CHAMFER_SUM-NECK_X),(NECK_X,27.12)]),
                        SEAT,f"{TOP}-{SEAT}", f"{FRONT}+{REAR_SHIFT}")
         notch=new(doc,tree,"Part::Cylinder","Rev4LiftNotch","Centered rear finger purchase",BLACK)
         place(notch,(-5,f"{FRONT}+29.15 mm+{REAR_SHIFT}",f"{TOP}+0.45 mm"),App.Rotation(V(0,1,0),90))

@@ -1,13 +1,15 @@
 """Validate Revision 4 and package the two full-size X2D parts."""
 import argparse
 import json
+from math import hypot
 from zipfile import ZipFile
 
 import FreeCAD as App
 import Part
 
 from build_nfc_rev4 import (
-    ASSEMBLY, BASE, BASE_SHA, PORT_FRONT, PORT_HEIGHT, PORT_WIDTH, ROOT, V, world,
+    ASSEMBLY, BASE, BASE_SHA, CHAMFER_SUM, NECK_X, PORT_FRONT, PORT_HEIGHT,
+    PORT_WIDTH, ROOT, SLIDE_TIP_Y, V, world,
 )
 from prepare_nfc_full import OUTPUT as PRIOR_OUTPUT, PLATE as PRIOR_PLATE, RESULT as PRIOR_REPORT
 from prepare_nfc_gravity import inspect, register_overrides
@@ -17,11 +19,11 @@ from validate_nfc_gravity import close, gap
 
 OUT=ROOT/"prototypes/phase8/03-nfc-full-rev4"
 STEP=ROOT/"exports/STEP/Phase 8 NFC Revision 4"
-WORK=ROOT/"prototypes/phase8/.studio-work/nfc-full-rev4-refined"
+WORK=ROOT/"prototypes/phase8/.studio-work/nfc-full-rev4-final-fit"
 REPORT=ROOT/"manufacturing/phase8/nfc-full-rev4-validation.json"
 PLATE="03-00-nfc-full-rev4-x2d"
 PARTS={"03-01-nfc-full-rev4-housing":("Rev4Housing",90,25,"gyroid"),
-       "03-02-nfc-full-rev4-slide":("Rev4Slide",-90,95,"cubic")}
+       "03-02-nfc-full-rev4-slide":("Rev4Slide",-90,25,"cubic")}
 
 
 def validate(doc):
@@ -69,8 +71,19 @@ def validate(doc):
         gap(wire_path,part)
     assert case.common(swept).Volume > 0
     screw_heads = []
-    for key in ("Rev4PilotUpperRight","Rev4PilotLowerLeft"):
-        center = g(key).BoundBox.Center
+    mounting = {}
+    for suffix, (expected_x, expected_z) in (
+        ("UpperRight", (-13.75, 101.40)), ("LowerLeft", (12.75, 72.90))
+    ):
+        pilot = g("Rev4Pilot"+suffix).BoundBox
+        post = g("Rev4Post"+suffix).BoundBox
+        center = post.Center
+        for actual,expected in ((center.x,expected_x),(center.z,expected_z),
+                                (post.YMax,194.6),(post.XLength,7),
+                                (pilot.YMin,190.8),(pilot.XLength,2.4),
+                                (pilot.Center.x,center.x),(pilot.Center.z,center.z)):
+            close(actual,expected)
+        mounting[suffix] = fmt([center.x,post.YMax,center.z])
         head = Part.makeCylinder(3.0,2.0,V(center.x,pcb.BoundBox.YMax,center.z),V(0,1,0))
         screw_heads.append(head)
         gap(head,fixed)
@@ -85,20 +98,39 @@ def validate(doc):
     # The rear PCB can be withdrawn along +Y with the cover removed.
     for step in (1,3,5,8,12,20,30):
         gap(pcb.translated(V(0,step,0)),fixed)
-    for key in ("Rev4PilotUpperRight","Rev4PilotLowerLeft"):
-        close(g(key).BoundBox.YMin,190.8)
+    y_shift = slide.BoundBox.YMin-SLIDE_TIP_Y
+    clearances = {}
+    # Probe the working portion near the neck, past the main cavity relief.
+    taper_y = CHAMFER_SUM-NECK_X-0.10
+    for label,(x,y) in {
+        "neck_per_side": (NECK_X,25),
+        "chamfer_normal": (CHAMFER_SUM-taper_y,taper_y),
+    }.items():
+        for sign in (-1,1):
+            point = Part.Vertex(V(sign*x,y+y_shift,82))
+            close(point.distToShape(slide)[0],0)
+            measured = point.distToShape(fixed)[0]
+            close(measured,.20)
+        clearances[label] = round(measured,3)
+    for actual,expected in zip((fixed.BoundBox.XLength,fixed.BoundBox.YLength,
+                               fixed.BoundBox.ZLength,slide.BoundBox.YMax-front),
+                               (58.00,19.40,66.044,21.60)):
+        close(actual,expected)
     data={"prior_cad_sha256":BASE_SHA,"rev4_cad_sha256":sha(ASSEMBLY),
           "housing_station_xyz_mm":fmt([fixed.BoundBox.XLength,fixed.BoundBox.YLength,fixed.BoundBox.ZLength]),
           "seated_depth_with_flange_mm":round(slide.BoundBox.YMax-fixed.BoundBox.YMin,2),
           "nominal_spool_clearance_mm":spools,"rear_cover_lift_verified_mm":60,
           "bottom_wiring_openings":len(openings),
+          "pcb_mount_station_xyz_mm":mounting,
+          "pcb_mount_diagonal_mm":round(hypot(26.5,28.5),2),
+          "slide_clearances_mm":clearances,
           "connector_rectangle_mm":[PORT_WIDTH,PORT_HEIGHT],"upper_corner_chamfer_mm":2,
           "provisional_boot_to_slide_clearance_mm":round(boot_clearance,2),
           "provisional_screw_head_to_slide_clearance_mm":round(screw_clearance,2),
           "modeled_case_wire_corridor_mm":[8,3.2],
           "boot_passes_housing":True,"boot_passes_existing_case_chute":False,
           "estimated_antenna_to_tag_before_recess_mm":7.0,
-          "physical_status":"Full-size Revision 4 fit, cable routing and NFC test pending"}
+          "physical_status":"Prior full-size print approved for housing, print quality and connector passage. Revised rail feel, lower PCB hole and NFC testing pending."}
     return data
 
 
