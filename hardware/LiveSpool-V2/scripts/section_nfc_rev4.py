@@ -1,35 +1,43 @@
-"""Draw the seated rear slide and the retaining detail from FreeCAD sections."""
+"""Draw the reduced housing depth and single opening from FreeCAD sections."""
 import FreeCAD as App
+from matplotlib.ticker import FuncFormatter
 
 from build_nfc_rev4 import ASSEMBLY, ROOT
 from section_packaging import AMBER, CYAN, INK, dimension, layout, note, plane_section, save, style
 
 
 def render(doc):
-    fig, (whole, detail) = layout(
-        "NFC housing · Revision 4 rear slide",
-        "Horizontal section at Z = 82 mm with the full-width cover seated."
+    fig, (side, port) = layout(
+        "NFC housing · Revision 4 refinement",
+        "The rear slide moves 7.40 mm forward. The spool-facing wall and PCB stay at their approved datums."
     )
     fig.texts[2].set_text("LIVE SPOOL V2   /   PHASE 8   /   DIMENSIONS IN MM")
-    parts = [("Rev4Housing", INK), ("Rev4Slide", CYAN), ("Rev4PCB", "#9b781d")]
-    for ax in (whole, detail):
-        plane_section(doc, ax, 2, 82, parts)
-    style(whole, "Full housing section", "X   Station width", "Y   Front to rear",
-          ((-33, 33), (184.5, 226)))
-    note(whole, (-10, 189.4), (-31, 186), "1.20 scan wall · spool side")
-    note(whole, (13, 195.4), (-19, 200), "PN532 · antenna toward spool", AMBER)
-    dimension(whole, (-29, 222), (29, 222), "58.00 housing and cover", (0, 222), CYAN)
-    note(whole, (-8, 217.7), (-26, 213.2), "Rear flange", CYAN)
+    parts = [("Rev4Housing", INK), ("Rev4Slide", CYAN)]
+    plane_section(doc, side, 0, 0, [*parts, ("Rev4Connector", AMBER), ("Rev4PCB", AMBER)])
+    style(side, "Center section · installed orientation", "Y   Front to rear", "Z   Height",
+          ((185, 222), (43, 100)))
+    side.axvline(216.2, color="#87989e", linestyle="--", linewidth=1)
+    note(side, (216.2, 87), (220, 94), "Old housing rear", "#697b81", "right")
+    note(side, (208.8, 80), (218.8, 74), "Rear slide", CYAN, "right")
+    note(side, (199, 68), (188, 77), "Connector boot", AMBER)
+    side.annotate("", xy=(199.7, 46), xytext=(199.7, 61.5),
+                  arrowprops={"arrowstyle":"->", "color":AMBER, "linestyle":"--"})
+    dimension(side, (189.4, 88), (208.8, 88), "19.40 housing", (199.1, 88))
+    dimension(side, (189.4, 96), (211.0, 96), "21.60 seated", (200.2, 96), CYAN)
 
-    style(detail, "One side of the concealed T profile", "X   Station width", "Y   Front to rear",
-          ((18, 32), (208.5, 223.5)))
-    note(detail, (24.6, 212.45), (18.3, 210.1), "Matched 45° faces", CYAN)
-    note(detail, (23.55, 215), (18.3, 216.1), "0.30 neck gap")
-    dimension(detail, (30.2, 216.4), (30.2, 218.4), "2.00", (30.8, 217.4), CYAN)
-    note(detail, (29, 216.5), (31.7, 221), "Flush sides", INK, "right")
+    plane_section(doc, port, 2, 53, [("Rev4Housing", INK)])
+    style(port, "Bottom wall section · flat print orientation",
+          "X   Station width", "Y   Height above front datum",
+          ((-18, 18), (187.8, 211.0)))
+    port.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y-189.4:g}"))
+    note(port, (5.4, 204.55), (15.8, 207.8), "45° corners", AMBER, "right")
+    note(port, (-9.5, 206.1), (-16, 209.5), "Solid upper wall", INK)
+    dimension(port, (-6.2, 199.6), (6.2, 199.6), "12.40 clear", (0, 199.6), CYAN)
+    dimension(port, (-10, 195.75), (-10, 203.75), "8.00", (-12.7, 199.75), CYAN)
+    note(port, (-9, 189.4), (-16.5, 188.45), "Build plate datum", INK)
     folder = ROOT / "cad/assemblies/phase8-nfc-rev4-views"
     folder.mkdir(parents=True, exist_ok=True)
-    save(fig, "01 Rear T slide section.png", folder)
+    save(fig, "02 Reduced depth and lower port.png", folder)
 
 
 if __name__ == "__main__":

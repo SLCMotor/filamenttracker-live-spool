@@ -1,22 +1,31 @@
 {
   "prior_cad_sha256": "d813a7db1c5854c3e35fb83826ac22fa9ac212a121b466d0de19a1b8bb6b58ed",
-  "rev4_cad_sha256": "ee2a6e59c2e845f6c0bf81530ffce33eaae7df6b013581b67f5ce2dbcfb11956",
+  "rev4_cad_sha256": "c1bc3203589e83db115c3f8e61af422025c3d871e2a336ba69edd4d12e7bb722",
   "housing_station_xyz_mm": [
     58.0,
-    26.8,
+    19.4,
     66.044
   ],
-  "seated_depth_with_flange_mm": 29.0,
+  "seated_depth_with_flange_mm": 21.6,
   "nominal_spool_clearance_mm": {
     "MaximumSpool": 1.5,
     "MinimumSpool": 1.5
   },
   "rear_cover_lift_verified_mm": 60,
+  "bottom_wiring_openings": 1,
   "connector_rectangle_mm": [
     12.4,
     8.0
   ],
   "upper_corner_chamfer_mm": 2,
+  "provisional_boot_to_slide_clearance_mm": 0.7,
+  "provisional_screw_head_to_slide_clearance_mm": 5.75,
+  "modeled_case_wire_corridor_mm": [
+    8,
+    3.2
+  ],
+  "boot_passes_housing": true,
+  "boot_passes_existing_case_chute": false,
   "estimated_antenna_to_tag_before_recess_mm": 7.0,
   "physical_status": "Full-size Revision 4 fit, cable routing and NFC test pending",
   "common_process": {
@@ -53,18 +62,18 @@
   },
   "meshes": {
     "03-01-nfc-full-rev4-housing": {
-      "stl_sha256": "53221434adc1ab4794aa7df40e98ae9bfe2a5b14cf3aac9e161a190c8b66ead9",
-      "step_sha256": "4a511fd5b1be09e54601753b5261e2fe598f3e7b2ebb63e72d48a89c86f01422",
-      "triangles": 5130,
+      "stl_sha256": "057fcef316b20192418a448c5aea6fc69528882f71fc5ffb2f4b8732b6ed1ef8",
+      "step_sha256": "15c92f38166aef31fd9bdc41d42ded0beec85539ff4f3bc5c63980fed75f9d52",
+      "triangles": 5126,
       "xyz_mm": [
         58.0,
         66.044,
-        26.8
+        19.4
       ]
     },
     "03-02-nfc-full-rev4-slide": {
       "stl_sha256": "85a1c8178eacc02b60d347617750396058faad26ba1c77e52c7ebe5d1b5da234",
-      "step_sha256": "aecd6c4f8b8f84dfd502f5e5048c9d19d4873eed49ec16b3dedf99e917e519e3",
+      "step_sha256": "9db72c27273415b2948b86ebbc5f2c3dbde6268154cb49837ed4710495e7ccc2",
       "triangles": 148,
       "xyz_mm": [
         58.0,
@@ -77,10 +86,10 @@
     "03-01-nfc-full-rev4-housing": [
       65.0,
       120.0,
-      -0.0,
+      0.0,
       123.0,
       186.044,
-      26.8
+      19.4
     ],
     "03-02-nfc-full-rev4-slide": [
       148.0,
@@ -96,7 +105,7 @@
       58.601,
       113.601,
       129.399,
-      190.733
+      188.429
     ],
     "03-02-nfc-full-rev4-slide": [
       141.601,
@@ -106,11 +115,11 @@
     ]
   },
   "studio_build": "BambuStudio-02.09.02.62",
-  "estimated_seconds": 8033,
-  "estimated_grams": 57.28,
+  "estimated_seconds": 6968,
+  "estimated_grams": 50.67,
   "outside_plate": false,
   "nozzle": "left 0.4 mm",
   "support_used": true,
-  "project_sha256": "1a8a73c6b37a6718eb0fe9a396760c50b9653db2e6f24d65e41384c5bbdb21fb",
-  "toolpath_sha256": "4f53f717f1ab1dba34c8dab6d52c40db79932f9d1d6cc204f879386cb9d32dcd"
+  "project_sha256": "b85479ec82038878a0775bc07eec1ca87b87ab56b459c25e9a9c8848de13ecba",
+  "toolpath_sha256": "8a1b9d1cbf32bd44620e03bc5589d55790b22937cab2fcb755180a98de02dca1"
 }

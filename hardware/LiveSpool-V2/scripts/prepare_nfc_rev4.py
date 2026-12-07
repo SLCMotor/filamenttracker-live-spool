@@ -6,7 +6,9 @@ from zipfile import ZipFile
 import FreeCAD as App
 import Part
 
-from build_nfc_rev4 import ASSEMBLY, BASE, BASE_SHA, ROOT, V, world
+from build_nfc_rev4 import (
+    ASSEMBLY, BASE, BASE_SHA, PORT_FRONT, PORT_HEIGHT, PORT_WIDTH, ROOT, V, world,
+)
 from prepare_nfc_full import OUTPUT as PRIOR_OUTPUT, PLATE as PRIOR_PLATE, RESULT as PRIOR_REPORT
 from prepare_nfc_gravity import inspect, register_overrides
 from prepare_nfc_structural import assemble_project, write_mesh
@@ -15,7 +17,7 @@ from validate_nfc_gravity import close, gap
 
 OUT=ROOT/"prototypes/phase8/03-nfc-full-rev4"
 STEP=ROOT/"exports/STEP/Phase 8 NFC Revision 4"
-WORK=ROOT/"prototypes/phase8/.studio-work/nfc-full-rev4"
+WORK=ROOT/"prototypes/phase8/.studio-work/nfc-full-rev4-refined"
 REPORT=ROOT/"manufacturing/phase8/nfc-full-rev4-validation.json"
 PLATE="03-00-nfc-full-rev4-x2d"
 PARTS={"03-01-nfc-full-rev4-housing":("Rev4Housing",90,25,"gyroid"),
@@ -40,16 +42,42 @@ def validate(doc):
         dist=min(gap(spool,shape) for shape in (fixed,slide))
         close(dist,1.5)
         spools[key]=round(dist,3)
-    # Full rectangular passage behind the case. The chamfers sit above this rectangle.
-    throat=Part.makeBox(12.4,8,8,V(-6.2,203.65,47))
-    boot=Part.makeBox(11,7.05,12,V(-5.5,204.1,49))
-    for shape in (throat,boot):
-        gap(shape,fixed)
-        gap(shape,case)
-        gap(shape,slide)
+    front = fixed.BoundBox.YMin
+    port_y = front + PORT_FRONT
+    # Count connected openings across the central bottom wall below the cavity floor.
+    section = Part.makeBox(16, fixed.BoundBox.YLength-0.4, 1, V(-8,front+0.2,53))
+    openings = section.cut(fixed).Solids
+    assert len(openings) == 1
+    clear = openings[0].BoundBox
+    close(clear.XLength, PORT_WIDTH)
+    close(clear.YMin, port_y)
+    close(clear.YMax, port_y+PORT_HEIGHT+2)
+    rectangle = Part.makeBox(PORT_WIDTH, PORT_HEIGHT, 10, V(-PORT_WIDTH/2,port_y,51))
+    gap(rectangle, fixed)
+    # Swept volume from seated connector to fully below the housing, on its installed axis.
+    sweep_z = fixed.BoundBox.ZMin-plug.BoundBox.ZLength-0.1
+    swept = Part.makeBox(plug.BoundBox.XLength,plug.BoundBox.YLength,
+                         plug.BoundBox.ZMax-sweep_z,
+                         V(plug.BoundBox.XMin,plug.BoundBox.YMin,sweep_z))
+    gap(swept,fixed)
+    boot_clearance = gap(swept,slide)
+    close(boot_clearance,.70)
+    # The existing case chute carries the wires. The wide boot is fed through
+    # the detached housing before mounting it to the case.
+    wire_path = Part.makeBox(8.0,3.2,22,V(-4,196.5,40))
+    for part in (fixed,case,slide):
+        gap(wire_path,part)
+    assert case.common(swept).Volume > 0
+    screw_heads = []
+    for key in ("Rev4PilotUpperRight","Rev4PilotLowerLeft"):
+        center = g(key).BoundBox.Center
+        head = Part.makeCylinder(3.0,2.0,V(center.x,pcb.BoundBox.YMax,center.z),V(0,1,0))
+        screw_heads.append(head)
+        gap(head,fixed)
+    screw_clearance = min(gap(head,slide) for head in screw_heads)
     for lift in (0,.1,.5,*range(1,61)):
         shifted=slide.translated(V(0,0,lift))
-        for part in (fixed,case,pcb,components,plug):
+        for part in (fixed,case,pcb,components,plug,*screw_heads):
             gap(shifted,part)
     assert slide.BoundBox.ZMin+60>fixed.BoundBox.ZMax
     for shift in (V(0,-.65,0),V(0,.90,0),V(0,0,-.10)):
@@ -63,7 +91,12 @@ def validate(doc):
           "housing_station_xyz_mm":fmt([fixed.BoundBox.XLength,fixed.BoundBox.YLength,fixed.BoundBox.ZLength]),
           "seated_depth_with_flange_mm":round(slide.BoundBox.YMax-fixed.BoundBox.YMin,2),
           "nominal_spool_clearance_mm":spools,"rear_cover_lift_verified_mm":60,
-          "connector_rectangle_mm":[12.4,8.0],"upper_corner_chamfer_mm":2,
+          "bottom_wiring_openings":len(openings),
+          "connector_rectangle_mm":[PORT_WIDTH,PORT_HEIGHT],"upper_corner_chamfer_mm":2,
+          "provisional_boot_to_slide_clearance_mm":round(boot_clearance,2),
+          "provisional_screw_head_to_slide_clearance_mm":round(screw_clearance,2),
+          "modeled_case_wire_corridor_mm":[8,3.2],
+          "boot_passes_housing":True,"boot_passes_existing_case_chute":False,
           "estimated_antenna_to_tag_before_recess_mm":7.0,
           "physical_status":"Full-size Revision 4 fit, cable routing and NFC test pending"}
     return data

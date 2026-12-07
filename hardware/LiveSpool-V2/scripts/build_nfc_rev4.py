@@ -14,13 +14,21 @@ BASE_SHA = "d813a7db1c5854c3e35fb83826ac22fa9ac212a121b466d0de19a1b8bb6b58ed"
 SEAT = "Layout.r4Seat"
 FACE = "Layout.r4Face"
 BOARD = f"{FRONT}+{FACE}+Layout.r4Post"
+REAR_SHIFT = "Layout.r4Depth-26.80 mm"
+PORT_FRONT = 6.35
+PORT_HEIGHT = 8.00
+PORT_WIDTH = 12.40
+PORT_CHAMFER = 2.00
+BOARD_THICKNESS = 1.60
+CONNECTOR_STACK = 8.65
+BOOT_HEIGHT = CONNECTOR_STACK - BOARD_THICKNESS
 
 
-def profile(doc, parent, key, label, points, z, length):
+def profile(doc, parent, key, label, points, z, length, y=FRONT):
     sketch = new(doc,parent,"Sketcher::SketchObject",key+"Sketch",label+" section",BLACK)
     vertices = [V(x,y,0) for x,y in points]
     sketch.addGeometry([Part.LineSegment(a,b) for a,b in zip(vertices,vertices[1:]+vertices[:1])],False)
-    place(sketch,(0,FRONT,z))
+    place(sketch,(0,y,z))
     feature = new(doc,parent,"Part::Extrusion",key,label,BLACK)
     feature.Base,feature.DirMode,feature.Solid = sketch,"Custom",True
     feature.Dir = V(0,0,1)
@@ -41,6 +49,7 @@ def parameters(sheet):
         "r4PitchZ":("25.80 mm","41.00 minus twice the measured 7.60 mm edge offset"),
         "r4Boss":("7.00 mm","PETG outside diameter"),
         "r4Pilot":("2.40 mm","Starting diameter for M3 self-tapping screws"),
+        "r4Depth":("19.40 mm","Fits the 8.65 mm PCB/plug stack plus 0.70 mm and the unchanged T slide"),
         "r4PilotDepth":("3.80 mm","Blind pilot. Leaves 0.20 mm standoff material before scan wall."),
     }
     for row,(name,(value,basis)) in enumerate(values.items(),300):
@@ -70,22 +79,25 @@ def build():
         tree=group(doc,"Rev4Construction","Revision 4 | parametric sections and pilots")
         output=group(doc,"Rev4Parts","Revision 4 | full-size printable pair")
         references=group(doc,"Rev4Hardware","Revision 4 | measured PCB and provisional hardware envelopes")
-        raw=box(doc,tree,"Rev4Blank","Solid-front housing stock",(-29,FRONT,52),(58,26.8,f"{TOP}-52 mm"))
+        raw=box(doc,tree,"Rev4Blank","Solid-front housing stock",(-29,FRONT,52),(58,"Layout.r4Depth",f"{TOP}-52 mm"))
         shoe_clip=box(doc,tree,"Rev4ShoeClip","Retain existing rear deck seating lands",(-30,189.4,46),(60,14.2,6.2))
         shoe=new(doc,tree,"Part::Common","Rev4Shoe","Approved attachment base",BLACK)
         shoe.Base,shoe.Tool,shoe.Refine=doc.GravityHousing,shoe_clip,True
         main=box(doc,tree,"Rev4MainWell","Component and service cavity",
-                 (-25.6,f"{FRONT}+{FACE}",SEAT),(51.2,22.45,f"{TOP}-{SEAT}-2 mm"))
+                 (-25.6,f"{FRONT}+{FACE}",SEAT),(51.2,f"22.45 mm+{REAR_SHIFT}",f"{TOP}-{SEAT}-2 mm"))
         # XY coordinates are relative to the front scan datum. The taper is 1:1.
         channels=profile(doc,tree,"Rev4Channel","Through-top concealed channel",
                          symmetric([(25.6,21.3),(25.6,22.0),(23.7,23.9),(23.7,27.1)]),
-                         SEAT,f"{TOP}-{SEAT}+1 mm")
-        port=profile(doc,tree,"Rev4Port","Aft connector passage with clipped upper corners",
-                     symmetric([(6.2,14.25),(6.2,22.25),(4.2,24.25)]),"46 mm","11.5 mm")
+                         SEAT,f"{TOP}-{SEAT}+1 mm", f"{FRONT}+{REAR_SHIFT}")
+        half_port = PORT_WIDTH / 2
+        port = profile(doc, tree, "Rev4Port", "Single lower connector passage",
+                       symmetric([(half_port, 0), (half_port, PORT_HEIGHT),
+                                  (half_port - PORT_CHAMFER, PORT_HEIGHT + PORT_CHAMFER)]),
+                       "44 mm", "17 mm", f"{FRONT}+{PORT_FRONT} mm")
         mark=[doc.NFCLogoDot,*[doc.getObject(f"NFCLogoWave{i}") for i in (1,2,3)]]
         shell=cut(doc,tree,"Rev4Hollow","Front-wall symbol and rear service cavity",
                   fusion(doc,tree,"Rev4Stock","Body with original mounting shoe",[raw,shoe]),
-                  fusion(doc,tree,"Rev4CavityCuts","Well, guide, wire and NFC symbol",[main,channels,port,doc.NFCExit,*mark]))
+                  fusion(doc,tree,"Rev4CavityCuts","Well, guide, wire and NFC symbol",[main,channels,port,*mark]))
         mounts=[box(doc,tree,f"Rev4DeckBoss{i}","Existing M4 deck boss stock",
                     (x,191,52),(8,7.1,8.4)) for i,x in enumerate((-21,13),1)]
         pilots=[doc.NFCHousingPilot1,doc.NFCHousingPilot2]
@@ -102,24 +114,24 @@ def build():
         fixed=cut(doc,output,"Rev4Housing","Revision 4 | solid scan face and reversed rear guides",
                   fusion(doc,tree,"Rev4WithMounts","Housing and PCB seats",[shell,*mounts]),
                   fusion(doc,tree,"Rev4Pilots","M3 self-tap pilots and reused deck pilots",pilots))
-        flange=box(doc,tree,"Rev4Flange","Full-width rear cover flange",(-29,f"{FRONT}+27.0 mm",SEAT),
+        flange=box(doc,tree,"Rev4Flange","Full-width rear cover flange",(-29,f"{FRONT}+27.0 mm+{REAR_SHIFT}",SEAT),
                    (58,2,f"{TOP}-{SEAT}"))
         tongue=profile(doc,tree,"Rev4Dovetail","T-neck and 45 degree captured tongue",
                        symmetric([(25.17,21.95),(23.4,23.72),(23.4,27.12)]),
-                       SEAT,f"{TOP}-{SEAT}")
+                       SEAT,f"{TOP}-{SEAT}", f"{FRONT}+{REAR_SHIFT}")
         notch=new(doc,tree,"Part::Cylinder","Rev4LiftNotch","Centered rear finger purchase",BLACK)
-        place(notch,(-5,f"{FRONT}+29.15 mm",f"{TOP}+0.45 mm"),App.Rotation(V(0,1,0),90))
+        place(notch,(-5,f"{FRONT}+29.15 mm+{REAR_SHIFT}",f"{TOP}+0.45 mm"),App.Rotation(V(0,1,0),90))
         notch.Radius,notch.Height=1.65,10
         slide=cut(doc,output,"Rev4Slide","Revision 4 | flush T-shaped gravity slide",
                   fusion(doc,tree,"Rev4SlideStock","2 mm flange and captured neck",[flange,tongue]),notch)
         pcb=box(doc,tree,"Rev4PCBBlank","Measured PN532 outline, antenna toward spool",
-                (-21.35,BOARD,"Layout.tagZ-20.50 mm"),(42.7,1.6,41))
+                (-21.35,BOARD,"Layout.tagZ-20.50 mm"),(42.7,BOARD_THICKNESS,41))
         cut(doc,references,"Rev4PCB","Reversed PN532 with observed hole orientation",pcb,
             fusion(doc,tree,"Rev4PCBDrills","Nominal board through holes",board_holes))
         box(doc,references,"Rev4RearComponents","Provisional rear component reservation",
             (-19,f"{BOARD}+1.6 mm","Layout.tagZ-18 mm"),(38,4,36))
         box(doc,references,"Rev4Connector","11 mm boot, thickness allowance to verify",
-            (-5.5,f"{BOARD}+1.6 mm","Layout.tagZ-27 mm"),(11,7.05,12))
+            (-5.5,f"{BOARD}+1.6 mm","Layout.tagZ-27 mm"),(11,BOOT_HEIGHT,12))
         doc.recompute()
         for part in (fixed,slide):
             shape=world(part)
