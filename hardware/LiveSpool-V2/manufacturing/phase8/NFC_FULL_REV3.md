@@ -2,6 +2,8 @@
 
 The owner approved Revision 3 after printing the structural coupons in PETG Matte Black on the Bambu Lab X2D. Both retaining rails and the bottom cross rail were significantly stronger. The 2.00 mm slide fit and traveled smoothly, gravity retention worked, and the upright housing orientation was approved. Minor lifting occurred on both sides. A PLA support interface gave insufficient benefit and supports were still difficult to remove. The dual-nozzle trial completed successfully with the prime tower disabled.
 
+The owner subsequently evaluated the full-size print. The reinforced structure, smooth slide and gravity retention passed. The upright print produced rough supported surfaces and an uneven bottom. The wiring port was too small and the PCB mounts were slightly misaligned. The owner also requested a smooth spool-facing wall. [Current Revision 4 build](NFC_FULL_REV4.md)
+
 ## Full-size print files
 
 The Windows checkout stores the editable `03-00-nfc-full-rev3-x2d.3mf` and the print-oriented `03-01-nfc-full-rev3-housing.stl` and `03-02-nfc-full-rev3-slide.stl` in `prototypes/phase8/03-nfc-full-rev3/`. The housing is upright and the slide is scan-face down. Use the combined 3MF to retain the per-object setup.

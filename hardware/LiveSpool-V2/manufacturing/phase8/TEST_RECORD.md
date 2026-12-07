@@ -17,6 +17,19 @@ Copy this worksheet into the local prototype working folder and fill it in after
 | Display and SSD identifiers, ambient, intended shelf clearance | |
 | Conditions needed for the next stage | |
 
+## NFC full-size Revision 4
+
+The owner approved the full-size Revision 3 structure, smooth slide and gravity retention. They reported rough upright supported surfaces, an uneven bottom, a restricted connector opening and slightly misaligned PCB mounts. The next print uses the [full-size Revision 4 rear-service plate](NFC_FULL_REV4.md).
+
+| Revision 4 check | Record actual result and evidence | Status |
+| --- | --- | --- |
+| Flat print and local support | Record plate and settings, corner lift, front finish, remaining support and port edge condition. | Pending |
+| Slide and stop | Record flushness, sliding feel, finger removal, available lift travel, retention in both directions and stop condition after repeated seating. | Pending |
+| PN532 and screws | Record hole alignment with upper right and lower left viewed from the rear. Measure PCB, solder and screw thickness or length, pointed-tip reach and thread bite. Check boss and scan-wall condition. | Pending |
+| Downward connector and wires | Measure boot width and thickness, pass the plug, route the actual harness and check strain, clearance and edge condition over the complete service travel. | Pending |
+| Ø200 and Ø140 spools | Record minimum running gap, rubbing, flange runout and access with each spool installed. | Pending |
+| NFC performance | Measure tag recess and operating gap with the installed board and fasteners. Record repeatable reads and verified writes for representative tagged spools in the NFC measurement grid. | Pending |
+
 ## NFC structural rim retest
 
 **Revision 3 coupons approved.** The owner reported substantially stronger side and bottom rails, smooth 2.00 mm slide fit, effective gravity retention and approval of upright printing. Both sides showed minor corner lifting. PLA interface gave insufficient benefit and supports remained difficult to remove. The dual-nozzle trial completed with the prime tower disabled. The full-size plate changes the brim gap to 0.00 mm and uses PETG for support and interface. [Full-size Revision 3 build](NFC_FULL_REV3.md)
@@ -51,7 +64,7 @@ Previous coupon results from the owner. Both printed in Bambu PETG Matte Black o
 | Test | Measurements and evidence | Status |
 | --- | --- | --- |
 | Gravity coupon, initial fit and seating | 2.00 mm slide, fit, gravity seating and stops approved. Use the structural rim retest for the new housing. | Approved |
-| Complete NFC housing and slide | Actual hole X/Z offsets and diagonal, screw head, wire clearance, scan wall, full travel and bottom stop | Pending |
+| Complete NFC housing and slide | Use the NFC full-size Revision 4 checks above. | Pending |
 | Screen coupon and four full mounts | Left and right reveals, full display removal, threaded depth, screw length, grip, penetration and bottoming reserve per joint | Pending |
 | GPIO and NAU7802 | Pitch, actual board revision/outline, connector service and wiring | Pending |
 | Port liner, adapter and strain relief | Plug cross section, jacket grip and connector movement under gentle pull | Pending |

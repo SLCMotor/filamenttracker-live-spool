@@ -1,6 +1,6 @@
 # Phase 8 plate inventory
 
-Use the [revised gravity-slide coupon list](NFC_GRAVITY_REVISION.md) for the next NFC print. This inventory preserves the original Phase 8 plate and slice record.
+Use the [full-size Revision 4 X2D plate](NFC_FULL_REV4.md) for the next NFC print. This inventory preserves the original Phase 8 plate and slice record.
 
 Each stem has one print-oriented STL and one editable Bambu Studio 3MF in the indicated local stage folder.
 Time and mass are offline Bambu Studio estimates for one plate with its baseline supports and brim. Use the supplied 3MF to start the plate.
