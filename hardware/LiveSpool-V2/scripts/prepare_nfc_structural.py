@@ -41,6 +41,10 @@ def draft_project(path, overrides):
     prior = json.loads(GRAVITY_REPORT.read_text(encoding="utf-8"))["plates"][GRAVITY_PLATE]
     templates = [folder/f"{GRAVITY_PLATE}.3mf" for folder in (GRAVITY_OUTPUT,GRAVITY_STAGED)]
     template = next(p for p in templates if p.is_file() and sha(p)==prior["project_sha256"])
+    assemble_project(path,overrides,template,OUTPUT,PARTS,COMBINED)
+
+
+def assemble_project(path,overrides,template,folder,parts,plate_name):
     ET.register_namespace("",CORE)
     ET.register_namespace("p",PREFIX)
     with ZipFile(template) as old, ZipFile(path,"w") as output:
@@ -48,13 +52,17 @@ def draft_project(path, overrides):
         settings = ET.fromstring(old.read("Metadata/model_settings.config"))
         resources = {node.get("id"):node.find(".//{*}component")
                      for node in project_tree.findall(".//{*}object")}
+        for item in project_tree.findall(".//{*}item"):
+            item.set("transform","1 0 0 0 1 0 0 0 1 0 0 0")
         replacements = {}
-        for node,(name,(source,_,density,pattern)),(x,y) in zip(
-                settings.findall("object"),PARTS.items(),((65,120),(148,101))):
+        objects = sorted(settings.findall("object"),key=lambda node:int(node.get("id")))
+        assert len(objects) == len(parts) == 2
+        for index,(node,(name,(_,_,density,pattern)),(x,y)) in enumerate(zip(
+                objects,parts.items(),((65,120),(148,101)))):
             component = resources[node.get("id")]
             model_file = component.get(f"{{{PREFIX}}}path").lstrip("/")
             model = ET.fromstring(old.read(model_file))
-            mesh = Mesh.Mesh(str(OUTPUT/f"{name}.stl"))
+            mesh = Mesh.Mesh(str(folder/f"{name}.stl"))
             points,faces = mesh.Topology
             c = mesh.BoundBox.Center
             tr = (x+c.x,y+c.y,c.z)
@@ -79,9 +87,12 @@ def draft_project(path, overrides):
                     parent.find(f"metadata[@key='{key}']").set("value",value)
             node.find("metadata[@face_count]").set("face_count",str(len(faces)))
             part.find("mesh_stat").set("face_count",str(len(faces)))
-            if name == SLIDE:
-                ET.SubElement(node,"metadata",{"key":"enable_support","value":"0"})
-        settings.find("plate/metadata[@key='plater_name']").set("value",COMBINED)
+            if index == 1:
+                support = node.find("metadata[@key='enable_support']")
+                if support is None:
+                    support = ET.SubElement(node,"metadata",{"key":"enable_support"})
+                support.set("value","0")
+        settings.find("plate/metadata[@key='plater_name']").set("value",plate_name)
         config = json.loads(old.read(SETTINGS_PATH))
         config.update(overrides)
         replacements.update({"3D/3dmodel.model":xml_bytes(project_tree),

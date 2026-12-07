@@ -1,0 +1,97 @@
+{
+  "cad_sha256": "d813a7db1c5854c3e35fb83826ac22fa9ac212a121b466d0de19a1b8bb6b58ed",
+  "coupon_project_sha256": "43220bec1f2de8241cc44c706497f4d647abb247f78b8e1fb1b59fea674dc3b8",
+  "coupon_sections_match": true,
+  "common_process": {
+    "layer_height": "0.16",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "25%",
+    "sparse_infill_pattern": "gyroid",
+    "brim_type": "outer_only",
+    "brim_width": "7",
+    "brim_object_gap": "0",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "1",
+    "support_filament": "0",
+    "support_interface_filament": "0",
+    "outer_wall_speed": "45",
+    "seam_position": "back",
+    "curr_bed_type": "Supertack Plate",
+    "print_sequence": "by layer",
+    "support_top_z_distance": "0.16",
+    "support_bottom_z_distance": "0.16",
+    "support_object_xy_distance": "0.35",
+    "support_object_first_layer_gap": "0.2",
+    "support_interface_spacing": "0.5",
+    "support_bottom_interface_spacing": "0.5",
+    "support_interface_top_layers": "2",
+    "support_interface_bottom_layers": "2",
+    "enable_prime_tower": "0",
+    "support_style": "default"
+  },
+  "meshes": {
+    "03-01-nfc-full-rev3-housing": {
+      "stl_sha256": "a8886a2df1f146c4c76d8f247f0773497ddbb1da64c30a637aa379c87bde0c9a",
+      "triangles": 4762,
+      "xyz_mm": [
+        54.7,
+        14.2,
+        66.044
+      ]
+    },
+    "03-02-nfc-full-rev3-slide": {
+      "stl_sha256": "a5178527fb535ba38ce1d3b90338143206db96d4a16dd3ef1725322bc18adccc",
+      "triangles": 1954,
+      "xyz_mm": [
+        48.5,
+        58.0,
+        2.45
+      ]
+    }
+  },
+  "model_boxes_mm": {
+    "03-01-nfc-full-rev3-housing": [
+      65.0,
+      120.0,
+      0.0,
+      119.7,
+      134.2,
+      66.044
+    ],
+    "03-02-nfc-full-rev3-slide": [
+      148.0,
+      101.0,
+      0.0,
+      196.5,
+      159.0,
+      2.45
+    ]
+  },
+  "first_layer_footprints_with_brim_mm": {
+    "03-01-nfc-full-rev3-housing": [
+      60.251,
+      104.496,
+      124.441,
+      140.599
+    ],
+    "03-02-nfc-full-rev3-slide": [
+      143.737,
+      94.601,
+      200.763,
+      165.333
+    ]
+  },
+  "studio_build": "BambuStudio-02.09.02.62",
+  "estimated_seconds": 8755,
+  "estimated_grams": 32.36,
+  "outside_plate": false,
+  "nozzle": "left 0.4 mm",
+  "support_used": true,
+  "project_sha256": "9f086c931e065843476ad7364ddea75e871f3135a5a4effc7d210827d54a54b5",
+  "sliced_sha256": "dd511d9c068d116453904aa45c6c0419e3c7d78d44f33c69120fde0d485efe5d"
+}

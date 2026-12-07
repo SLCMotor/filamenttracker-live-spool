@@ -1,5 +1,7 @@
 # Phase 8 NFC retaining rim
 
+The owner approved this coupon round. Use the [full-size Revision 3 print plate](NFC_FULL_REV3.md) for the next NFC print.
+
 Open `prototypes/phase8/01-nfc-structural/01-00-nfc-structural-pair-x2d.3mf` for the next print. The plate contains the upright structural housing coupon and the original 2.00 mm slide coupon, scan face down. Both parts print by layer using the X2D main 0.4 mm nozzle and Bambu PETG Matte Black. Use the BIQU Frostbite plate with Studio's Cool Plate SuperTack profile, 60 °C bed, 245 °C nozzle, and 0.16 mm layers.
 
 The owner approved the gravity slide's thickness, rigidity, fit, seating and positive stops. The earlier test found flexible side retaining lips, a thin bottom cross rail and loose strands on unsupported retaining surfaces. The [previous coupon round](NFC_GRAVITY_REVISION.md) remains available for comparison.

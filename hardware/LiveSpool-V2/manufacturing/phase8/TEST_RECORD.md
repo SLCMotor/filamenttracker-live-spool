@@ -19,6 +19,8 @@ Copy this worksheet into the local prototype working folder and fill it in after
 
 ## NFC structural rim retest
 
+**Revision 3 coupons approved.** The owner reported substantially stronger side and bottom rails, smooth 2.00 mm slide fit, effective gravity retention and approval of upright printing. Both sides showed minor corner lifting. PLA interface gave insufficient benefit and supports remained difficult to remove. The dual-nozzle trial completed with the prime tower disabled. The full-size plate changes the brim gap to 0.00 mm and uses PETG for support and interface. [Full-size Revision 3 build](NFC_FULL_REV3.md)
+
 Owner-approved gravity coupon results on the X2D in PETG Matte Black. The 2.00 mm slide had the intended rigidity and fit. Gravity seating and the positive bottom stops worked. The outer retaining lips and bottom rail remained flexible, and the unsupported retaining surfaces showed loose strands and roughness.
 
 | Structural coupon check | Record actual result and evidence | Status |
