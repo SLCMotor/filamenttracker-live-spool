@@ -23,11 +23,13 @@ The owner approved the full-size Revision 3 structure, smooth slide and gravity 
 
 The owner approved the refined full-size print's dimensions, finish in the flat orientations, T-slide, chamfered rails, strength and single lower port. The actual connector passed freely and the upper-right PCB mount aligned. The slide was loose and heavier than desired. Verify friction with the 25% infill cover and recheck the corrected lower-left mount before marking those items complete.
 
+The owner then tested the full-size 15% infill print. They retained approval for the housing, port and rail design. The lower-left hole still needed correction, and the tighter slide still fell out upside down. The updated plate combines the rotated mounting pattern and tapered slide with 15% gyroid on each part.
+
 | Revision 4 check | Record actual result and evidence | Status |
 | --- | --- | --- |
 | Flat print and local support | Record plate and settings, corner lift, front finish, remaining support and port edge condition. | Pending |
-| Slide and stop | Record flushness, light sliding friction, finger removal, available lift travel, retention in both directions and stop condition after repeated seating. | Pending |
-| PN532 and screws | Confirm the previously aligned upper-right hole and trial the lower-left at 26.50 mm left and 28.50 mm down. Measure PCB, solder and screw thickness or length, pointed-tip reach and thread bite. Check boss and scan-wall condition. | Pending |
+| Slide and stop | Record flush seating and smooth travel, increasing resistance near the stop, seated retention when inverted over a padded surface, and deliberate hand removal. Repeat and inspect for rail spread or permanent set. | Pending |
+| PN532 and screws | Confirm the previously aligned upper-right hole and trial the lower-left at 25.20 mm left and 27.80 mm down. Measure PCB, solder and screw thickness or length, pointed-tip reach and thread bite. Check boss and scan-wall condition. | Pending |
 | Downward connector and wires | Measure boot width and thickness, pass the plug through the detached housing, and route the wires through the case before fastening the housing. Check strain, clearance and edge condition over the complete service travel. | Pending |
 | Ø200 and Ø140 spools | Record minimum running gap, rubbing, flange runout and access with each spool installed. | Pending |
 | NFC performance | Measure tag recess and operating gap with the installed board and fasteners. Record repeatable reads and verified writes for representative tagged spools in the NFC measurement grid. | Pending |

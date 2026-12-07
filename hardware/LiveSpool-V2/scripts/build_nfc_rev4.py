@@ -3,6 +3,7 @@ from math import sqrt
 
 import FreeCAD as App
 import Part
+import Sketcher
 
 from build_enclosure import bore
 from build_nfc import BLACK, FRONT, TOP, rod
@@ -24,16 +25,21 @@ PORT_CHAMFER = 2.00
 BOARD_THICKNESS = 1.60
 CONNECTOR_STACK = 8.65
 BOOT_HEIGHT = CONNECTOR_STACK - BOARD_THICKNESS
-NECK_X = 23.7 - 0.20
-CHAMFER_SUM = (25.6 + 22.0) - sqrt(2) * 0.20
+NECK_X = 23.7 - 0.10
+CHAMFER_SUM = (25.6 + 22.0) - sqrt(2) * 0.10
 SLIDE_TIP_Y = 21.95
 
 
-def profile(doc, parent, key, label, points, z, length, y=FRONT):
+def section_sketch(doc, parent, key, label, points, z, y):
     sketch = new(doc,parent,"Sketcher::SketchObject",key+"Sketch",label+" section",BLACK)
     vertices = [V(x,y,0) for x,y in points]
     sketch.addGeometry([Part.LineSegment(a,b) for a,b in zip(vertices,vertices[1:]+vertices[:1])],False)
     place(sketch,(0,y,z))
+    return sketch
+
+
+def profile(doc, parent, key, label, points, z, length, y=FRONT):
+    sketch = section_sketch(doc, parent, key, label, points, z, y)
     feature = new(doc,parent,"Part::Extrusion",key,label,BLACK)
     feature.Base,feature.DirMode,feature.Solid = sketch,"Custom",True
     feature.Dir = V(0,0,1)
@@ -50,13 +56,15 @@ def parameters(sheet):
         "r4Face":("1.20 mm","Scan wall before the 0.25 mm symbol"),
         "r4Seat":("56.00 mm","Cover stop and cavity floor"),
         "r4Post":("4.00 mm","Front wall inner plane to PCB seat"),
-        "r4PitchX":("26.50 mm","Owner fit check: horizontal offset from the upper-right boss"),
-        "r4PitchZ":("28.50 mm","Owner fit check: vertical offset down from the upper-right boss"),
+        "r4PitchX":("25.20 mm","Rotated published pitch: horizontal offset from the upper-right boss"),
+        "r4PitchZ":("27.80 mm","Rotated published pitch: vertical offset down from the upper-right boss"),
         "r4UpperXOffset":("13.75 mm","Physically approved upper-right boss offset toward negative station X"),
         "r4UpperZ":("101.40 mm","Physically approved upper-right boss station Z"),
         "r4Boss":("7.00 mm","PETG outside diameter"),
         "r4Pilot":("2.40 mm","Starting diameter for M3 self-tapping screws"),
         "r4Depth":("19.40 mm","Fits the 8.65 mm PCB/plug stack plus 0.70 mm and the unchanged T slide"),
+        "r4TaperLength":("8.00 mm","Progressive fit at the trailing (upper) end of the cover"),
+        "r4TaperTakeup":("0.12 mm","Per-side neck and normal chamfer growth at full seat"),
         "r4PilotDepth":("3.80 mm","Blind pilot. Leaves 0.20 mm standoff material before scan wall."),
     }
     for row,(name,(value,basis)) in enumerate(values.items(),300):
@@ -65,6 +73,39 @@ def parameters(sheet):
         sheet.set(f"B{row}",value)
         sheet.setAlias(f"B{row}",name)
         sheet.set(f"C{row}",basis)
+
+
+def cover_tongue(doc, tree):
+    label = "T-neck and 45 degree captured tongue"
+    y = f"{FRONT}+{REAR_SHIFT}"
+    base_points = [(CHAMFER_SUM-SLIDE_TIP_Y,SLIDE_TIP_Y),
+                   (NECK_X,CHAMFER_SUM-NECK_X),(NECK_X,27.12)]
+    sections = [
+        section_sketch(doc,tree,"Rev4Dovetail"+suffix,label,symmetric(base_points),z,y)
+        for suffix,z in (("Base",SEAT),("TaperStart",f"{TOP}-Layout.r4TaperLength"),
+                         ("TaperEnd",TOP))
+    ]
+    # Tie each outline vertex to its neighbor, then drive only the trailing
+    # cross-section from the independent taper take-up parameter.
+    top = sections[-1]
+    points = symmetric(base_points)
+    for i in range(len(points)):
+        top.addConstraint(Sketcher.Constraint("Coincident",i,2,(i+1)%len(points),1))
+    growth = "Layout.r4TaperTakeup"
+    for i,(x,v) in enumerate(points):
+        corner = min(i,len(points)-1-i)
+        x_dim = top.addConstraint(Sketcher.Constraint("DistanceX",i,1,x))
+        if corner != 0:
+            x_expr = f"{x:.12f} mm+{growth}" if x>0 else f"{x:.12f} mm-{growth}"
+            top.setExpression(f"Constraints[{x_dim}]",x_expr)
+        v_dim = top.addConstraint(Sketcher.Constraint("DistanceY",i,1,v))
+        if corner < 2:
+            # Let the tip grow toward the rear to clear the straight deep wall.
+            y_gain = sqrt(2) if corner == 0 else sqrt(2)-1
+            top.setExpression(f"Constraints[{v_dim}]",f"{v:.12f} mm+{y_gain:.12f}*{growth}")
+    tongue = new(doc,tree,"Part::Loft","Rev4Dovetail",label,BLACK)
+    tongue.Sections,tongue.Solid,tongue.Ruled = sections,True,True
+    return tongue
 
 
 def assembly_view(doc):
@@ -125,10 +166,7 @@ def build():
                   fusion(doc,tree,"Rev4Pilots","M3 self-tap pilots and reused deck pilots",pilots))
         flange=box(doc,tree,"Rev4Flange","Full-width rear cover flange",(-29,f"{FRONT}+27.0 mm+{REAR_SHIFT}",SEAT),
                    (58,2,f"{TOP}-{SEAT}"))
-        tongue=profile(doc,tree,"Rev4Dovetail","T-neck and 45 degree captured tongue",
-                       symmetric([(CHAMFER_SUM-SLIDE_TIP_Y,SLIDE_TIP_Y),
-                                  (NECK_X,CHAMFER_SUM-NECK_X),(NECK_X,27.12)]),
-                       SEAT,f"{TOP}-{SEAT}", f"{FRONT}+{REAR_SHIFT}")
+        tongue=cover_tongue(doc,tree)
         notch=new(doc,tree,"Part::Cylinder","Rev4LiftNotch","Centered rear finger purchase",BLACK)
         place(notch,(-5,f"{FRONT}+29.15 mm+{REAR_SHIFT}",f"{TOP}+0.45 mm"),App.Rotation(V(0,1,0),90))
         notch.Radius,notch.Height=1.65,10

@@ -1,6 +1,6 @@
 {
   "prior_cad_sha256": "d813a7db1c5854c3e35fb83826ac22fa9ac212a121b466d0de19a1b8bb6b58ed",
-  "rev4_cad_sha256": "3da8f32fcc1fcb7a11ab62ac7a31530cc31094896b74a643cd1f19d7c79453c0",
+  "rev4_cad_sha256": "941599dc5775699e5ecb41014327a8c0a9ea27856550e44c2ac79d30d032286c",
   "housing_station_xyz_mm": [
     58.0,
     19.4,
@@ -20,16 +20,29 @@
       101.4
     ],
     "LowerLeft": [
-      12.75,
+      11.45,
       194.6,
-      72.9
+      73.6
     ]
   },
-  "pcb_mount_diagonal_mm": 38.92,
+  "pcb_mount_diagonal_mm": 37.52,
   "slide_clearances_mm": {
-    "neck_per_side": 0.2,
-    "chamfer_normal": 0.2
+    "running": {
+      "neck_per_side": 0.1,
+      "chamfer_normal": 0.1
+    },
+    "mid_taper": {
+      "neck_per_side": 0.04,
+      "chamfer_normal": 0.04
+    },
+    "seated_upper_end": {
+      "neck_per_side": -0.02,
+      "chamfer_normal": -0.02
+    }
   },
+  "slide_taper_length_mm": 8.0,
+  "slide_taper_takeup_mm": 0.12,
+  "seated_taper_overlap_mm3": 0.1449,
   "connector_rectangle_mm": [
     12.4,
     8.0
@@ -44,14 +57,14 @@
   "boot_passes_housing": true,
   "boot_passes_existing_case_chute": false,
   "estimated_antenna_to_tag_before_recess_mm": 7.0,
-  "physical_status": "Prior full-size print approved for housing, print quality and connector passage. Revised rail feel, lower PCB hole and NFC testing pending.",
+  "physical_status": "Owner approved the prior 15% print geometry and connector passage. The corrected lower PCB hole, tapered retention and NFC testing remain pending.",
   "common_process": {
     "layer_height": "0.16",
     "initial_layer_print_height": "0.2",
     "wall_loops": "4",
     "top_shell_layers": "5",
     "bottom_shell_layers": "5",
-    "sparse_infill_density": "25%",
+    "sparse_infill_density": "15%",
     "sparse_infill_pattern": "gyroid",
     "brim_type": "outer_only",
     "brim_width": "7",
@@ -79,8 +92,8 @@
   },
   "meshes": {
     "03-01-nfc-full-rev4-housing": {
-      "stl_sha256": "5a4d39ae884e26fc9f9f45d03680e1246997d39e7a905a1cfcb0704c55ffcb0e",
-      "step_sha256": "24923248a3bb5fc4ff73c735011a4aca5e16391816cc8696d7166802ef3aa28b",
+      "stl_sha256": "b3a5265dabd49cd48cb8354073732dc69b2fa2d58208223014bb5a65c048162e",
+      "step_sha256": "3020922bc0f75b20c61deb947fa0a301785eb04f10c59bd5547fc80a65d787cc",
       "triangles": 5126,
       "xyz_mm": [
         58.0,
@@ -89,9 +102,9 @@
       ]
     },
     "03-02-nfc-full-rev4-slide": {
-      "stl_sha256": "c62d5104913f0fd340c8cfdc9792e9bd878a7e119355aaddf5fa17c9779e4d8f",
-      "step_sha256": "60c06c6156db80f69508cc442b9491218994c560efe22709b1a88299879b374e",
-      "triangles": 148,
+      "stl_sha256": "2fcf0945620a13313cd24e307ae3969c844e4a5c68cef2ef81d68a0ead69f9fd",
+      "step_sha256": "698377718f807997c423d8d49238a8009e55470e8948f4e1ce25bbbdeb4ff870",
+      "triangles": 164,
       "xyz_mm": [
         58.0,
         57.6,
@@ -132,11 +145,11 @@
     ]
   },
   "studio_build": "BambuStudio-02.09.02.62",
-  "estimated_seconds": 6022,
-  "estimated_grams": 40.01,
+  "estimated_seconds": 6123,
+  "estimated_grams": 38.4,
   "outside_plate": false,
   "nozzle": "left 0.4 mm",
   "support_used": true,
-  "project_sha256": "72dec7aa202bcf4f467e94defc864af4352b3baf420978e0a2f93567ce0123e9",
-  "toolpath_sha256": "af173d224b8a95124c540574703295a7b6bf1dc2674f7d4d672ce001f84c053a"
+  "project_sha256": "be8150d07d0c1033e3761d31060480048eb8941b799113aafb7ace60b648351a",
+  "toolpath_sha256": "7ae6fe93c898d5cb018de41988efcb0f86d082a81d7d11ea057d0df7df1ecf0d"
 }

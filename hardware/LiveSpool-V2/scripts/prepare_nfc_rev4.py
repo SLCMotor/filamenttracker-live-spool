@@ -1,7 +1,7 @@
 """Validate Revision 4 and package the two full-size X2D parts."""
 import argparse
 import json
-from math import hypot
+from math import hypot, sqrt
 from zipfile import ZipFile
 
 import FreeCAD as App
@@ -19,11 +19,11 @@ from validate_nfc_gravity import close, gap
 
 OUT=ROOT/"prototypes/phase8/03-nfc-full-rev4"
 STEP=ROOT/"exports/STEP/Phase 8 NFC Revision 4"
-WORK=ROOT/"prototypes/phase8/.studio-work/nfc-full-rev4-final-fit"
+WORK=ROOT/"prototypes/phase8/.studio-work/nfc-full-rev4-retention"
 REPORT=ROOT/"manufacturing/phase8/nfc-full-rev4-validation.json"
 PLATE="03-00-nfc-full-rev4-x2d"
-PARTS={"03-01-nfc-full-rev4-housing":("Rev4Housing",90,25,"gyroid"),
-       "03-02-nfc-full-rev4-slide":("Rev4Slide",-90,25,"cubic")}
+PARTS={"03-01-nfc-full-rev4-housing":("Rev4Housing",90,15,"gyroid"),
+       "03-02-nfc-full-rev4-slide":("Rev4Slide",-90,15,"gyroid")}
 
 
 def validate(doc):
@@ -73,7 +73,7 @@ def validate(doc):
     screw_heads = []
     mounting = {}
     for suffix, (expected_x, expected_z) in (
-        ("UpperRight", (-13.75, 101.40)), ("LowerLeft", (12.75, 72.90))
+        ("UpperRight", (-13.75, 101.40)), ("LowerLeft", (11.45, 73.60))
     ):
         pilot = g("Rev4Pilot"+suffix).BoundBox
         post = g("Rev4Post"+suffix).BoundBox
@@ -88,10 +88,21 @@ def validate(doc):
         screw_heads.append(head)
         gap(head,fixed)
     screw_clearance = min(gap(head,slide) for head in screw_heads)
-    for lift in (0,.1,.5,*range(1,61)):
+    taper_length = doc.Layout.r4TaperLength.Value
+    takeup = doc.Layout.r4TaperTakeup.Value
+    top_z = slide.BoundBox.ZMax
+    contact = {}
+    for lift in (0,.25,.5,1,1.5,*range(2,61)):
         shifted=slide.translated(V(0,0,lift))
-        for part in (fixed,case,pcb,components,plug,*screw_heads):
+        for part in (case,pcb,components,plug,*screw_heads):
             gap(shifted,part)
+        interference = shifted.common(fixed)
+        if interference.Volume > 1e-6:
+            assert lift < taper_length*(takeup-.10)/takeup
+            assert min(v.Point.z for v in interference.Vertexes) >= top_z-taper_length-1e-6
+        contact[lift] = interference.Volume
+    assert 0 < contact[0] < .25
+    assert all(a >= b-1e-6 for a,b in zip(contact.values(),list(contact.values())[1:]))
     assert slide.BoundBox.ZMin+60>fixed.BoundBox.ZMax
     for shift in (V(0,-.65,0),V(0,.90,0),V(0,0,-.10)):
         assert fixed.common(slide.translated(shift)).Volume>.5,shift
@@ -100,18 +111,30 @@ def validate(doc):
         gap(pcb.translated(V(0,step,0)),fixed)
     y_shift = slide.BoundBox.YMin-SLIDE_TIP_Y
     clearances = {}
-    # Probe the working portion near the neck, past the main cavity relief.
-    taper_y = CHAMFER_SUM-NECK_X-0.10
-    for label,(x,y) in {
-        "neck_per_side": (NECK_X,25),
-        "chamfer_normal": (CHAMFER_SUM-taper_y,taper_y),
-    }.items():
-        for sign in (-1,1):
-            point = Part.Vertex(V(sign*x,y+y_shift,82))
-            close(point.distToShape(slide)[0],0)
-            measured = point.distToShape(fixed)[0]
-            close(measured,.20)
-        clearances[label] = round(measured,3)
+    channel = g("Rev4Channel")
+    channel_boundary = Part.makeCompound(channel.Faces)
+    for label,z,growth in (
+        ("running", 82, 0),
+        ("mid_taper", top_z-taper_length/2, takeup/2),
+        ("seated_upper_end", top_z, takeup),
+    ):
+        neck = NECK_X+growth
+        total = CHAMFER_SUM+sqrt(2)*growth
+        taper_y = total-neck-.10
+        for surface,(x,y) in {
+            "neck_per_side": (neck,25),
+            "chamfer_normal": (total-taper_y,taper_y),
+        }.items():
+            for sign in (-1,1):
+                v = V(sign*x,y+y_shift,z)
+                point = Part.Vertex(v)
+                close(point.distToShape(slide)[0],0)
+                distance = point.distToShape(channel_boundary)[0]
+                measured = distance if channel.isInside(v,1e-6,True) else -distance
+                close(measured,.10-growth)
+                if label == "running":
+                    close(point.distToShape(fixed)[0],.10)
+            clearances.setdefault(label,{})[surface] = round(measured,3)
     for actual,expected in zip((fixed.BoundBox.XLength,fixed.BoundBox.YLength,
                                fixed.BoundBox.ZLength,slide.BoundBox.YMax-front),
                                (58.00,19.40,66.044,21.60)):
@@ -122,15 +145,18 @@ def validate(doc):
           "nominal_spool_clearance_mm":spools,"rear_cover_lift_verified_mm":60,
           "bottom_wiring_openings":len(openings),
           "pcb_mount_station_xyz_mm":mounting,
-          "pcb_mount_diagonal_mm":round(hypot(26.5,28.5),2),
+          "pcb_mount_diagonal_mm":round(hypot(25.2,27.8),2),
           "slide_clearances_mm":clearances,
+          "slide_taper_length_mm":round(taper_length,3),
+          "slide_taper_takeup_mm":round(takeup,3),
+          "seated_taper_overlap_mm3":round(contact[0],4),
           "connector_rectangle_mm":[PORT_WIDTH,PORT_HEIGHT],"upper_corner_chamfer_mm":2,
           "provisional_boot_to_slide_clearance_mm":round(boot_clearance,2),
           "provisional_screw_head_to_slide_clearance_mm":round(screw_clearance,2),
           "modeled_case_wire_corridor_mm":[8,3.2],
           "boot_passes_housing":True,"boot_passes_existing_case_chute":False,
           "estimated_antenna_to_tag_before_recess_mm":7.0,
-          "physical_status":"Prior full-size print approved for housing, print quality and connector passage. Revised rail feel, lower PCB hole and NFC testing pending."}
+          "physical_status":"Owner approved the prior 15% print geometry and connector passage. The corrected lower PCB hole, tapered retention and NFC testing remain pending."}
     return data
 
 
@@ -139,7 +165,8 @@ def stage():
     prior=json.loads(PRIOR_REPORT.read_text(encoding="utf-8"))
     template=PRIOR_OUTPUT/f"{PRIOR_PLATE}.3mf"
     assert sha(template)==prior["project_sha256"]
-    settings={**prior["common_process"],"support_on_build_plate_only":"0"}
+    settings={**prior["common_process"],"support_on_build_plate_only":"0",
+              "sparse_infill_density":"15%"}
     for directory in (OUT,WORK,STEP):
         directory.mkdir(parents=True,exist_ok=True)
     doc=App.openDocument(str(ASSEMBLY))
