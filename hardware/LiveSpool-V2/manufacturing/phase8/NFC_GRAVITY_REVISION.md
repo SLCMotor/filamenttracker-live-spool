@@ -1,6 +1,6 @@
 # Phase 8 NFC gravity-slide coupons
 
-Use the combined project for the next print. It contains both coupons on one plate, printed **by layer**. The individual plates reproduce the same orientations and settings. The two STL files retain the print orientations.
+This page records the gravity-coupon round. The owner approved the slide and reported flexible retaining lips and loose strands in the housing. Use the [structural rim plate](NFC_STRUCTURAL_REVISION.md) for the next print.
 
 | Local file in `prototypes/phase8/01-nfc-gravity/` | Contents |
 | --- | --- |

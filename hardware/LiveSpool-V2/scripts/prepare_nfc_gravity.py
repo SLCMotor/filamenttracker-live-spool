@@ -64,7 +64,7 @@ def matches_setting(actual, expected):
     return actual == expected
 
 
-def inspect(path, names, geometry, overrides, printable, sliced):
+def inspect(path, names, geometry, overrides, printable, sliced, parts=PARTS):
     with ZipFile(path) as archive:
         assert archive.testzip() is None
         cfg = json.loads(archive.read(SETTINGS_PATH))
@@ -77,7 +77,7 @@ def inspect(path, names, geometry, overrides, printable, sliced):
         assert cfg["nozzle_temperature"][0] == cfg["nozzle_temperature_initial_layer"][0] == "245"
         xml = ET.fromstring(archive.read("3D/3dmodel.model"))
         if sliced:
-            return inspect_toolpath(archive,xml,names,printable)
+            return inspect_toolpath(archive,xml,names,printable,overrides["enable_support"]=="1")
         assert set(cfg["different_settings_to_system"][0].split(";")) == set(overrides), path
         build = xml.findall(".//{*}item")
         components = {item.get("id"):item.find(".//{*}component") for item in xml.findall(".//{*}object")}
@@ -91,7 +91,7 @@ def inspect(path, names, geometry, overrides, printable, sliced):
             obj = metadata(node)
             name = Path(metadata(node.find("part"))["source_file"]).stem
             assert name in names and obj["extruder"] == "1", obj
-            _,_,density,pattern = PARTS[name]
+            _,_,density,pattern = parts[name]
             assert obj.get("sparse_infill_density",cfg["sparse_infill_density"]) == f"{density}%", obj
             assert obj.get("sparse_infill_pattern",cfg["sparse_infill_pattern"]) == pattern, obj
             component = components[obj_id]
@@ -102,21 +102,21 @@ def inspect(path, names, geometry, overrides, printable, sliced):
                           for point in vertices])
             assert abs(box[2]) < .02 and max(abs(box[i+3]-box[i]-geometry[name]["xyz_mm"][i])
                                               for i in range(3)) < .06, box
-            assert min(margins(box,printable,5)) > 0, box
+            assert min(margins(box,printable,float(overrides["brim_width"]))) > 0, box
             boxes[name] = fmt(box)
         if len(boxes) == 2:
             left,right = sorted(boxes.values(),key=lambda box:box[0])
-            assert left[3]+10 < right[0], boxes
+            assert left[3]+2*float(overrides["brim_width"]) < right[0], boxes
         assert not any(member.endswith(".gcode") for member in archive.namelist()), path
         return {"model_boxes_mm":boxes}
 
 
-def inspect_toolpath(archive,xml,names,printable):
+def inspect_toolpath(archive,xml,names,printable,expect_support=False):
     plate, = ET.fromstring(archive.read("Metadata/slice_info.config")).findall("plate")
     metrics = metadata(plate)
     used, = plate.findall("nozzle")
     assert used.get("id") == "0" and used.get("nozzle_diameter") == "0.4"
-    assert metrics["outside"] == metrics["support_used"] == "false", metrics
+    assert metrics["outside"] == "false" and (metrics["support_used"]=="true")==expect_support, metrics
     printed = plate.findall("object")
     assert {item.get("name").removesuffix("_1") for item in printed} == set(names)
     assert all(item.get("skipped") == "false" for item in printed)
@@ -135,7 +135,7 @@ def inspect_toolpath(archive,xml,names,printable):
     build_id = next(m.text for m in xml.findall("{*}metadata") if m.get("name")=="Application")
     return {"first_layer_footprints_with_brim_mm":footprints,"studio_build":build_id,
             "estimated_seconds":int(metrics["prediction"]),"estimated_grams":float(metrics["weight"]),
-            "outside_plate":False,"nozzle":"left 0.4 mm"}
+            "outside_plate":False,"nozzle":"left 0.4 mm","support_used":expect_support}
 
 
 def register_overrides(path, overrides):

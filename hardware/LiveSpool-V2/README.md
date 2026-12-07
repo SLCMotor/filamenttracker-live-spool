@@ -4,7 +4,7 @@ Mechanical development for the Raspberry Pi 5 Live Spool weighing and NFC statio
 
 ## Phase 8 prototype manufacturing
 
-- Print the [revised NFC gravity-slide coupon plate](manufacturing/phase8/NFC_GRAVITY_REVISION.md) next. Use the [print sequence and X2D presets](manufacturing/phase8/README.md) and [original plate inventory](manufacturing/phase8/PRINT_INVENTORY.md).
+- Print the [NFC structural rim coupon plate](manufacturing/phase8/NFC_STRUCTURAL_REVISION.md) next. Use the [print sequence and X2D presets](manufacturing/phase8/README.md) and [original plate inventory](manufacturing/phase8/PRINT_INVENTORY.md).
 - Follow the [assembly instructions](manufacturing/phase8/ASSEMBLY.md) and [physical validation checklist](manufacturing/phase8/PHYSICAL_VALIDATION.md). Use the [bench worksheet](manufacturing/phase8/TEST_RECORD.md) to record results. Prototype printing and physical validation are pending.
 
 ## Phase 7 review

@@ -1,6 +1,6 @@
 # Phase 8 prototype manufacturing package
 
-For the next NFC test, open `prototypes/phase8/01-nfc-gravity/01-00-nfc-gravity-pair-x2d.3mf`. It contains both revised gravity-slide coupons. Individual 3MFs, orientation-preserving STLs and the archived detent set are listed in the [NFC revision guide](NFC_GRAVITY_REVISION.md).
+For the next NFC test, open `prototypes/phase8/01-nfc-structural/01-00-nfc-structural-pair-x2d.3mf`. It contains the structural housing and approved gravity-slide coupon. See the [NFC structural revision](NFC_STRUCTURAL_REVISION.md) for the orientation, settings, review images and physical retest.
 
 [Print inventory](PRINT_INVENTORY.md) · [Assembly instructions](ASSEMBLY.md) · [Physical validation checklist](PHYSICAL_VALIDATION.md) · [Result worksheet](TEST_RECORD.md)
 
@@ -8,7 +8,7 @@ For the next NFC test, open `prototypes/phase8/01-nfc-gravity/01-00-nfc-gravity-
 
 | Stage | Print or test | Before moving on |
 | --- | --- | --- |
-| 01 · NFC fit | Revised gravity-slide coupons in Matte Black PETG. | Verify smooth entry, continuous guides, bottom-stop seating, flush top and tool-free removal. Record the retest for owner review. |
+| 01 · NFC fit | Upright structural housing and approved 2.00 mm gravity slide in Matte Black PETG. | Check retaining lip and cross-rail stiffness, extrusion finish, original sliding feel, seating and tool-free removal. Record the retest for owner review. |
 | 02 · Display fit | Operator-left lower case-corner coupon and actual LD bridge. | Verify the glass edge, bezel reveal, post alignment, ledge seating, driver access and safe screw engagement on the physical hardware. The passing LD bridge is the fourth production bridge. |
 | 03 · NFC module | Complete fixed housing and sliding cover after coupon review. The original stage 03 plates document the previous detent design. | Verify the real PN532 hole pattern, screw-head clearance, harness exit, full-length slide and bottom stop. Bench-check the NFC air-gap stack before closing the case. |
 | 04 · Weighing | Stationary load-cell frame and universal cradle. | Dry-fit the load-cell fastener stack and check both spool profiles on the unpowered cradle. Use a sacrificial dummy for stop seating before touching the real load cell. |

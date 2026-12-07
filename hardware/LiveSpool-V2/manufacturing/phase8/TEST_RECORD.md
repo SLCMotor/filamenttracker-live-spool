@@ -17,6 +17,19 @@ Copy this worksheet into the local prototype working folder and fill it in after
 | Display and SSD identifiers, ambient, intended shelf clearance | |
 | Conditions needed for the next stage | |
 
+## NFC structural rim retest
+
+Owner-approved gravity coupon results on the X2D in PETG Matte Black. The 2.00 mm slide had the intended rigidity and fit. Gravity seating and the positive bottom stops worked. The outer retaining lips and bottom rail remained flexible, and the unsupported retaining surfaces showed loose strands and roughness.
+
+| Structural coupon check | Record actual result and evidence | Status |
+| --- | --- | --- |
+| Combined plate and orientations | Main 0.4 mm nozzle, BIQU Frostbite, 60 °C bed, 245 °C nozzle, 0.16 mm layers, by layer. Housing upright, slide scan-face down. | Pending |
+| Continuous cross rail and side roots | Inspect all corners for layer separation, missing extrusion, flex or cracks. Compare under the same light finger pressure as the prior housing. Measure across the bottom rim. | Pending |
+| Side retaining tips and entry | Check both straight lips for loose strands, roughness, sag and excess flex. Inspect the flared mouths and compare insertion effort with the approved pair. | Pending |
+| Approved slide, stop and grip | Check free travel with little play, seating on both pads, flushness and tool-free removal. Record any drag or change in feel. | Pending |
+| Full hardware and both spool sizes after review | Fit the actual PCB, low-head mounting screws and downward harness. Check plug travel, wires under the PCB, full-length guide fit, spool and connector clearance. | Pending |
+| NFC read/write with fitted hardware | Test the 2.00 mm face and final material with both spool sizes where tagged. Use the NFC grid below and confirm writes by reading back a disposable test tag. | Pending |
+
 ## NFC gravity coupon retest
 
 Previous coupon results from the owner. Both printed in Bambu PETG Matte Black on the BIQU Frostbite plate with the X2D main 0.4 mm nozzle and 0.16 mm layers. The slide moved smoothly with suitable play after insertion. Snap engagement was hard to feel, the guide rails felt weak and the slide felt excessively flexible. The saved housing project used 60 °C at the bed and 245 °C at the main nozzle.
@@ -35,7 +48,7 @@ Previous coupon results from the owner. Both printed in Bambu PETG Matte Black o
 
 | Test | Measurements and evidence | Status |
 | --- | --- | --- |
-| Gravity coupon, initial fit and after cycling | Use the dedicated retest table above. | Pending |
+| Gravity coupon, initial fit and seating | 2.00 mm slide, fit, gravity seating and stops approved. Use the structural rim retest for the new housing. | Approved |
 | Complete NFC housing and slide | Actual hole X/Z offsets and diagonal, screw head, wire clearance, scan wall, full travel and bottom stop | Pending |
 | Screen coupon and four full mounts | Left and right reveals, full display removal, threaded depth, screw length, grip, penetration and bottoming reserve per joint | Pending |
 | GPIO and NAU7802 | Pitch, actual board revision/outline, connector service and wiring | Pending |

@@ -1,0 +1,133 @@
+{
+  "base_gravity_sha256": "9a68e0116dba1009f0e20c62a869308fff95bfe283a2912a0c57fd96527543a9",
+  "assembly_sha256": "d813a7db1c5854c3e35fb83826ac22fa9ac212a121b466d0de19a1b8bb6b58ed",
+  "protected_solids": [
+    "GravitySlide",
+    "GravityCouponSlide",
+    "GravityGripNotch",
+    "GravityStopL",
+    "GravityStopR",
+    "ExteriorCase",
+    "ExteriorCradle",
+    "ExteriorServiceCover",
+    "GPIOMount",
+    "ADCMount",
+    "ADCEndLatch",
+    "PowerUpperJaw",
+    "PowerLowerJaw",
+    "PowerPortLiner",
+    "BridgeLU",
+    "BridgeLD",
+    "BridgeRU",
+    "BridgeRD",
+    "StationaryFrame",
+    "StopHeadL",
+    "StopHeadR",
+    "PN532PCB",
+    "PN532Components",
+    "PN532Antenna",
+    "PN532Tag",
+    "PN532Connector",
+    "PN532Drop",
+    "PN532Harness",
+    "NFCExit",
+    "NFCDeckDrills",
+    "NFCBoardScrew1",
+    "NFCBoardScrew2",
+    "NFCBoardPilot1",
+    "NFCBoardPilot2",
+    "NFCHousingPilot1",
+    "NFCHousingPilot2",
+    "MaximumSpool",
+    "MinimumSpool"
+  ],
+  "roof_gauge_Z_mm_at_y_195.2_197.8_200.1": [
+    2.0,
+    2.0,
+    2.0
+  ],
+  "structural_rim_depth_mm": 2.0,
+  "working_tip_depth_previous_revised_mm": {
+    "left": [
+      0.6,
+      0.6
+    ],
+    "right": [
+      0.6,
+      0.6
+    ]
+  },
+  "outboard_root_width_at_y_189.55_previous_revised_mm": {
+    "left": [
+      0.718,
+      2.8
+    ],
+    "right": [
+      0.718,
+      2.8
+    ]
+  },
+  "bottom_cross_rail_rows_x_previous_revised_depth_mm": [
+    [
+      -26,
+      0.65,
+      2.0
+    ],
+    [
+      -17.5,
+      2.0,
+      2.0
+    ],
+    [
+      0,
+      0.5,
+      2.0
+    ],
+    [
+      17.5,
+      2.0,
+      2.0
+    ],
+    [
+      26,
+      0.65,
+      2.0
+    ]
+  ],
+  "bottom_web_height_mm": 2.0,
+  "added_material_mm3": 313.503,
+  "added_rim_clearances_mm": {
+    "PN532PCB": 5.527,
+    "PN532Connector": 5.838,
+    "PN532Drop": 3.1,
+    "PN532Harness": 20.492,
+    "NFCExit": 1.55,
+    "NFCHousingPilot1": 1.975,
+    "NFCHousingPilot2": 1.975,
+    "ExteriorCase": 1.3,
+    "ExteriorCradle": 8.833
+  },
+  "spools": {
+    "200": {
+      "nominal_mm": 1.5,
+      "offset_sample_min_mm": 0.665,
+      "vertical_placement_min_mm": 1.5
+    },
+    "140": {
+      "nominal_mm": 1.5,
+      "offset_sample_min_mm": 0.665,
+      "vertical_placement_min_mm": 1.5
+    }
+  },
+  "motion": {
+    "samples": 125,
+    "upward_travel_mm": 60,
+    "downward_0.10mm_overlap_mm3": 3.786
+  },
+  "coupon_motion": {
+    "samples": 95,
+    "upward_travel_mm": 45,
+    "downward_0.10mm_overlap_mm3": 3.786
+  },
+  "physical_status": "Gravity cover and fit approved. Structural rim coupons and NFC read/write pending."
+}

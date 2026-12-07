@@ -4,6 +4,8 @@ All checks below await physical results. Keep a copy of the [test worksheet](TES
 
 ## 1. Gravity coupons and seating
 
+For the current test, print the [structural plate](NFC_STRUCTURAL_REVISION.md) and record results in the [structural rim retest](TEST_RECORD.md#nfc-structural-rim-retest). The earlier gravity test established the 2.00 mm slide, fit and stops.
+
 - [ ] Print the [revised combined NFC plate](NFC_GRAVITY_REVISION.md) using the verified Frostbite setup. After cooling, remove brim and loose flash. Inspect both tapered mouths, reinforced walls, continuous slide tongues, symbol and seating pads.
 - [ ] Start the slide square and release it once both grooves engage. Check that it seats without forcing, that both stops bear and the top sits flush. Compare play and stiffness with the previous pair. Lift using the finger recess without tools. Cycle about 50 times and inspect for rail spread, splitting, whitening, gouging, binding or permanent set. Evaluate gravity retention with the housing upright in its normal operating orientation.
 - [ ] Once the owner approves the coupons, repeat on the full-length revised pair and confirm straightness, lift space, the scan wall, seated height and freedom from wire pinch. The shortened coupons include the entry and bottom-seat geometry.
