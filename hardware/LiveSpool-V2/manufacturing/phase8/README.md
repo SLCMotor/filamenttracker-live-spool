@@ -1,20 +1,18 @@
 # Phase 8 prototype manufacturing package
 
-Print the [full-size Revision 4 NFC housing and rear slide](NFC_FULL_REV4.md) next. The [Revision 3 manufacturing record](NFC_FULL_REV3.md) includes the earlier approval history.
+Print the [integrated fit coupons](INTEGRATED_FIT.md) next. The owner approved the full-size Revision 4 NFC pair mechanically. Reuse the existing NFC prints for the mating-interface test.
 
 [Print inventory](PRINT_INVENTORY.md) · [Assembly instructions](ASSEMBLY.md) · [Physical validation checklist](PHYSICAL_VALIDATION.md) · [Result worksheet](TEST_RECORD.md)
 
 ## Build order
 
-| Stage | Print or test | Before moving on |
+| Order | Print or test | Before moving on |
 | --- | --- | --- |
-| 01 · NFC fit | Upright structural housing and approved 2.00 mm gravity slide in Matte Black PETG. | Check retaining lip and cross-rail stiffness, extrusion finish, original sliding feel, seating and tool-free removal. Record the retest for owner review. |
-| 02 · Display fit | Operator-left lower case-corner coupon and actual LD bridge. | Verify the glass edge, bezel reveal, post alignment, ledge seating, driver access and safe screw engagement on the physical hardware. The passing LD bridge is the fourth production bridge. |
-| 03 · NFC module | [Full-size Revision 4 housing and rear slide](NFC_FULL_REV4.md). | Verify the real PN532 hole pattern, screw-head clearance, harness exit, full-length slide and bottom stop. Bench-check the NFC air-gap stack before closing the case. |
-| 04 · Weighing | Stationary load-cell frame and universal cradle. | Dry-fit the load-cell fastener stack and check both spool profiles on the unpowered cradle. Use a sacrificial dummy for stop seating before touching the real load cell. |
-| 05 · Main enclosure | One-piece Phase 7 case with a 10 mm outer brim. | Check the fitted display, load-frame, reader and rear power interfaces while the underside is still open. |
-| 06 · Service and electronics | Bottom cover, GPIO carrier, ADC cassette and latch, two grip jaws, port liner and LU/RD/RU display bridges. | Confirm cable slack, clearance to the moving assembly, tool access and ventilation. Recover the passing LD bridge from stage 02. |
-| 07 · Assembly and tests | Assemble and follow the physical checklist. | Record results and available evidence for owner review before Phase 9. |
+| 1 | Integrated display corner and matching short bezel. | Check direct rear screw engagement, glass clearance and flush trim. |
+| 2 | Integrated fixed-cell seat coupon. | Dry-fit the load cell, M4 pair and driver from underneath. |
+| 3 | Rear shelf coupon with the mechanically approved full-size NFC Revision 4 pair. | Verify the two mounts, bearing shoe and harness route. |
+| 4 | Separately held enclosure and structural bottom plate, followed by final cradle and trim. | Wait for coupon approval and dry-fit the assembled electronics and both spool sizes. |
+| 5 | Full assembly with structural plate, direct ADC bosses and existing strain relief. | Complete weighing isolation, cooling, electrical tests and owner review. |
 
 ## Common X2D setup
 

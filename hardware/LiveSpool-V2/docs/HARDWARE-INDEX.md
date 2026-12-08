@@ -83,3 +83,15 @@ Local folder `Historical/`. Use superseded GPIO images for historical identifica
 - `7inch-D_Size.pdf` in the workspace library was the old name of `Current/ELECROW 7 Inch Touchscreen Monitor - Specs.pdf`. The two 473,657-byte files matched byte for byte. SHA-256 `919aaea964e2fcb347a7eb6e42b4a872c00c66fef54adca1b76de5d6fd631062`. The library uses the descriptive filename. The earlier local vendor-folder staging copy remains available to the Phase 3 validation script.
 - The 31 PNGs have distinct file hashes and decoded pixel content. The front/back views, dimensions, pin layouts, product photos and wiring illustrations in the same component group provide different evidence.
 - The earlier T-Scale 3MF and six STLs are maintained separately in their existing local locations. [T-Scale sources and usage terms](REFERENCE_SOURCES.md#local-review-files)
+
+
+## Mechanical reference meshes used for Phase 8 integration
+
+| Local reference | Actual extracted geometry and project use |
+| --- | --- |
+| Original 7-inch T-Scale and six corresponding original STLs | Body 197.00 × 203.60 × 113.60 mm, 35° receiver. The base has a 3 mm plate and an integrated 22 mm-high fixed support with two Ø5.20 mm passages at 15 mm pitch. Use its architecture. The V2 load cell keeps its own measured 10 mm M4 pitch. [Reference-geometry report](REFERENCE_GEOMETRY.md) |
+| `LiveSpool-V1/LiveSpool_3mf.3mf` and `LiveSpool_stl.stl` | Owner's working geometry. The 3MF's native `display_holder` sections show four Ø2.50 mm bores at 154.90 × 92.00 mm through 5.00 mm nominal tab stock. The opening is 164.90 × 103.00 mm on a representative seat section. The bore midpoint is 0.50 mm below that opening center. The `display_cover` face aperture is 154.68 × 87.02 mm and its outer bounds are 174.68 × 112.02 mm in face axes. The V2 bezel adapts these dimensions to the V2 USB passage and fascia. |
+| `LiveSpool-V1/assembly.png` and `print_plates.png` | Local assembly and plate views. These files were present as PNGs. The owner described the views as WebP. Original local filenames were retained. |
+| `4538 NAU7802 Rev B.step` and `4538 NAU7802 Rev C.step` | Both local solid references show a 25.40 × 22.86 mm PCB with four Ø2.50 mm holes, each axis 2.54 mm in from the nearest edges. The resulting pitch is 20.32 × 17.78 mm. The physical terminal and wired envelope still require a dry fit. |
+
+The supplied assets and extracted geometry remain local. Integration uses native FreeCAD features based on the verified datums. [Phase 8 integration notes](../manufacturing/phase8/INTEGRATED_FIT.md)

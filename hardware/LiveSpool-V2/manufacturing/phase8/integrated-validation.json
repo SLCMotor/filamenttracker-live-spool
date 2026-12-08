@@ -1,0 +1,507 @@
+{
+  "cad_sha256": "fa7cf1835cc1670e22cad30e5beecad272b7cd1ea9042116e3b8ea9480870e70",
+  "source_checkpoint": "63b82130fc58e326ceda80a36454e6561ae37b14",
+  "assembly_clearance": {
+    "case / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "case / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 2.0
+    },
+    "bottom / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 11.5
+    },
+    "case / bezel": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "case / NFC": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "case / NFC slide": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 7.552
+    },
+    "cradle / NFC": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 7.079
+    },
+    "cradle / NFC slide": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 19.516
+    },
+    "glass / bezel": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.35
+    },
+    "active touchscreen / bezel": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.235
+    },
+    "display insertion / MeasuredGlass": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "display insertion / MeasuredFrame": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "display insertion / MeasuredPi": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "display insertion / MeasuredPost1": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "display insertion / MeasuredPost2": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "display insertion / MeasuredPost3": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "display insertion / MeasuredPost4": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "display insertion / MeasuredUSBSide": {
+      "maximum_overlap_mm3": 0.0
+    },
+    "driver 1 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "display screw 1": {
+      "axis_error_mm": 0.0,
+      "case_post_contact_mm2": 15.205
+    },
+    "driver 2 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "display screw 2": {
+      "axis_error_mm": 0.0,
+      "case_post_contact_mm2": 15.205
+    },
+    "driver 3 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "display screw 3": {
+      "axis_error_mm": 0.0,
+      "case_post_contact_mm2": 15.205
+    },
+    "driver 4 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "display screw 4": {
+      "axis_error_mm": 0.0,
+      "case_post_contact_mm2": 15.205
+    },
+    "MeasuredPi / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 13.171
+    },
+    "MeasuredPi / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 7.554
+    },
+    "MeasuredPi / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 1.046
+    },
+    "InterboardAir / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 51.536
+    },
+    "InterboardAir / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 15.167
+    },
+    "InterboardAir / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 29.759
+    },
+    "Power70 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 36.096
+    },
+    "Power70 / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 4.213
+    },
+    "Power70 / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 24.136
+    },
+    "Power75 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 41.788
+    },
+    "Power75 / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.118
+    },
+    "Power75 / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 25.889
+    },
+    "MeasuredUSBSide / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.955
+    },
+    "MeasuredUSBSide / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 40.559
+    },
+    "MeasuredUSBSide / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 51.226
+    },
+    "DirectGPIO68 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 29.365
+    },
+    "DirectGPIO68 / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 5.659
+    },
+    "DirectGPIO68 / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 10.634
+    },
+    "FallbackGPIO / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 8.196
+    },
+    "FallbackGPIO / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 1.67
+    },
+    "FallbackGPIO / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 8.017
+    },
+    "FallbackRibbon79 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 27.252
+    },
+    "FallbackRibbon79 / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 5.803
+    },
+    "FallbackRibbon79 / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 10.203
+    },
+    "LocalGPIO85 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 35.112
+    },
+    "LocalGPIO85 / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 1.771
+    },
+    "LocalGPIO85 / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 21.459
+    },
+    "IntegratedADCPCB / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 4.592
+    },
+    "IntegratedADCPCB / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "IntegratedADCPCB / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 31.911
+    },
+    "IntegratedADCSolder / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 8.918
+    },
+    "IntegratedADCSolder / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.16
+    },
+    "IntegratedADCSolder / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 36.86
+    },
+    "IntegratedADCConnectors / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 3.63
+    },
+    "IntegratedADCConnectors / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 1.57
+    },
+    "IntegratedADCConnectors / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 24.124
+    },
+    "MeasuredBar / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 15.8
+    },
+    "MeasuredBar / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "MeasuredBar / cradle": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.0
+    },
+    "PowerUpperJaw / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 6.047
+    },
+    "PowerLowerJaw / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 3.092
+    },
+    "PowerPortLiner / bottom": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 2.01
+    },
+    "bezel seat contact_mm2": 2506.544,
+    "fixed cell contact_mm2": 221.991,
+    "case-to-bottom bearing_mm2": 729.703,
+    "NFC shoe contact_mm2": 605.124,
+    "NFC tool 1 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 2.053
+    },
+    "NFC tool 1 / bottom": {
+      "overlap_mm3": 110.39904,
+      "gap_mm": 0.0
+    },
+    "NFC tool 2 / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 2.053
+    },
+    "NFC tool 2 / bottom": {
+      "overlap_mm3": 110.39904,
+      "gap_mm": 0.0
+    },
+    "NFC harness / case": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 0.5
+    },
+    "NFC harness / plate": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 29.411
+    },
+    "MaximumSpool / NFC": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 1.5
+    },
+    "MaximumSpool / guide fill": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 1.084
+    },
+    "MinimumSpool / NFC": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 1.5
+    },
+    "MinimumSpool / guide fill": {
+      "overlap_mm3": 0.0,
+      "gap_mm": 32.541
+    }
+  },
+  "meshes": {
+    "01-display-mount-corner": {
+      "stl_sha256": "5af1227dced0f79d49fc06bab2397629f525e6168a07af2d7948db02cd0216e8",
+      "step_sha256": "e758a445bfadd33ab3f9eb329b436bc0eae295a807dd01872ee370cf5941341e",
+      "facets": 906,
+      "bounds_mm": [
+        34.5,
+        43.0,
+        51.0
+      ]
+    },
+    "02-display-bezel-corner": {
+      "stl_sha256": "3db10a349354565e05daa0a9a6f34b0cb1ed31f86857c5d4a6b3459b9a1dcbf0",
+      "step_sha256": "735853535932307aa5a9bd5bc5d1bb11a7def2e7de32dde03300537042a08f4c",
+      "facets": 160,
+      "bounds_mm": [
+        27.25,
+        30.733,
+        1.2
+      ]
+    },
+    "03-fixed-load-cell-seat": {
+      "stl_sha256": "6624886597129e0705ae534860cb3b77e6a1e80de252bdcc5b0cb53b3fe53b64",
+      "step_sha256": "d37fdd3ef138676530315ecb44fdd7ed1b6cddbcfefac6c28dd20c2db46529df",
+      "facets": 1180,
+      "bounds_mm": [
+        52.0,
+        30.0,
+        16.5
+      ]
+    },
+    "04-nfc-mating-interface": {
+      "stl_sha256": "85d906be2fd82245733d117ce92576a00374cfe2bdc55dbf0a83bbc4bde0c461",
+      "step_sha256": "6ffd561d4410a647a1a1d03bb72454c18b25c2ea9615dca666c88c0796983029",
+      "facets": 1680,
+      "bounds_mm": [
+        66.0,
+        13.7,
+        15.0
+      ]
+    },
+    "90-HOLD-main-enclosure": {
+      "stl_sha256": "7077923d6e445a165e1297049df6d9c6d57fd27382ff5c2975115910070562ac",
+      "step_sha256": "d34467b73cc22d855d4e1161f61029e194e7d99aecfbfd4ba36b5ce7486a24a8",
+      "facets": 14990,
+      "bounds_mm": [
+        197.0,
+        203.6,
+        98.114
+      ]
+    },
+    "91-HOLD-structural-bottom-plate": {
+      "stl_sha256": "7397a91f7b298c9f89a429335ecdf3813595e0a63a9676ea55014edf03f34abc",
+      "step_sha256": "f5173e7b706cf04a1833779e429f261ee816d12828cb1e23326da362cb68ea16",
+      "facets": 21764,
+      "bounds_mm": [
+        190.56,
+        197.16,
+        16.5
+      ]
+    },
+    "92-HOLD-cradle": {
+      "stl_sha256": "ce59c21382e74ee1cebe84d37b5180cec3c1e2898e36710b414035a3f7ff45d0",
+      "step_sha256": "4f282fd7e23731c85fdcd51c595763adda0ad43c3a63d70409a532001b54686a",
+      "facets": 4548,
+      "bounds_mm": [
+        150.0,
+        78.0,
+        50.5
+      ]
+    },
+    "93-HOLD-front-bezel": {
+      "stl_sha256": "efe89a36afa4eb8118f8875d93c435bcf5ea4f9a80ad9b0e1cb8be90c5302c71",
+      "step_sha256": "888dbbba2c32fd34d477bad706e54524e4f004426ad0c80f704a40d957d090a2",
+      "facets": 576,
+      "bounds_mm": [
+        182.5,
+        108.5,
+        1.2
+      ]
+    }
+  },
+  "editable_projects": {
+    "00-print-first-integration-fit-tests": {
+      "parts": [
+        "01-display-mount-corner",
+        "02-display-bezel-corner",
+        "03-fixed-load-cell-seat",
+        "04-nfc-mating-interface"
+      ],
+      "sha256": "f084f8e5092ea2267706c79f31afc9e13b40dfd534c49d728423344adeada1bb",
+      "build_boxes_xyz_mm": [
+        [
+          45.0,
+          59.821,
+          0.0,
+          79.5,
+          102.821,
+          51.0
+        ],
+        [
+          100.0,
+          55.0,
+          0.0,
+          127.25,
+          85.733,
+          1.2
+        ],
+        [
+          48.0,
+          124.0,
+          0.0,
+          100.0,
+          154.0,
+          16.5
+        ],
+        [
+          133.0,
+          124.0,
+          0.0,
+          199.0,
+          137.7,
+          15.0
+        ]
+      ],
+      "estimated_seconds": 6037,
+      "estimated_grams": 31.28
+    },
+    "90-HOLD-main-enclosure": {
+      "parts": [
+        "90-HOLD-main-enclosure"
+      ],
+      "sha256": "d4f34f9adbdd7f071a116cce15ec3bffc5620208fa283a6664a8cd7a33e3c09b",
+      "build_boxes_xyz_mm": [
+        [
+          36.45,
+          29.5,
+          0.0,
+          240.05,
+          226.5,
+          98.114
+        ]
+      ]
+    },
+    "91-HOLD-structural-bottom-plate": {
+      "parts": [
+        "91-HOLD-structural-bottom-plate"
+      ],
+      "sha256": "eaa1f06dbb127ae7e5c45dae69f1a052602a130f352fa1695ceb8af5fa2b1833",
+      "build_boxes_xyz_mm": [
+        [
+          42.97,
+          29.42,
+          -0.0,
+          233.53,
+          226.58,
+          16.5
+        ]
+      ]
+    },
+    "92-HOLD-cradle": {
+      "parts": [
+        "92-HOLD-cradle"
+      ],
+      "sha256": "d38edc7e7c01bdef15dc9757c5d6955c362d479a445eedb7eefe9bbc95c61251",
+      "build_boxes_xyz_mm": [
+        [
+          63.25,
+          89.0,
+          0.0,
+          213.25,
+          167.0,
+          50.5
+        ]
+      ]
+    },
+    "93-HOLD-front-bezel": {
+      "parts": [
+        "93-HOLD-front-bezel"
+      ],
+      "sha256": "e61c1d21d60cfd4dfb6b60b9951eeec87ca50e87d0f8ffce84ee77df7a4b468a",
+      "build_boxes_xyz_mm": [
+        [
+          47.0,
+          73.75,
+          0.0,
+          229.5,
+          182.25,
+          1.2
+        ]
+      ]
+    }
+  }
+}

@@ -17,6 +17,21 @@ Copy this worksheet into the local prototype working folder and fill it in after
 | Display and SSD identifiers, ambient, intended shelf clearance | |
 | Conditions needed for the next stage | |
 
+## Integrated Phase 8 fit candidate
+
+| Check | Record actual result and evidence | Status |
+| --- | --- | --- |
+| Approved NFC pair at checkpoint 63b8213 | Both PN532 holes align, taper holds when inverted, connector freely passes, appearance and print quality accepted at 15% gyroid. | Approved mechanically |
+| Integrated NFC shelf | Trial the approved housing on both M4 axes and the bearing shoe, route the harness, and check 60 mm upward service clearance in the assembly. | Pending |
+| Direct display corner and trim | Check insertion along the display normal, one direct screw, post alignment, actual screw reach, trim flushness and clearance from glass. Repeat all four mounts in the full part. | Pending |
+| Fixed load-cell bottom coupon | Check both 10 mm pitch M4 positions, seating, under-head stack, screwdriver access and screw reach. | Pending |
+| Existing cradle seating | Both 250 g and 1 kg spool seating profiles passed the owner's test. Inspect the 1.50 mm guide gap fill on the next full print. | Approved profile, fill pending |
+| Structural plate and load isolation | Verify feet, flatness, screw engagement, deflection, overload-stop settings and no moving contact. Low-strength fit prints did not establish load capacity or weighing accuracy. | Pending |
+| NAU7802 and GPIO | Confirm Rev B-style ADC holes and underside solder. Verify the 16 mm header stack and both wiring paths without fan or cradle interference. | Pending |
+| NFC read/write | Log representative tag reads and verified writes at the fitted clearance for each supported spool. | Pending |
+
+Print and test in the order given in the [integration guide](INTEGRATED_FIT.md).
+
 ## NFC full-size Revision 4
 
 The owner approved the full-size Revision 3 structure, smooth slide and gravity retention. They reported rough upright supported surfaces, an uneven bottom, a restricted connector opening and slightly misaligned PCB mounts. The next print uses the [refined full-size Revision 4 plate](NFC_FULL_REV4.md) with a 19.40 mm housing and one lower wiring opening.

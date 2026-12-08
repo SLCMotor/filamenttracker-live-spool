@@ -1,5 +1,7 @@
 # Phase 8 assembly instructions
 
+For the current prototype, follow the [integrated assembly and fit guide](INTEGRATED_FIT.md). The earlier assembly procedure below records the separate bridge, frame and carrier design.
+
 Use the passing coupons, exact Phase 7 parts and existing hardware. Set the display on a padded fixture whenever the enclosure is open. Disconnect power before unplugging boards, moving the wiring or replacing mechanical components.
 
 For the [full-size Revision 4 NFC pair](NFC_FULL_REV4.md), lower the rear slide squarely to the bottom seat. Lift it through the finger recess for service.
