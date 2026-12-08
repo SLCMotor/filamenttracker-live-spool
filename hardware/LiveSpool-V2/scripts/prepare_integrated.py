@@ -141,24 +141,24 @@ def validate(doc):
     return interfaces
 
 
-def mesh_files(doc):
-    OUT.mkdir(parents=True,exist_ok=True)
-    STEP.mkdir(parents=True,exist_ok=True)
+def mesh_files(doc, *, out=OUT, step_dir=STEP, parts_map=PARTS):
+    out.mkdir(parents=True,exist_ok=True)
+    step_dir.mkdir(parents=True,exist_ok=True)
     result={}
-    for name,(source,angle,clip) in PARTS.items():
+    for name,(source,angle,clip) in parts_map.items():
         shape=world(doc.getObject(source))
         if clip:
             x,y,z,w,l,h=clip
             shape=shape.common(Part.makeBox(w,l,h,V(x,y,z))).removeSplitter()
         valid(shape,name)
-        step=STEP/f"{name}.step"
+        step=step_dir/f"{name}.step"
         shape.exportStep(str(step))
         reopened=valid(Part.read(str(step)),name)
         assert abs(shape.Volume-reopened.Volume)<.05
         shape.rotate(V(),V(1,0,0),angle)
         bb=shape.BoundBox
         shape.translate(V(-bb.XMin,-bb.YMin,-bb.ZMin))
-        path=OUT/f"{name}.stl"
+        path=out/f"{name}.stl"
         mesh=write_mesh(shape,path)
         bb=mesh.BoundBox
         result[name]={"stl_sha256":sha(path),"step_sha256":sha(step),"facets":mesh.CountFacets,
@@ -167,15 +167,16 @@ def mesh_files(doc):
     return result
 
 
-def projects():
-    data=json.loads(REPORT.read_text(encoding="utf-8"))
-    assert data["cad_sha256"]==sha(ASSEMBLY)
+def projects(*, out=OUT, assembly=ASSEMBLY, report=REPORT, parts_map=PARTS,
+             fit_name="00-print-first-integration-fit-tests", fit_count=4, fit_slice=True):
+    data=json.loads(report.read_text(encoding="utf-8"))
+    assert data["cad_sha256"]==sha(assembly)
     machine=inherited("machine",PLAN["printer"])
     left,_=bed_extents(machine)
-    all_names=list(PARTS)
+    all_names=list(parts_map)
     selections={
-        "00-print-first-integration-fit-tests": all_names[:4],
-        **{name:[name] for name in all_names[4:]},
+        fit_name: all_names[:fit_count],
+        **{name:[name] for name in all_names[fit_count:]},
     }
     for name,parts in selections.items():
         large=name.startswith(("90","91"))
@@ -187,7 +188,7 @@ def projects():
             editable=scratch/"editable.3mf"
             if len(parts)>1:
                 positions=((45,55),(100,55),(48,124),(133,124))
-                objects=[{"path":str(OUT/f"{part}.stl"),"count":1,"filaments":[1],
+                objects=[{"path":str(out/f"{part}.stl"),"count":1,"filaments":[1],
                           "pos_x":[x],"pos_y":[y],"pos_z":[0]}
                          for part,(x,y) in zip(parts,positions)]
                 plate={"plate_name":"Phase 8 integration fit tests","need_arrange":False,"objects":objects}
@@ -196,7 +197,7 @@ def projects():
                 options[options.index("--arrange")+1]="0"
                 source=["--load-assemble-list",str(layout)]
             else:
-                source=[str(OUT/f"{parts[0]}.stl")]
+                source=[str(out/f"{parts[0]}.stl")]
             invoke([*options,"--export-3mf",str(editable),*source],scratch)
             retain_project_overrides(editable,recipe)
             with ZipFile(editable) as package:
@@ -223,7 +224,7 @@ def projects():
                     assert abs(bb[2])<.03 and min(margins(bb,left,recipe["brim"]))>0,(name,bb)
                     build_boxes.append(fmt(bb))
             project={"parts":parts,"sha256":sha(editable),"build_boxes_xyz_mm":build_boxes}
-            if len(parts)>1:
+            if len(parts)>1 and fit_slice:
                 sliced=scratch/"offline-checked.3mf"
                 invoke([*options,"--slice","0","--export-3mf",str(sliced),*source],scratch)
                 with ZipFile(sliced) as package:
@@ -233,11 +234,11 @@ def projects():
                     objects=plate.findall("object")
                     assert len(objects)==len(parts) and all(o.get("skipped")=="false" for o in objects)
                     project.update(estimated_seconds=int(facts["prediction"]),estimated_grams=float(facts["weight"]))
-            target=OUT/f"{name}.3mf"
+            target=out/f"{name}.3mf"
             target.write_bytes(editable.read_bytes())
             data.setdefault("editable_projects",{})[name]=project
             print("Editable X2D",name,project,flush=True)
-    REPORT.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
+    report.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
 
 
 def main():

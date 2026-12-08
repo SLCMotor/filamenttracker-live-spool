@@ -1,6 +1,6 @@
 # Phase 8 prototype manufacturing package
 
-Print the [integrated fit coupons](INTEGRATED_FIT.md) next. The owner approved the full-size Revision 4 NFC pair mechanically. Reuse the existing NFC prints for the mating-interface test.
+Print the [final mechanical bezel-retention coupons](FINAL_MECHANICAL_FIT.md) next. The previous integrated display mount, cradle and NFC shelf passed the owner's fit review.
 
 [Print inventory](PRINT_INVENTORY.md) · [Assembly instructions](ASSEMBLY.md) · [Physical validation checklist](PHYSICAL_VALIDATION.md) · [Result worksheet](TEST_RECORD.md)
 
@@ -8,11 +8,10 @@ Print the [integrated fit coupons](INTEGRATED_FIT.md) next. The owner approved t
 
 | Order | Print or test | Before moving on |
 | --- | --- | --- |
-| 1 | Integrated display corner and matching short bezel. | Check direct rear screw engagement, glass clearance and flush trim. |
-| 2 | Integrated fixed-cell seat coupon. | Dry-fit the load cell, M4 pair and driver from underneath. |
-| 3 | Rear shelf coupon with the mechanically approved full-size NFC Revision 4 pair. | Verify the two mounts, bearing shoe and harness route. |
-| 4 | Separately held enclosure and structural bottom plate, followed by final cradle and trim. | Wait for coupon approval and dry-fit the assembled electronics and both spool sizes. |
-| 5 | Full assembly with structural plate, direct ADC bosses and existing strain relief. | Complete weighing isolation, cooling, electrical tests and owner review. |
+| 1 | Final body and bezel retention corners. | Check flushness, glass clearance, holding friction and hand removal. |
+| 2 | Full-size enclosure and structural bottom plate on separate HOLD projects. | Wait for coupon approval, then verify attachment, electronics and screw reach. |
+| 3 | Approved cradle and NFC parts in the full-size assembly. | Check both spool sizes, the real connector in the enlarged passage, stop travel and weighing isolation. |
+| 4 | Full assembly and electronics. | Record load, accuracy, cooling and NFC read/write results for owner review before Phase 9. |
 
 ## Common X2D setup
 

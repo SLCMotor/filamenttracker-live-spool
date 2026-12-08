@@ -1,5 +1,7 @@
 # Phase 8 mechanical integration
 
+For the current prototype, follow the [final mechanical fit package](FINAL_MECHANICAL_FIT.md). This page records the previous integrated checkpoint.
+
 Use this package for dimensional and assembly fit tests. The production-intent enclosure and structural bottom plate are on separate projects marked **HOLD** pending owner acceptance. The assembly includes the approved NFC housing and cover from `63b8213`. Keep using the existing NFC print files. The integrated design retires eight printed pieces. These are the four display bridges, stationary frame, GPIO carrier, ADC cassette and its latch. The new cosmetic bezel adds one separate piece.
 
 ## What the owner physically established

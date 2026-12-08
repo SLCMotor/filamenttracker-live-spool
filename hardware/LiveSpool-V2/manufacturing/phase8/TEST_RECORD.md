@@ -17,6 +17,20 @@ Copy this worksheet into the local prototype working folder and fill it in after
 | Display and SSD identifiers, ambient, intended shelf clearance | |
 | Conditions needed for the next stage | |
 
+## Final mechanical fit
+
+| Item | Owner result or next acceptance check | Status |
+| --- | --- | --- |
+| Direct display mounts | Actual factory hole lined up with the printed corner. The isolated coupon wall broke and made the bezel appear proud. Post positions, depth and screen angle stay fixed. | Alignment approved |
+| NFC rear shelf | Existing shoe seats and both holes align. Trial the real connector through the enlarged case and confirm tool access, wire slack and cover service. | Shelf approved, passage retest pending |
+| Load cell and cradle | Integrated mount with underside M4 screws approved in principle. Both spool sizes seated successfully. Verify load-cell screw reach and structural behavior in the full-size print. | Cradle approved, full-load tests pending |
+| 3 mm bezel and friction ribs | Trial the small coupon for flush fit, gentle retention, removal, strip condition and glass clearance. | Pending |
+| Body and plate | Inspect direct bearing at the feet, new M2.6 closure screws, foot support and recessed heads with the assembled case. | Pending |
+| Load isolation and stops | Measure safe stop travel, verify jam-nut lock and desk clearance, then run repeatability and accuracy tests. | Pending |
+| Electronics and cooling | Confirm actual ADC, GPIO and wired adapter fit, ventilation, NFC read and verified write. | Pending |
+
+See the [final mechanical fit guide](FINAL_MECHANICAL_FIT.md) for the print order and fastener assumptions.
+
 ## Integrated Phase 8 fit candidate
 
 | Check | Record actual result and evidence | Status |

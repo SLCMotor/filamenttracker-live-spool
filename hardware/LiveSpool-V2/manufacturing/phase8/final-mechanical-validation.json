@@ -1,0 +1,275 @@
+{
+  "cad_sha256": "4f254a81309048eb18e2ea35c893eafd59ea1d0ca1a0e8b83c2bfdba267d49ff",
+  "source_checkpoint": "ce776ac9c4a1f012919a021de7e139c707b9ceb9",
+  "cad_checks": {
+    "case_to_plate": 0.0,
+    "case_to_cradle": 2.0,
+    "plate_to_cradle": 11.5,
+    "case_to_nfc": 0.0,
+    "nfc_to_cradle": 7.079,
+    "load_cell_to_plate": 0.0,
+    "load_cell_to_case": 15.8,
+    "bezel_to_glass": 0.35,
+    "case_plate_bearing_mm2": 1419.278,
+    "fixed_cell_bearing_mm2": 221.991,
+    "nfc_mating_area_mm2": 605.124,
+    "bezel_seat_contact_mm2": 2506.544,
+    "active_mask_to_bezel": 0.235,
+    "trim body along removal 0": 0.0,
+    "trim body along removal 0.25": 0.2,
+    "trim body along removal 0.5": 0.2,
+    "trim body along removal 1": 0.2,
+    "trim body along removal 2": 0.2,
+    "trim body along removal 3": 0.2,
+    "trim body along removal 4": 1.02,
+    "bezel_interference_during_lift_mm3": [
+      0.16454,
+      0.16454,
+      0.16454,
+      0.16454,
+      0.01874,
+      0.0,
+      0.0
+    ],
+    "plate_skin_mm": 4.0,
+    "bezel_thickness_mm": 3.0,
+    "rib_bulge_mm": 0.28,
+    "rib_seated_interference_mm": 0.08,
+    "display sweep MeasuredGlass": 0.376,
+    "display sweep MeasuredFrame": 0.376,
+    "display sweep MeasuredPi": 12.5,
+    "display sweep MeasuredUSBSide": 0.94,
+    "display sweep MeasuredPost1": 0.0,
+    "display sweep MeasuredPost2": 0.0,
+    "display sweep MeasuredPost3": 0.0,
+    "display sweep MeasuredPost4": 0.0,
+    "display screwdriver 1": 0.0,
+    "display screwdriver 2": 0.0,
+    "display screwdriver 3": 0.0,
+    "display screwdriver 4": 0.0,
+    "case NFC clear rectangle": 0.0,
+    "connector sweep through case": 0.45,
+    "connector sweep through NFC shoe": 0.45,
+    "NFC driver 1 with base off": 2.053,
+    "NFC driver 2 with base off": 2.053,
+    "NFC slide lift 0": 7.552,
+    "NFC slide lift 1": 8.426,
+    "NFC slide lift 4": 11.048,
+    "NFC slide lift 10": 16.293,
+    "NFC slide lift 40": 44.785,
+    "NFC slide lift 60": 64.542,
+    "MaximumSpool to NFC": 1.5,
+    "MinimumSpool to NFC": 1.5,
+    "IntegratedADCPCB / base": 0.0,
+    "IntegratedADCPCB / case": 4.685,
+    "IntegratedADCSolder / base": 0.16,
+    "IntegratedADCSolder / case": 9.737,
+    "IntegratedADCConnectors / base": 1.57,
+    "IntegratedADCConnectors / case": 3.73,
+    "Power70 / base": 3.813,
+    "Power70 / case": 35.849,
+    "MeasuredPi / base": 7.154,
+    "MeasuredPi / case": 13.171,
+    "InterboardAir / base": 14.767,
+    "InterboardAir / case": 51.536,
+    "DirectGPIO68 / base": 5.659,
+    "DirectGPIO68 / case": 28.97,
+    "FallbackGPIO / base": 1.67,
+    "FallbackGPIO / case": 8.225,
+    "FallbackRibbon79 / base": 5.803,
+    "FallbackRibbon79 / case": 27.252,
+    "LocalGPIO85 / base": 1.771,
+    "LocalGPIO85 / case": 35.112,
+    "PowerLowerJaw / base": 4.0,
+    "PowerUpperJaw / base": 7.0,
+    "PowerPortLiner / base": 1.61,
+    "Power75 provisional reserve / base": 0.118,
+    "body_screw_mm": {
+      "plate_grip": 1.8,
+      "entry_with_tip": 8.2,
+      "tip_reserve": 0.6
+    },
+    "body screw cap and driver 1": 0.0,
+    "body clearance shank 1": 0.2,
+    "body pilot core 1": 0.025,
+    "body screw cap and driver 2": 0.0,
+    "body clearance shank 2": 0.2,
+    "body pilot core 2": 0.025,
+    "body screw cap and driver 3": 0.0,
+    "body clearance shank 3": 0.2,
+    "body pilot core 3": 0.025,
+    "body screw cap and driver 4": 0.0,
+    "body clearance shank 4": 0.2,
+    "body pilot core 4": 0.025,
+    "load_cell_screw_mm": {
+      "grip": 12.0,
+      "entry": 4.0,
+      "reserve_to_modeled_5mm_bottom": 1
+    },
+    "load bolt cap and driver 1": 0.0,
+    "load bolt shaft 1 through plate": 0.25,
+    "load bolt cap and driver 2": 0.0,
+    "load bolt shaft 2 through plate": 0.25,
+    "overload shaft L through base": 0.25,
+    "illustrative stop gap L": 2.2,
+    "open overload nut tool L": 0.0,
+    "overload shaft R through base": 0.25,
+    "illustrative stop gap R": 2.2,
+    "open overload nut tool R": 0.0,
+    "overload_trial_status": "Uncommissioned. Derive safe adjustment from measured actual travel."
+  },
+  "meshes": {
+    "01-body-bezel-retention-corner": {
+      "stl_sha256": "4a06f838b79d1d8ac4ed04ec3aeba3332d0ac9430eee397a6a502c91d1608363",
+      "step_sha256": "89c5e2b86c469d05e46626c949bd78242e1d709561230c0299370da4af1d00de",
+      "facets": 1594,
+      "bounds_mm": [
+        30.5,
+        32.0,
+        51.0
+      ]
+    },
+    "02-bezel-retention-corner": {
+      "stl_sha256": "f32f3a01fc36e4e92d576ae5a251e4f5b5e354d4df2b0dc9e35d21f77c88433f",
+      "step_sha256": "317de453f06c3d702a28b19d31c4d9e20b3d052643e7d77c153fb41c2bcfb086",
+      "facets": 586,
+      "bounds_mm": [
+        26.53,
+        31.948,
+        3.0
+      ]
+    },
+    "90-HOLD-main-enclosure": {
+      "stl_sha256": "761b72bbe4e011928dabebb07d568e1df02115cb4ad12b6e5c50cbbcf446214c",
+      "step_sha256": "729dc5fcca3d607761f3d6e72845e137f355e3a7311c211734adc9fa35bc5bc7",
+      "facets": 11694,
+      "bounds_mm": [
+        197.0,
+        203.6,
+        98.14
+      ]
+    },
+    "91-HOLD-structural-bottom-plate": {
+      "stl_sha256": "0bba154ddd1bf0c8b6fa0a4710a702883bc72044d0aa1ba2e224c520be0c94d7",
+      "step_sha256": "b88dbf7919b60dca75f44dc239196c2828dcb3dac62f8ed6b1b5d4f7d4d32031",
+      "facets": 21628,
+      "bounds_mm": [
+        190.56,
+        197.16,
+        16.5
+      ]
+    },
+    "93-HOLD-front-bezel": {
+      "stl_sha256": "1ec7abe0ddb2852dc0888a8882f3f2c4d050b1f26ff134ef956717531e731b64",
+      "step_sha256": "c4059a9566dd87e97ee0366c9303afd3b5182a039084aada240350703624cbab",
+      "facets": 2284,
+      "bounds_mm": [
+        183.06,
+        108.5,
+        3.0
+      ]
+    },
+    "92-HOLD-cradle": {
+      "stl_sha256": "ce59c21382e74ee1cebe84d37b5180cec3c1e2898e36710b414035a3f7ff45d0",
+      "step_sha256": "4f282fd7e23731c85fdcd51c595763adda0ad43c3a63d70409a532001b54686a",
+      "facets": 4548,
+      "bounds_mm": [
+        150.0,
+        78.0,
+        50.5
+      ]
+    }
+  },
+  "editable_projects": {
+    "00-print-first-bezel-retention-x2d": {
+      "parts": [
+        "01-body-bezel-retention-corner",
+        "02-bezel-retention-corner"
+      ],
+      "sha256": "73d53148cc4c5a365f37aedff86826ddeaa4bd15eb98aa309025b6ee0b42c37f",
+      "build_boxes_xyz_mm": [
+        [
+          45.0,
+          55.0,
+          0.0,
+          75.5,
+          87.0,
+          51.0
+        ],
+        [
+          100.0,
+          55.0,
+          0.0,
+          126.53,
+          86.948,
+          3.0
+        ]
+      ]
+    },
+    "90-HOLD-main-enclosure": {
+      "parts": [
+        "90-HOLD-main-enclosure"
+      ],
+      "sha256": "eab8ac2f57c07f18304cf811252d5c80e158b230b0e42f5ecf4e9b2d3d0da94e",
+      "build_boxes_xyz_mm": [
+        [
+          36.45,
+          29.5,
+          0.0,
+          240.05,
+          226.5,
+          98.14
+        ]
+      ]
+    },
+    "91-HOLD-structural-bottom-plate": {
+      "parts": [
+        "91-HOLD-structural-bottom-plate"
+      ],
+      "sha256": "abf1e9b168d1444d181e5dcad81db048e597f10c911daf764113031aaab8531d",
+      "build_boxes_xyz_mm": [
+        [
+          42.97,
+          29.42,
+          -0.0,
+          233.53,
+          226.58,
+          16.5
+        ]
+      ]
+    },
+    "93-HOLD-front-bezel": {
+      "parts": [
+        "93-HOLD-front-bezel"
+      ],
+      "sha256": "b5a855eacb7dc3b7ef1c8d45e0b8cf52d2fe9fb2c6fee7026cd7f5da387c6b26",
+      "build_boxes_xyz_mm": [
+        [
+          46.72,
+          73.75,
+          0.0,
+          229.78,
+          182.25,
+          3.0
+        ]
+      ]
+    },
+    "92-HOLD-cradle": {
+      "parts": [
+        "92-HOLD-cradle"
+      ],
+      "sha256": "d38edc7e7c01bdef15dc9757c5d6955c362d479a445eedb7eefe9bbc95c61251",
+      "build_boxes_xyz_mm": [
+        [
+          63.25,
+          89.0,
+          0.0,
+          213.25,
+          167.0,
+          50.5
+        ]
+      ],
+      "reused_from": "ce776ac9c4a1f012919a021de7e139c707b9ceb9"
+    }
+  }
+}
