@@ -1,5 +1,7 @@
 # Phase 8 final mechanical fit
 
+For the current build, follow the [complete production-fit package](PRODUCTION_FIT.md). This page records the earlier bezel-corner checkpoint.
+
 Print only `00-print-first-bezel-retention-x2d.3mf` before reviewing the full-size files. The body corner and matching bezel corner are taken from the production solids. The full-size enclosure and structural plate remain on separate HOLD plates.
 
 ## Owner fit-test results at ce776ac

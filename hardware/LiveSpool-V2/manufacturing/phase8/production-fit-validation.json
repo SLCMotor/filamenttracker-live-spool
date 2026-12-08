@@ -1,0 +1,192 @@
+{
+  "cad_sha256": "0910e67dec3d4b0851e650a7ca19cf2531d9e92fc41af211434c8fb7961c9f2e",
+  "source_checkpoint": "7d6fee3cb071ea70ed05a146a7cad886f0d4be1a",
+  "cad_checks": {
+    "restored_rear_wall_mm3": 1431.178,
+    "shelf rectangle": 0.0,
+    "shelf connector sweep": 0.3,
+    "installed NFC wires through case": 1.5,
+    "installed NFC wires through housing": 0.75,
+    "NFC cover removal 0": 7.552,
+    "NFC cover removal 1": 8.426,
+    "NFC cover removal 5": 11.923,
+    "NFC cover removal 15": 20.754,
+    "NFC cover removal 30": 35.01,
+    "NFC cover removal 45": 49.706,
+    "NFC cover removal 60": 64.542,
+    "NFC bearing mm2": {
+      "previous": 605.124,
+      "revised": 595.361,
+      "unchanged_clamp_regions_mm2": [
+        180.803,
+        180.803
+      ]
+    },
+    "MaximumSpool to NFC": 1.5,
+    "MinimumSpool to NFC": 1.5,
+    "NFC driver 1, base removed": 2.053,
+    "NFC driver 2, base removed": 2.053,
+    "NFC mounting axes check": [
+      {
+        "pilot_diameter_mm": 3.25,
+        "pilot_depth_mm": 7.55,
+        "shelf_clearance_mm": 4.35,
+        "clamp_stack_mm": 3.2,
+        "M4x8_engagement_mm": 4.8,
+        "M4x8_tip_reserve_mm": 2.75,
+        "boss_roof_mm": 0.85
+      },
+      {
+        "pilot_diameter_mm": 3.25,
+        "pilot_depth_mm": 7.55,
+        "shelf_clearance_mm": 4.35,
+        "clamp_stack_mm": 3.2,
+        "M4x8_engagement_mm": 4.8,
+        "M4x8_tip_reserve_mm": 2.75,
+        "boss_roof_mm": 0.85
+      }
+    ],
+    "seated bezel": 0.0,
+    "glass below bezel": 0.35,
+    "projected active opening": 0.235,
+    "trim snap contact by lifted offset mm3": [
+      0.0,
+      0.00495,
+      0.03597,
+      0.07474,
+      0.13679,
+      0.0963,
+      0.0,
+      0.0
+    ],
+    "seated rib 1 in its recess": 0.07,
+    "seated rib 2 in its recess": 0.07,
+    "seated rib 3 in its recess": 0.07,
+    "seated rib 4 in its recess": 0.07,
+    "bezel seat contact mm2": 2506.544,
+    "60 mm display sweep MeasuredGlass": 0.376,
+    "60 mm display sweep MeasuredFrame": 0.376,
+    "60 mm display sweep MeasuredPi": 12.5,
+    "60 mm display sweep MeasuredUSBSide": 0.94,
+    "60 mm display sweep MeasuredPost1": 0.0,
+    "60 mm display sweep MeasuredPost2": 0.0,
+    "60 mm display sweep MeasuredPost3": 0.0,
+    "60 mm display sweep MeasuredPost4": 0.0,
+    "display driver 1": 0.0,
+    "display driver 2": 0.0,
+    "display driver 3": 0.0,
+    "display driver 4": 0.0,
+    "FinalBottom to case": 0.0,
+    "IntegratedCradle to case": 2.0,
+    "MeasuredBar to case": 15.8,
+    "IntegratedADCPCB to case": 4.685,
+    "IntegratedADCConnectors to case": 3.73,
+    "Power70 to case": 35.849,
+    "Power75 to case": 41.893,
+    "InterboardAir to case": 51.536,
+    "DirectGPIO68 to case": 28.97,
+    "FallbackGPIO to case": 9.23,
+    "FallbackRibbon79 to case": 35.086,
+    "LocalGPIO85 to case": 36.666,
+    "PowerPortLiner to case": 0.1,
+    "P6PowerCable to case": 3.1,
+    "power plug to new tether": 1.35,
+    "power plug to enclosure": 1.35,
+    "power plug to liner": 0.5,
+    "tether slot access": 0.0,
+    "case floor contact mm2": 1419.278,
+    "body volume before and after mm3": [
+      181993.01,
+      182517.02
+    ],
+    "print orientation": "same vertical print Z as the existing main enclosure project"
+  },
+  "meshes": {
+    "90-main-enclosure": {
+      "stl_sha256": "d52a667b66ec88771ee53154f2521aae561737e7fbb614095482b86fe561bcd6",
+      "step_sha256": "35cd39efc13f44f28adc6f7bbc16184248cdd734fcc91d99ed7aa2ea5f542064",
+      "facets": 12540,
+      "bounds_mm": [
+        197.0,
+        203.6,
+        98.14
+      ]
+    }
+  },
+  "editable_projects": {
+    "90-main-enclosure": {
+      "parts": [
+        "90-main-enclosure"
+      ],
+      "sha256": "70772369433e42a5fe684c71526bf45c83c8e4b09dc2ef9a259deec2e8c4a586",
+      "build_boxes_xyz_mm": [
+        [
+          36.45,
+          29.5,
+          0.0,
+          240.05,
+          226.5,
+          98.14
+        ]
+      ]
+    }
+  },
+  "unchanged_print_files": {
+    "91-structural-bottom-plate.stl": {
+      "sha256": "0bba154ddd1bf0c8b6fa0a4710a702883bc72044d0aa1ba2e224c520be0c94d7",
+      "source_checkpoint": "7d6fee3cb071ea70ed05a146a7cad886f0d4be1a"
+    },
+    "91-structural-bottom-plate.3mf": {
+      "sha256": "abf1e9b168d1444d181e5dcad81db048e597f10c911daf764113031aaab8531d",
+      "source_checkpoint": "7d6fee3cb071ea70ed05a146a7cad886f0d4be1a"
+    },
+    "92-spool-cradle.stl": {
+      "sha256": "ce59c21382e74ee1cebe84d37b5180cec3c1e2898e36710b414035a3f7ff45d0",
+      "source_checkpoint": "7d6fee3cb071ea70ed05a146a7cad886f0d4be1a"
+    },
+    "92-spool-cradle.3mf": {
+      "sha256": "d38edc7e7c01bdef15dc9757c5d6955c362d479a445eedb7eefe9bbc95c61251",
+      "source_checkpoint": "7d6fee3cb071ea70ed05a146a7cad886f0d4be1a"
+    },
+    "93-front-bezel.stl": {
+      "sha256": "1ec7abe0ddb2852dc0888a8882f3f2c4d050b1f26ff134ef956717531e731b64",
+      "source_checkpoint": "7d6fee3cb071ea70ed05a146a7cad886f0d4be1a"
+    },
+    "93-front-bezel.3mf": {
+      "sha256": "b5a855eacb7dc3b7ef1c8d45e0b8cf52d2fe9fb2c6fee7026cd7f5da387c6b26",
+      "source_checkpoint": "7d6fee3cb071ea70ed05a146a7cad886f0d4be1a"
+    },
+    "03-01-nfc-full-rev4-housing.stl": {
+      "sha256": "b3a5265dabd49cd48cb8354073732dc69b2fa2d58208223014bb5a65c048162e",
+      "source_checkpoint": "63b8213"
+    },
+    "03-02-nfc-full-rev4-slide.stl": {
+      "sha256": "2fcf0945620a13313cd24e307ae3969c844e4a5c68cef2ef81d68a0ead69f9fd",
+      "source_checkpoint": "63b8213"
+    },
+    "03-00-nfc-full-rev4-x2d.3mf": {
+      "sha256": "be8150d07d0c1033e3761d31060480048eb8941b799113aafb7ace60b648351a",
+      "source_checkpoint": "63b8213"
+    },
+    "06-07-rear-power-port-liner-black.stl": {
+      "sha256": "850efb1b0d8d5da33c10d7815eba9e3eee13725059b96a9c1435870cbca4a0d1",
+      "source_checkpoint": "57f237e"
+    },
+    "06-07-rear-power-port-liner-black.3mf": {
+      "sha256": "07d71adab273ea4d30f71652b99ba62d53044f029bc563012b71d0e8ea91af4c",
+      "source_checkpoint": "57f237e"
+    }
+  },
+  "classic_comparison": {
+    "sliced_project_sha256": "ad2e6e6b3666a26b0df7490a190c711ac384698f85e23ec5864acd49d1186160",
+    "slice_bed_type": "supertack_plate",
+    "profile_source": "saved local X2D body project",
+    "owner_classic_baseline_seconds": 37140,
+    "owner_classic_baseline_grams": 262.27,
+    "owner_classic_baseline_support_grams": 37.28,
+    "current_total_seconds": 35377,
+    "current_total_grams": 255.84,
+    "current_support_and_interface_grams": 33.36,
+    "current_gap_fill_grams": 27.99
+  }
+}

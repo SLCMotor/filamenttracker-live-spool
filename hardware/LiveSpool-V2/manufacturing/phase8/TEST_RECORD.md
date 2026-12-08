@@ -17,6 +17,18 @@ Copy this worksheet into the local prototype working folder and fill it in after
 | Display and SSD identifiers, ambient, intended shelf clearance | |
 | Conditions needed for the next stage | |
 
+## Production fit and manufacturing correction
+
+| Check | Owner finding or remaining acceptance | Status |
+| --- | --- | --- |
+| 3 mm bezel coupon | Thickness, recessed position, appearance and factory mounting alignment approved. Matching recesses are added to the new body. | Coupon approved |
+| Full display surround | Use the owner's Bambu Studio cut of the full-width surround. Check four screws, glass clearance, snap retention and intentional hand removal. | Pending |
+| NFC rear shelf | Verified seating and hole alignment. Trial the actual plug through the original-depth widened shelf with the housing loose; check the continuous rear wall and 60 mm cover lift in the full assembly. | Mating approved, passage pending |
+| Power inlet and tether | Check liner seating, cable fit, jacket retention and adapter clearance with the actual power lead. | Pending |
+| Weighing, structure and electronics | Observe cradle isolation, set the overload stops from measured travel, verify structural fasteners, and record weighing, GPIO, thermal and NFC read/write results. | Pending |
+
+See the [production-fit guide](PRODUCTION_FIT.md) for the complete print inventory and screw selection.
+
 ## Final mechanical fit
 
 | Item | Owner result or next acceptance check | Status |

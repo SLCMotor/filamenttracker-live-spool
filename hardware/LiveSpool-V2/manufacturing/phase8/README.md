@@ -1,6 +1,6 @@
 # Phase 8 prototype manufacturing package
 
-Print the [final mechanical bezel-retention coupons](FINAL_MECHANICAL_FIT.md) next. The previous integrated display mount, cradle and NFC shelf passed the owner's fit review.
+Use the [complete production-intent print folder and fit guide](PRODUCTION_FIT.md) for the full-width display surround and next assembly fit tests.
 
 [Print inventory](PRINT_INVENTORY.md) · [Assembly instructions](ASSEMBLY.md) · [Physical validation checklist](PHYSICAL_VALIDATION.md) · [Result worksheet](TEST_RECORD.md)
 
@@ -8,10 +8,10 @@ Print the [final mechanical bezel-retention coupons](FINAL_MECHANICAL_FIT.md) ne
 
 | Order | Print or test | Before moving on |
 | --- | --- | --- |
-| 1 | Final body and bezel retention corners. | Check flushness, glass clearance, holding friction and hand removal. |
-| 2 | Full-size enclosure and structural bottom plate on separate HOLD projects. | Wait for coupon approval, then verify attachment, electronics and screw reach. |
-| 3 | Approved cradle and NFC parts in the full-size assembly. | Check both spool sizes, the real connector in the enlarged passage, stop travel and weighing isolation. |
-| 4 | Full assembly and electronics. | Record load, accuracy, cooling and NFC read/write results for owner review before Phase 9. |
+| 1 | Cut the full-width display surround from the new main-body project in Bambu Studio. | Test all four factory screws, the complete bezel, snap retention and glass clearance. |
+| 2 | Main enclosure and structural bottom plate on separate plates. | Dry-fit body, plate, power inlet, adapter and the mechanically approved NFC housing. |
+| 3 | Approved cradle and NFC parts in the full-size assembly. | Check the connector in the restored shelf passage, rear cover travel, both spools and stop adjustment. |
+| 4 | Full assembly and electronics. | Record load, weighing, cooling and NFC read/write results for owner review. |
 
 ## Common X2D setup
 
