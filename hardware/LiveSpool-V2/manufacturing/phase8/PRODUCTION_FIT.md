@@ -62,3 +62,7 @@ All unchanged files were copied byte-for-byte from their verified local packages
 4. Record real NFC reads and verified write/readback. Full-size fit, retention, load capacity and weighing performance remain physical acceptance items.
 
 [FreeCAD assembly](../../cad/assemblies/Live%20Spool%20V2%20-%20Phase%208%20Production%20Fit.FCStd) · [Engineering checks and file fingerprints](production-fit-validation.json) · [Physical test worksheet](TEST_RECORD.md)
+
+## Printed enclosure and NFC follow-up
+
+The production enclosure has now passed the owner's display, PLA bezel, direct GPIO and NFC attachment alignment checks. See the [owner observations and next NFC print package](NFC_FULL_REV5.md). The Rev 5 housing fits the printed shelf in CAD. Support-free enclosure printing remains deferred.

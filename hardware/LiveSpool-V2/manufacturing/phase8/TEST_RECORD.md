@@ -162,3 +162,17 @@ Record the highest readings, stability of the plateau, applicable limits and pos
 - Fixes or print-setting changes needed:
 - Selected files to share:
 - Owner’s review and next-phase decision:
+
+## Revision 5 heat-set housing physical acceptance
+
+The owner reported a successful full-size matte black PETG enclosure print, alignment of all four display screws and both NFC attachment axes, and a successful full display and PLA bezel fit. The direct GPIO terminal configuration passed with the 16 mm riser. Assembled electronics depth measured 60.30 mm. Tree supports removed reasonably well overall and took more effort below the brackets. The owner accepted the minor upper-crossbar sag from incomplete support coverage.
+
+| Rev 5 check | Record actual result and evidence | Status |
+| --- | --- | --- |
+| Inserts and screws | Check Ø4.12 × 7.96 mm inserts fit the printed pockets and finish flush. Record the shelf and washer stack, actual screw length and engagement, and inspect both bosses after tightening. | Pending |
+| Tabs and seating | Check actual aperture size and corners, slip fit at both tabs, both screw starts and flush clamp bearing. | Pending |
+| Connector and wiring | Feed the actual boot through the detached housing and then through the printed shelf. Check the installed lead for pinch, strain and abrasion. | Pending |
+| PN532 and slide | Fit the PCB, clear the fasteners and wires, then verify hand removal and reseating of the approved slide. | Pending |
+| Spools and NFC | Check running clearance with both Ø200 and Ø140 spools. Record successful reads and verified write/readback. | Pending |
+
+See [Revision 5 installation and print files](NFC_FULL_REV5.md).
